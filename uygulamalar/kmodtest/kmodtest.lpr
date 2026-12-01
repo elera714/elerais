@@ -6,13 +6,13 @@
   Program Adý: kmodtest.lpr
   Program Ýþlevi: ring3 seviyesi korumalý mod test programý
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program kmodtest;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

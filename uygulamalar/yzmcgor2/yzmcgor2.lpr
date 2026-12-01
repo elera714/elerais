@@ -6,13 +6,13 @@
   Program Adý: yzmcgor2.lpr
   Program Ýþlevi: programýn yazmaç içeriðini görüntüler
 
-  Güncelleme Tarihi: 12/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program yzmcgor2;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

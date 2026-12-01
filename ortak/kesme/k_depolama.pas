@@ -6,7 +6,7 @@
   Dosya Adý: k_depolama.pas
   Dosya Ýþlevi: depolama aygýt kesme çaðrýlarýný yönetir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -27,7 +27,7 @@ type
   PFDNesne3 = ^TFDNesne3;
   TFDNesne3 = packed record
     Kimlik: TKimlik;
-    SurucuTipi: TSayi4;
+    AygitTipi: TFDAygitTipi;
     AygitAdi: string[16];
     KafaSayisi: TSayi4;
     SilindirSayisi: TSayi4;
@@ -71,7 +71,7 @@ begin
 
       p := Isaretci(PSayi4(ADegiskenler + 04)^ + GGorevler.FAktifGrvBelAdr);
       PMDNesne3(p)^.Kimlik := MD.FKimlik;
-      PMDNesne3(p)^.SurucuTipi := MD.FSurucuTipi;
+      PMDNesne3(p)^.AygitTipi := MD.FAygitTipi;
       PMDNesne3(p)^.AygitAdi := MD.FAygitAdi;
       PMDNesne3(p)^.DST  := MD.FDST;
       PMDNesne3(p)^.BolumIlkSektor := MD.FBolumIlkSektor;
@@ -117,7 +117,7 @@ begin
       FD3 := PFDNesne3(PSayi4(ADegiskenler + 04)^ + GGorevler.FAktifGrvBelAdr);
 
       FD3^.Kimlik := FD.Kimlik;
-      FD3^.SurucuTipi := FD.SurucuTipi;
+      FD3^.AygitTipi := FD.AygitTipi;
       FD3^.AygitAdi := FD.FAygitAdi;
       FD3^.KafaSayisi := FD.FKafaSayisi;
       FD3^.SilindirSayisi  := FD.FSilindirSayisi;
@@ -140,8 +140,6 @@ begin
       Result := GFizikselDepolama.VeriOku(FD, PSayi4(ADegiskenler + 04)^,
         PSayi4(ADegiskenler + 08)^, p);
 
-      Result := HATA_YOK;
-
     end else Result := 1;
   end
 
@@ -157,8 +155,7 @@ begin
       Result := GFizikselDepolama.VeriYaz(FD, PSayi4(ADegiskenler + 04)^,
         PSayi4(ADegiskenler + 08)^, p);
 
-      Result := HATA_YOK;
-    end;
+    end else Result := 1;
   end;
 end;
 

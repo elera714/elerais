@@ -3,7 +3,7 @@ unit anasayfafrm;
 
 interface
 
-uses n_gorev, gn_pencere, _forms, gn_sayfakontrol, gn_dugme, n_genel;
+uses n_uygulama, yapilar, n_gorev, gn_pencere, gn_sayfakontrol, gn_dugme, n_genel;
 
 type
   TfrmAnaSayfa = object(TForm)
@@ -82,8 +82,9 @@ begin
   FSayfaKontrol.EtiketEkle(2, 8, 56, 'Boþ RAM       : ' + IntToStr(BosRAMBlok * BlokUzunlugu));
 
   // 4. sayfa
-  FSayfaKontrol.EtiketEkle(3, 8, 8,  'Yatay Çözünürlük: ' + IntToStr(SistemBilgisi.YatayCozunurluk));
-  FSayfaKontrol.EtiketEkle(3, 8, 24, 'Dikey Çözünürlük: ' + IntToStr(SistemBilgisi.DikeyCozunurluk));
+  FSayfaKontrol.EtiketEkle(3, 8, 8,  'Yatay Çözünürlük: ' + IntToStr(SistemBilgisi.GrafikGenislik));
+  FSayfaKontrol.EtiketEkle(3, 8, 24, 'Dikey Çözünürlük: ' + IntToStr(SistemBilgisi.GrafikYukseklik));
+  FSayfaKontrol.EtiketEkle(3, 8, 40, 'Pixel Bit Sayýsý: ' + IntToStr(SistemBilgisi.GrafikBitSayisi));
 end;
 
 function TfrmAnaSayfa.OlaylariIsle(AOlay: TOlay): TISayi4;

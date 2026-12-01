@@ -9,7 +9,7 @@
   Bilgi: USTSINIR_MESAJ adedince sistem mesajı çekirdekte yukarıdan aşağıya doğru sıralı olarak depolanır,
     tüm mesaj alanları dolduğunda kayıtlı mesajlar bir yukarı kaydırılarak yeni mesaj en alta eklenir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -77,8 +77,6 @@ var
 procedure SISTEM_MESAJ(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: string;
   ADegerler: array of const);
 
-procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: PWideChar);
-procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: PChar; AMesajUz: TISayi4);
 procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj1: PChar;
   AMesajUz1: TISayi4; AMesaj2: PChar; AMesajUz2: TISayi4);
 procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk;
@@ -89,11 +87,10 @@ procedure SISTEM_MESAJ_IP4(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: string;
   AIP4Adres: TIP4Adres);
 procedure SISTEM_MESAJ_IP6(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: string;
   AIP6Adres: TIP6Adres);
-function UzunlukAl16(ADeger: TSayi4): TSayi4;
 
 implementation
 
-uses cmos, donusum;
+uses cmos, donusum, sysutils;
 
 {==============================================================================
   oluşturulacak mesajların ana yükleme işlevlerini içerir
@@ -248,169 +245,19 @@ end;
 procedure SISTEM_MESAJ(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: string;
   ADegerler: array of const);
 var
-  DegerSiraNo, i, j, k,
-  Uzunluk, Uzunluk2, Kod: TSayi4;
-  s, s2, sUzunluk: string;
-  C: Char;
-  DegerOkunuyor,
-  UzunlukOkunuyor: Boolean;
+  s: string;
+  i: TSayi4;
 begin
-
-  DegerOkunuyor := False;
-  UzunlukOkunuyor := False;
-  DegerSiraNo := 0;
-  s := '';
-  sUzunluk := '';
-  Uzunluk := 0;
 
   i := Length(AMesaj);
   if(i > 0) then
   begin
 
-    j := 1;
-    while (j <= i) do
-    begin
+    s := Format(AMesaj, ADegerler);
 
-      if(DegerOkunuyor) then
-      begin
-
-        if(AMesaj[j] = '.') then
-        begin
-
-          UzunlukOkunuyor := True;
-          sUzunluk := '';
-          Inc(j);
-          Continue;
-        end
-        else if(AMesaj[j] in ['0'..'9']) then
-        begin
-
-          if(UzunlukOkunuyor) then sUzunluk := sUzunluk + AMesaj[j];
-          Inc(j);
-          Continue;
-        end
-        else if(AMesaj[j] = 'c') then
-        begin
-
-          // sayısal değeri karaktere çevir
-          C := TVarRec(ADegerler[DegerSiraNo]).VChar;
-          Inc(DegerSiraNo);
-          s := s + C;
-
-          Inc(j);
-          DegerOkunuyor := False;
-          Continue;
-        end
-        else if(AMesaj[j] = 's') then
-        begin
-
-          // sayısal değeri karaktere çevir
-          s2 := TVarRec(ADegerler[DegerSiraNo]).VString^;
-          Inc(DegerSiraNo);
-          s := s + s2;
-
-          Inc(j);
-          DegerOkunuyor := False;
-          Continue;
-        end
-        else if(AMesaj[j] = 'd') then
-        begin
-
-          // sayısal değeri karaktere çevir
-          //i := TVarRec(ADegerler[0]).VInteger;
-          s2 := IntToStr(TVarRec(ADegerler[DegerSiraNo]).VInteger);
-
-          // mevcut uzunluğun artmasına izin ver (azalmasına izin yok)
-          Uzunluk := Length(s2);
-          Val(sUzunluk, Uzunluk2, Kod);
-          if(Uzunluk2 > Uzunluk) then
-          begin
-
-            for k := 1 to Uzunluk2 - Uzunluk do
-            begin
-
-              s2 := '0' + s2;
-            end;
-          end;
-
-          s := s + s2;
-          Inc(DegerSiraNo);
-
-          Inc(j);
-          DegerOkunuyor := False;
-          UzunlukOkunuyor := False;
-          Continue;
-        end
-        else if(AMesaj[j] = 'x') then
-        begin
-
-          // mevcut uzunluğun artmasına izin ver (azalmasına izin yok)
-          Uzunluk := UzunlukAl16(TVarRec(ADegerler[DegerSiraNo]).VInteger);
-          Val(sUzunluk, Uzunluk2, Kod);
-          if(Uzunluk2 >= Uzunluk) then Uzunluk := Uzunluk2;
-
-          // sayısal değeri karaktere çevir
-          s2 := hexStr(TVarRec(ADegerler[DegerSiraNo]).VInteger, Uzunluk);
-
-          s := s + s2;
-          Inc(DegerSiraNo);
-
-          Inc(j);
-          DegerOkunuyor := False;
-          UzunlukOkunuyor := False;
-          Continue;
-        end
-      end
-      else if(AMesaj[j] = '%') then
-      begin
-
-        DegerOkunuyor := True;
-        Inc(j);
-        Continue;
-      end
-      else
-      begin
-
-        s := s + AMesaj[j];
-        Inc(j);
-      end;
-    end;
+    // sistem mesaj servisi çalışıyorsa, mesajı kayıt listesine ekle
+    if(GSistemMesaj.ServisCalisiyor) then GSistemMesaj.Ekle(AMesajTipi, ARenk, s);
   end;
-
-  // sistem mesaj servisi çalışıyorsa, mesajı kayıt listesine ekle
-  if(GSistemMesaj.ServisCalisiyor) then GSistemMesaj.Ekle(AMesajTipi, ARenk, s);
-end;
-
-{==============================================================================
-  sistem kayıtlarına mesaj ekle - sadece mesaj (her bir karakterin 2 byte olduğu)
- ==============================================================================}
-procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: PWideChar);
-var
-  s: string;
-begin
-
-  // 16 bitlik UTF karakterini tek bytlık ascii değere çevir
-  s := UTF16Ascii(AMesaj);
-
-  SISTEM_MESAJ(AMesajTipi, ARenk, s, []);
-end;
-
-{==============================================================================
-  sistem kayıtlarına mesaj ekle - sadece mesaj (pchar türünde veri)
- ==============================================================================}
-procedure SISTEM_MESAJ_YAZI(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: PChar; AMesajUz: TISayi4);
-var
-  i: TSayi4;
-  p: PChar;
-  s: string;
-begin
-
-  p := AMesaj;
-  s := '';
-  for i := 0 to AMesajUz - 1 do s := s + p[i];
-
-  // sistem mesaj servisi çalışıyorsa, mesajı kayıt listesine ekle
-  if(GSistemMesaj.ServisCalisiyor) then GSistemMesaj.Ekle(AMesajTipi, ARenk, s);
 end;
 
 {==============================================================================
@@ -507,28 +354,6 @@ begin
   s := AMesaj + IP4Adres;
 
   if(GSistemMesaj.ServisCalisiyor) then GSistemMesaj.Ekle(AMesajTipi, ARenk, s);
-end;
-
-{==============================================================================
-  16lı sistemde sayının uzunluk değerini alır
- ==============================================================================}
-function UzunlukAl16(ADeger: TSayi4): TSayi4; nostackframe; assembler;
-asm
-
-  push  ecx
-  mov   ecx,8
-@@1:
-  test  eax,$F0000000
-  jnz   @@2
-  shl   eax,4
-  loop  @@1
-
-  // tüm haneler 0 ise toplam hane sayısını geri döndür
-  mov   ecx,8
-
-@@2:
-  mov   eax,ecx
-  pop   ecx
 end;
 
 end.

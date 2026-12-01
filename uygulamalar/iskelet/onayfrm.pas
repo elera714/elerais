@@ -3,7 +3,7 @@ unit onayfrm;
 
 interface
 
-uses gn_pencere, n_gorev, gn_dugme, gn_etiket, _forms;
+uses n_uygulama, yapilar, gn_pencere, n_gorev, gn_dugme, gn_etiket;
 
 type
   TfrmOnay = object(TForm)

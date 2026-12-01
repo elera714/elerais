@@ -31,11 +31,12 @@
       <FormatVersion Value="2"/>
       <Modes Count="0"/>
     </RunParams>
-    <Units Count="8">
+    <Units Count="4">
       <Unit0>
         <Filename Value="kopyala.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="17" Y="13"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="27"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -54,45 +55,13 @@
         <DefaultSyntaxHighlighter Value="Bat"/>
       </Unit2>
       <Unit3>
-        <Filename Value="..\..\rtl_uygulama\linux\system.pp"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="15"/>
-        <CursorPos X="5" Y="33"/>
-        <UsageCount Value="11"/>
-        <Loaded Value="True"/>
-      </Unit3>
-      <Unit4>
-        <Filename Value="..\..\rtl_uygulama\linux\paylasim.inc"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="211"/>
-        <CursorPos X="3" Y="229"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit4>
-      <Unit5>
-        <Filename Value="..\..\rtl_uygulama\linux\elera.inc"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="192"/>
-        <CursorPos X="5" Y="201"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit5>
-      <Unit6>
-        <Filename Value="..\..\rtl_uygulama\linux\n_depolama.pas"/>
-        <EditorIndex Value="2"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit6>
-      <Unit7>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="16"/>
-        <CursorPos X="52" Y="38"/>
+        <CursorPos X="14" Y="7"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
-      </Unit7>
+      </Unit3>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -105,7 +74,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

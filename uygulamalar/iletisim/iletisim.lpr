@@ -6,13 +6,13 @@
   Program Adý: iletisim.lpr
   Program Ýþlevi: tcp / udp test programý
 
-  Güncelleme Tarihi: 10/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program iletisim;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

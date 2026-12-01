@@ -6,7 +6,7 @@
   Dosya Adý: src_disket.pas
   Dosya Ýþlevi: disket aygýt sürücüsü
 
-  Güncelleme Tarihi: 22/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -715,7 +715,7 @@ begin
     if(j > 0) then
     begin
 
-      FD := GFizikselDepolama.AygitOlustur(SURUCUTIP_DISKET);
+      FD := GFizikselDepolama.AygitOlustur(fdaDisket);
       if(FD <> nil) then
       begin
 
@@ -741,7 +741,7 @@ begin
     if(j > 0) then
     begin
 
-      FD := GFizikselDepolama.AygitOlustur(SURUCUTIP_DISKET);
+      FD := GFizikselDepolama.AygitOlustur(fdaDisket);
       if(FD <> nil) then
       begin
 

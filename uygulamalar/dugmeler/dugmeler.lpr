@@ -6,13 +6,13 @@
   Program Adý: dugmeler.lpr
   Program Ýþlevi: resim düðme test programý
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program dugmeler;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

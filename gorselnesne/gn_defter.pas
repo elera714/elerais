@@ -6,7 +6,7 @@
   Dosya Adı: gn_defter.pas
   Dosya İşlevi: defter nesnesi (TMemo) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
   Bilgi: bu görsel nesne 13.05.2020 tarih itibariyle nesnenin program bölümüne eklenen
     10K ve çekirdek bölümüne eklenen 10K bellek kullanmaktadır.
@@ -25,7 +25,7 @@ type
   TDefter = class(TPanel)
   private
     FYatayKCubugu, FDikeyKCubugu: TKaydirmaCubugu;
-    FYaziBellekAdresi: Isaretci;
+    FYaziBellekAdresi: AnsiString;
     procedure YatayDikeyKarakterSayisiniAl;
     procedure KaydirmaCubuguOlaylariniIsle(AGonderici: TGorselNesne; AOlay: TOlay);
     procedure KodlamaYaz(AKodlama: TISayi4);
@@ -40,13 +40,12 @@ type
     procedure Hizala;
     procedure Ciz;
     procedure Temizle;
-    procedure YaziEkle(AYaziBellekAdresi: Isaretci);
+    procedure YaziEkle(AYaziBellekAdresi: PChar);
     procedure YaziEkle(ADeger: string);
     procedure OlaylariIsle(AGonderici: TGorselNesne; AOlay: TOlay);
-    property YaziUzunlugu: TSayi4 read FDeger1 write FDeger1;
     // yatay & dikey karakter sayısı
-    property YatayKarSay: TSayi4 read FDeger2 write FDeger2;
-    property DikeyKarSay: TSayi4 read FDeger3 write FDeger3;
+    property YatayKarSay: TSayi4 read FDeger1 write FDeger1;
+    property DikeyKarSay: TSayi4 read FDeger2 write FDeger2;
     // yazılacak metni görünür ortamda görüntülenecek (sınır içine alacak) şekilde sarmala
     property FMetinSarmala: Boolean read FDurum1 write FDurum1;
     property ImlecX: TISayi4 read FIDeger1 write FIDeger1;
@@ -61,7 +60,7 @@ function DefterGNOlustur(AAtaNesne: TGorselNesne; ASol, AUst, AGenislik, AYuksek
 
 implementation
 
-uses gn_pencere, gn_islevler, islevler, gorev, donusum, src_klavye, src_ps2;
+uses gn_pencere, gn_islevler, gorev, donusum, src_klavye, src_ps2;
 
 {==============================================================================
   defter kesme çağrılarını yönetir
@@ -217,9 +216,9 @@ begin
   FYatayKCubugu.Destroy;
   FDikeyKCubugu.Destroy;
 
-  if(FYaziBellekAdresi <> nil) then FreeMem(FYaziBellekAdresi, 10 * 4096);
-
   GGNesneler.YokEt(Self);
+
+  FYaziBellekAdresi := '';
 
   inherited Destroy;
 end;
@@ -233,7 +232,7 @@ function TDefter.Ozellestir(AKullanimTipi: TKullanimTipi; AAtaNesne: TGorselNesn
 begin
 
   Yapilandir2(AKullanimTipi, Self, AAtaNesne, ASol, AUst, AGenislik, AYukseklik,
-    2, ADefterRenk, ADefterRenk, 0, '');
+    3, RENK_GUMUS, ADefterRenk, 0, '');
 
   OlayCagriAdr := @OlaylariIsle;
 
@@ -252,10 +251,8 @@ begin
   FDikeyKCubugu.DegerleriBelirle(0, 50, 0, 1);
   FDikeyKCubugu.OlayYonlAdr := @KaydirmaCubuguOlaylariniIsle;
 
-  // defter nesnesinin içeriği için bellek ayır
-  FYaziBellekAdresi := GetMem(10 * 4096);
+  FYaziBellekAdresi := '';
 
-  YaziUzunlugu := 0;
   YatayKarSay := 0;
   DikeyKarSay := 0;
 
@@ -357,9 +354,8 @@ begin
   // defter nesnesinin çizim alan koordinatlarını al
   CizimAlani := FCizimAlani;
 
-  // eğer defter nesnesi için bellek ayrıldıysa defter içeriğini nesne içeriğine
-  // eklenen bilgilerle doldur
-  if(FYaziBellekAdresi <> nil) and (YaziUzunlugu > 0) then
+  // eğer defter nesnesi için tanımlanan içerik varsa nesne içeriğini doldur
+  if(Length(FYaziBellekAdresi) > 0) then
   begin
 
     // sütun / satır ilk değerler
@@ -581,12 +577,10 @@ end;
 procedure TDefter.Temizle;
 begin
 
-  YaziUzunlugu := 0;
-
   FDikeyKCubugu.MevcutDeger := 0;
   FYatayKCubugu.MevcutDeger := 0;
 
-  BellekDoldur(FYaziBellekAdresi, 10 * 4096, 0);
+  FYaziBellekAdresi := '';
 
   YatayDikeyKarakterSayisiniAl;
 
@@ -596,40 +590,18 @@ end;
 {==============================================================================
   defter nesnesine karakter katarı ekler - pchar
  ==============================================================================}
-procedure TDefter.YaziEkle(AYaziBellekAdresi: Isaretci);
+procedure TDefter.YaziEkle(AYaziBellekAdresi: PChar);
 var
-  p: PSayi1;
-  i, j: TSayi4;
-  function StrLen2: TSayi4;
-  var
-    p: PChar;
-  begin
-
-    Result := 0;
-
-    p := AYaziBellekAdresi;
-
-    while (p^ <> #0) do begin Inc(p); Inc(Result); end;
-  end;
+  YU, MU: TSayi4;   // Yazı Uzunluğu, Mevcut Uzunluk
 begin
 
-  // karakter katarı için bellek ayrılmış mı ?
-  if(FYaziBellekAdresi = nil) then Exit;
-
   // verinin uzunluğunu al
-  i := StrLen2; //(AYaziBellekAdresi);
-  if(i = 0) or (i > (10 * 4096)) then Exit;
+  YU := Length(AYaziBellekAdresi);
+  MU := Length(FYaziBellekAdresi);
+  if(YU = 0) or ((YU + MU) > (10 * 4096)) then Exit;
 
   // karakter katarını hedef bölgeye kopyala
-  p := PByte(FYaziBellekAdresi + YaziUzunlugu);
-  Tasi2(AYaziBellekAdresi, p, i);
-
-  // sıfır sonlandırma işaretini ekle
-  j := YaziUzunlugu;
-  j := j + i;
-  YaziUzunlugu := j;
-  p := PByte(FYaziBellekAdresi + YaziUzunlugu);
-  p^ := 0;
+  FYaziBellekAdresi := FYaziBellekAdresi + AYaziBellekAdresi;
 
   YatayDikeyKarakterSayisiniAl;
 
@@ -641,27 +613,16 @@ end;
  ==============================================================================}
 procedure TDefter.YaziEkle(ADeger: string);
 var
-  p: PSayi1;
-  i, j: TSayi4;
+  YU, MU: TSayi4;   // Yazı Uzunluğu, Mevcut Uzunluk
 begin
 
-  // karakter katarı için bellek ayrılmış mı ?
-  if(FYaziBellekAdresi = nil) then Exit;
-
   // verinin uzunluğunu al
-  i := Length(ADeger);
-  if(i = 0) or (i > (10 * 4096)) then Exit;
+  YU := Length(ADeger);
+  MU := Length(FYaziBellekAdresi);
+  if(YU = 0) or ((YU + MU) > (10 * 4096)) then Exit;
 
   // karakter katarını hedef bölgeye kopyala
-  p := PByte(TSayi4(FYaziBellekAdresi) + YaziUzunlugu);
-  Tasi2(@ADeger[1], p, i);
-
-  // sıfır sonlandırma işaretini ekle
-  j := YaziUzunlugu;
-  j := j + i;
-  YaziUzunlugu := j;
-  p := PByte(TSayi4(FYaziBellekAdresi) + YaziUzunlugu);
-  p^ := 0;
+  FYaziBellekAdresi := FYaziBellekAdresi + ADeger;
 
   YatayDikeyKarakterSayisiniAl;
 
@@ -677,7 +638,7 @@ begin
   YatayKarSay := 0;
   DikeyKarSay := 0;
 
-  if(YaziUzunlugu = 0) then Exit;
+  if(Length(FYaziBellekAdresi) = 0) then Exit;
 
   p := PChar(FYaziBellekAdresi);
   i := 0;
@@ -715,6 +676,7 @@ procedure TDefter.KodlamaYaz(AKodlama: TISayi4);
 begin
 
   Kodlama := AKodlama;
+
   Ciz;
 end;
 

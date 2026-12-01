@@ -6,13 +6,13 @@
   Program Adý: calistir.lpr
   Program Ýþlevi: komut satýrýndan çalýþtýrýlabilir programlarý çalýþtýrýr
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program calistir;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

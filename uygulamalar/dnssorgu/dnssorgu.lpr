@@ -6,13 +6,13 @@
   Program Adý: dnssorgu.lpr
   Program Ýþlevi: dns adres sorgulama programý
 
-  Güncelleme Tarihi: 20/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program dnssorgu;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

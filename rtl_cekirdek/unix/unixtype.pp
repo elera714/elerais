@@ -18,7 +18,7 @@ unit unixtype;
 
 Interface
 
-{$i ptypes.inc}
+{$i ..\linux\ptypes.inc}
 
 Type
   TTime = time_t;

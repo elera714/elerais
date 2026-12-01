@@ -6,7 +6,7 @@
   Dosya Adı: k_sistem.pas
   Dosya İşlevi: sistem kesme işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -53,8 +53,9 @@ begin
     SB^.DerlemeBilgisi := DerlemeTarihi;
     SB^.FPCMimari := FPCMimari;
     SB^.FPCSurum := FPCSurum;
-    SB^.YatayCozunurluk := GEkranKartSurucusu.KartBilgisi.YatayCozunurluk;
-    SB^.DikeyCozunurluk := GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk;
+    SB^.GrafikGenislik := GEkranKartSurucusu.KartBilgisi.YatayCozunurluk;
+    SB^.GrafikYukseklik := GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk;
+    SB^.GrafikBitSayisi := GEkranKartSurucusu.KartBilgisi.PixelBasinaBitSayisi;
   end
 
   // işlemci bilgisini al

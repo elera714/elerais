@@ -6,13 +6,13 @@
   Program Adý: suyari.lpr
   Program Ýþlevi: sistem uyarý mesajlarýný görüntüler
 
-  Güncelleme Tarihi: 08/01/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program suyari;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

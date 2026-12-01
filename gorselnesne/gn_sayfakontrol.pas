@@ -6,7 +6,7 @@
   Dosya Adı: gn_sayfakontrol.pas
   Dosya İşlevi: sayfa kontrol (TPageControl) nesne yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}

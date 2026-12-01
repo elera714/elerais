@@ -3,7 +3,7 @@ unit anasayfafrm;
 
 interface
 
-uses n_gorev, gn_pencere, n_genel, _forms, gn_listekutusu, gn_resim,
+uses n_uygulama, yapilar, n_gorev, gn_pencere, n_genel, gn_listekutusu, gn_resim,
   gn_araccubugu, gn_durumcubugu;
 
 type

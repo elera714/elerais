@@ -36,6 +36,7 @@
         <Filename Value="kaydirma.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -71,6 +72,7 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit4>
@@ -86,7 +88,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

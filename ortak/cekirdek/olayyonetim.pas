@@ -6,7 +6,7 @@
   Dosya Adý: olayyonetim.pas
   Dosya Ýþlevi: olay yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
  ==============================================================================}
 {$mode objfpc}

@@ -39,6 +39,7 @@
         <Filename Value="mustudk.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="43"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -352,6 +353,7 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="19" Y="7"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit58>
@@ -382,7 +384,7 @@
         <UsageCount Value="10"/>
       </Unit62>
     </Units>
-    <JumpHistory Count="16" HistoryIndex="15">
+    <JumpHistory Count="18" HistoryIndex="17">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="86" Column="45" TopLine="55"/>
@@ -447,6 +449,14 @@
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="142" Column="27" TopLine="107"/>
       </Position16>
+      <Position17>
+        <Filename Value="mustudk.lpr"/>
+        <Caret Line="9" Column="33"/>
+      </Position17>
+      <Position18>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="7" Column="19"/>
+      </Position18>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -458,7 +468,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

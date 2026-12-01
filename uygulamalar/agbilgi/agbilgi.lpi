@@ -31,13 +31,13 @@
       <FormatVersion Value="2"/>
       <Modes Count="0"/>
     </RunParams>
-    <Units Count="8">
+    <Units Count="5">
       <Unit0>
         <Filename Value="agbilgi.lpr"/>
         <IsPartOfProject Value="True"/>
         <UnitName Value="saat"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="52" Y="19"/>
+        <CursorPos X="52" Y="26"/>
         <UsageCount Value="32"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -59,41 +59,18 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="18" Y="6"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit3>
       <Unit4>
-        <Filename Value="..\..\rtl_uygulama\linux\elera.inc"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="328"/>
-        <CursorPos X="3" Y="346"/>
+        <Filename Value="..\..\rtl_uygulama\linux\system.pp"/>
+        <EditorIndex Value="2"/>
+        <TopLine Value="399"/>
+        <CursorPos X="39" Y="419"/>
         <UsageCount Value="10"/>
         <Loaded Value="True"/>
       </Unit4>
-      <Unit5>
-        <Filename Value="..\..\rtl_uygulama\linux\system.pp"/>
-        <EditorIndex Value="4"/>
-        <TopLine Value="455"/>
-        <CursorPos X="3" Y="463"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit5>
-      <Unit6>
-        <Filename Value="..\..\rtl_uygulama\linux\gn_degerlistesi.pas"/>
-        <EditorIndex Value="2"/>
-        <TopLine Value="155"/>
-        <CursorPos X="5" Y="195"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit6>
-      <Unit7>
-        <Filename Value="..\..\rtl_uygulama\linux\paylasim.inc"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="230"/>
-        <CursorPos X="28" Y="253"/>
-        <UsageCount Value="10"/>
-        <Loaded Value="True"/>
-      </Unit7>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -106,7 +83,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

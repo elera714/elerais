@@ -36,7 +36,7 @@
         <Filename Value="testsrc.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="16" Y="31"/>
+        <CursorPos Y="16"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -66,7 +66,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

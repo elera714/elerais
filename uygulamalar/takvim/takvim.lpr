@@ -6,13 +6,13 @@
   Program Adý: takvim.lpr
   Program Ýþlevi: takvim uygulamasý
 
-  Güncelleme Tarihi: 16/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program takvim;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

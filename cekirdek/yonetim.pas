@@ -156,6 +156,8 @@ var
   MD: TMDNesne;
   B: TBaglanti;
   DSELR: TELR1;
+  A: AnsiString;
+  P: PChar;
 begin
 
   // masaüstü aktif olana kadar bekle
@@ -239,7 +241,7 @@ begin
           else if(TusKarakterDegeri = '3') then
           begin
 
-            DosyaKopyala('disk3:\surumbil.txt', 'disk2:\surumbil.txt');
+            //DosyaKopyala('disk3:\surumbil.txt', 'disk2:\surumbil.txt');
 
             {MD := GMantiksalDepolama.SurucuAl('disk2');
             DSELR := TELR1(GDosyalar.Yeni(MD));

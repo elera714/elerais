@@ -36,7 +36,7 @@
         <Filename Value="hafiza.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="24"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -61,8 +61,7 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="109"/>
-        <CursorPos X="20" Y="103"/>
+        <CursorPos X="26" Y="7"/>
         <UsageCount Value="21"/>
         <Loaded Value="True"/>
       </Unit3>
@@ -78,7 +77,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

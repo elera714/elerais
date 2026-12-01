@@ -6,7 +6,7 @@
   Dosya Adý: arge.pas
   Dosya Ýþlevi: sistem ar-ge çalýþmalarýný içerir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}

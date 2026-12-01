@@ -6,7 +6,7 @@
   Dosya Adý: gorev.pas
   Dosya Ýþlevi: görev (program) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -15,7 +15,10 @@ unit gorev;
 
 interface
 
-uses paylasim, gn_masaustu, gorselnesne;
+uses paylasim, gn_masaustu, gorselnesne, sysutils;
+
+type
+  TBilgiMesajTipi = (bmtBilgi, bmtAyrinti);
 
 const
   // çalýþma seviye numaralarý (0..3)
@@ -34,7 +37,7 @@ const
   DEFTER_BELLEK_U       = TSayi4(10 * 4096);
 
 type
-  TDosyaTip = (dtDiger, dtCalistirilabilir, dtSurucu, dtResim, dtBelge);
+  TDosyaTip = (dtBilinmiyor, dtDiger, dtCalistirilabilir, dtSurucu, dtResim, dtBelge);
 
 type
   TDosyaIliskisi = record
@@ -85,8 +88,12 @@ type
     // her bir görevin (ring3) görev geçisinde kullanýlacak ring0 esp deðeri
     // TSS.ESP0 deðeri - görev deðiþikliði için
     FRing0ESP: TSayi4;
-    FCS, FDS, FSS, FESP,
-    FEFLAGS, FEIP: TSayi4;              // görev yazmaçlarý
+
+    // görev yazmaçlarý
+    FCS, FDS, FES, FSS,
+    FEAX, FEBX, FECX, FEDX, FESI, FEDI, FESP, FEBP,
+    FEIP, FEFLAGS, FRing3ESP, FRing3SS: TSayi4;
+
     constructor Create(AKimlik: TKimlik);
   end;
 
@@ -95,6 +102,8 @@ type
   private
     FGorevListesi: array[0..USTSINIR_GOREVSAYISI - 1] of TGorev;
     function Al(ASiraNo: TISayi4): TGorev;
+    procedure BilgiMesajiDugmeOlayIsle(AGonderici: TGorselNesne; AOlay: TOlay);
+    procedure BilgiMesajiPencereOlayIsle(AGonderici: TGorselNesne; AOlay: TOlay);
     procedure Yaz(ASiraNo: TISayi4; AGorev: TGorev);
   public
     FAktifGrv: TISayi4;                 // o an çalýþan program
@@ -129,6 +138,8 @@ type
     procedure IsaretlenenGorevleriSonlandir;
     function GorevBayrakDegeriniAl: TSayi4;
     function IliskiliProgramAl(ADosyaUzanti: string): TDosyaIliskisi;
+    procedure BilgiMesajiGoster(ABilgiMesajTipi: TBilgiMesajTipi;
+      ABaslik, AMesaj: AnsiString);
   end;
 
 var
@@ -138,8 +149,8 @@ var
 
 implementation
 
-uses gdt, dosyalar, sistemmesaj, donusum, zamanlayici, gn_islevler,
-  gn_pencere, islevler;
+uses gdt, dosyalar, sistemmesaj, zamanlayici, gn_islevler, gn_dugme, gn_pencere,
+  islevler, gn_etiket, gn_defter;
 
 const
   IstisnaAciklamaListesi: array[0..15] of string = (
@@ -180,6 +191,11 @@ const
     (Uzanti: 'bmp';  Uygulama: 'resimgor.c';   DosyaTip: dtResim),
 
     (Uzanti: '';     Uygulama: 'dsybil.c';     DosyaTip: dtDiger));
+
+var
+  DosyaYukleme: TDosyaYukleme;
+  FBMPencere: TPencere;
+  FBMKapat: TDugme;
 
 {==============================================================================
   görev nesnesi ana yükleme iþlevlerini içerir
@@ -459,6 +475,14 @@ begin
   else DosyaUzanti := '';
 
   IliskiliProgram := IliskiliProgramAl(DosyaUzanti);
+  if(IliskiliProgram.DosyaTip = dtBilinmiyor) then
+  begin
+
+    BilgiMesajiGoster(bmtBilgi, 'Dosya Hatasý', DosyaAdi + ' dosyasýný iþleyecek ' +
+      'uygulama bulunamadý!');
+    //KritikBolgedenCik(GorevKilit);
+    Exit(nil);
+  end;
 
   Degiskenler := '';
   TamDosyaYolu := Surucu + ':' + Klasor + DosyaAdi;
@@ -483,11 +507,12 @@ begin
 
   // program dosyasýný belleðe oku
   GeciciDosyaBellek := nil;
-  DosyaUyari := DosyaOku(TamDosyaYolu, GeciciDosyaBellek);
-  if not(DosyaUyari.Durum = HATA_YOK) then
+  DosyaYukleme := DosyaOku(TamDosyaYolu, GeciciDosyaBellek);
+  if not(DosyaYukleme.Durum = HATA_YOK) then
   begin
 
-    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'GOREV.PAS: ' + ATamDosyaYolu + ' dosyasý belleðe yüklenemiyor: (%d)', [DosyaUyari.Durum]);
+    BilgiMesajiGoster(bmtBilgi, 'Bellek Hatasý', Format(ATamDosyaYolu + ' dosyasý ' +
+      'belleðe yüklenemiyor: (%d)', [DosyaYukleme.Durum]));
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
 
@@ -495,7 +520,7 @@ begin
   end;
 
   // program için gereken bellek miktarýnýn *4K olarak hesaplanmasý
-  ProgramBellekU := DosyaUyari.Uzunluk;
+  ProgramBellekU := DosyaYukleme.Uzunluk;
   ProgramBellekU := ProgramBellekU - 1;
   ProgramBellekU := ((ProgramBellekU shr 12) + 1) shl 12;
 
@@ -510,26 +535,28 @@ begin
   if(DosyaBellek = nil) then
   begin
 
-    if not(GeciciDosyaBellek = nil) then FreeMem(GeciciDosyaBellek, DosyaUyari.Uzunluk);
+    BilgiMesajiGoster(bmtBilgi, 'Bellek Hatasý', ATamDosyaYolu +
+      'için yeterli bellek yok!');
 
-    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'GOREV.PAS: ' + ATamDosyaYolu + ' için yeterli bellek yok2!', []);
+    if not(GeciciDosyaBellek = nil) then FreeMem(GeciciDosyaBellek, DosyaYukleme.Uzunluk);
+
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
   end;
 
   // program dosyasýný çalýþacaðý hedef belleðe kopyala
-  Tasi2(GeciciDosyaBellek, DosyaBellek, DosyaUyari.Uzunluk);
+  Move(GeciciDosyaBellek^, DosyaBellek^, DosyaYukleme.Uzunluk);
 
   // programýn kopyalandýðý önceki belleði serbest býrak
-  if not(GeciciDosyaBellek = nil) then FreeMem(GeciciDosyaBellek, DosyaUyari.Uzunluk);
+  if not(GeciciDosyaBellek = nil) then FreeMem(GeciciDosyaBellek, DosyaYukleme.Uzunluk);
 
   // yeni görev yapýsý oluþtur
   G := GorevOlustur;
   if(G = nil) then
   begin
 
+    BilgiMesajiGoster(bmtBilgi, 'Görev Hatasý', ATamDosyaYolu + ' için görev oluþturulamýyor!');
     FreeMem(DosyaBellek, ProgramBellekU + PROGRAM_YIGIN_BELLEK);
-    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'GOREV.PAS: ' + ATamDosyaYolu + ' için görev oluþturulamýyor!', []);
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
   end;
@@ -558,8 +585,8 @@ begin
   if(Olay = nil) then
   begin
 
+    BilgiMesajiGoster(bmtBilgi, 'Bellek Hatasý', 'Olay girdisi için bellek ayrýlamýyor!');
     FreeMem(DosyaBellek, ProgramBellekU + PROGRAM_YIGIN_BELLEK);
-    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'GOREV.PAS: olay bilgisi için bellek ayrýlamýyor!', []);
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
   end;
@@ -619,7 +646,7 @@ begin
 
   PSayi4(DosyaBellek + 32)^ := 0;
   p1 := PChar(DosyaBellek + 32 + 4);
-  Tasi2(@TamDosyaYolu[1], p1, Length(TamDosyaYolu));
+  Move(TamDosyaYolu[1], p1^, Length(TamDosyaYolu));
   p1 := p1 + Length(TamDosyaYolu);
   p1^ := #0;
 
@@ -629,7 +656,7 @@ begin
 
     PSayi4(DosyaBellek + 32)^ := 1;
     Inc(p1);
-    Tasi2(@Degiskenler[1], p1, Length(Degiskenler));
+    Move(Degiskenler[1], p1^, Length(Degiskenler));
     p1 := p1 + Length(Degiskenler);
     p1^ := #0;
   end;
@@ -786,7 +813,7 @@ begin
   Olay2 := Olay1;
   Inc(Olay2);
 
-  Tasi2(Olay2, Olay1, SizeOf(TOlay) * i);
+  Move(Olay2^, Olay1^, SizeOf(TOlay) * i);
 
   // olay sayacýný azalt
   G.FOlaySayisi := i;
@@ -870,7 +897,7 @@ begin
 
   G.FDurum := gdSonlandiriliyor;
   G.FHataKodu := -1;
-  G.FESP := -1;
+  G.FESP := $FFFFFFFF;
 end;
 
 {==============================================================================
@@ -880,6 +907,7 @@ end;
 function TGorevler.Sonlandir(AGorevKimlik: TKimlik; const ASonlanmaSebebi: TISayi4 = -1): TISayi4;
 var
   G: TGorev;
+  Mesaj: AnsiString;
 begin
 
 //  while KritikBolgeyeGir(GorevKilit) = False do;
@@ -894,22 +922,24 @@ begin
   end;
 
   // görevin sonlandýrýlma bilgisini ver
-  if(ASonlanmaSebebi = -1) then
+  if(ASonlanmaSebebi <> -1) then
   begin
 
-    SISTEM_MESAJ(mtBilgi, RENK_PEMBE, 'GOREV.PAS: ' + G.FDosyaAdi + ' normal bir þekilde sonlandýrýldý...', []);
-  end
-  else
-  begin
+    Mesaj := G.FDosyaAdi + ' programý istenmeyen bir iþlem yaptýðýndan dolayý sonlandýrýldý.' + #13#10#13#10 +
+      'Hata: ' + IstisnaAciklamaListesi[ASonlanmaSebebi] + #13#10 +
+      Format('- Hata Kodu: %d', [ASonlanmaSebebi]) + #13#10 +
+      Format('- CS: $%.8x', [G.FCS]) + #13#10 +
+      Format('- DS: $%.8x', [G.FDS]) + #13#10 +
+      Format('- EIP: $%.8x', [G.FEIP]) + #13#10 +
+      Format('- ESP: $%.8x', [G.FESP]) + #13#10 +
+      Format('- EBP: $%.8x', [G.FEBP]) + #13#10 +
+      Format('- EAX: $%.8x', [G.FEAX]) + #13#10 +
+      Format('- EBX: $%.8x', [G.FEBX]) + #13#10 +
+      Format('- ECX: $%.8x', [G.FECX]) + #13#10 +
+      Format('- EDX: $%.8x', [G.FEDX]) + #13#10 +
+      Format('- EFLAGS: $%.8x', [G.FEFLAGS]);
 
-    SISTEM_MESAJ(mtHata, RENK_PEMBE, 'GOREV.PAS: ' + G.FDosyaAdi +
-      ' programý istenmeyen bir iþlem yaptýðýndan dolayý sonlandýrýldý', []);
-    SISTEM_MESAJ(mtHata, RENK_TURKUAZ, '  - Hata Kodu: ' + IntToStr(ASonlanmaSebebi) + ' - ' +
-      IstisnaAciklamaListesi[ASonlanmaSebebi], []);
-    SISTEM_MESAJ(mtHata, RENK_TURKUAZ, '  - CS: $%.8x', [G.FCS]);
-    SISTEM_MESAJ(mtHata, RENK_TURKUAZ, '  - EIP: $%.8x', [G.FEIP]);
-    SISTEM_MESAJ(mtHata, RENK_TURKUAZ, '  - ESP: $%.8x', [G.FESP]);
-    SISTEM_MESAJ(mtHata, RENK_TURKUAZ, '  - EFLAGS: $%.8x', [G.FEFLAGS]);
+    BilgiMesajiGoster(bmtAyrinti, 'Yazmaçlar', Mesaj);
   end;
 
   // göreve ait zamanlayýcýlarý durdur
@@ -1153,12 +1183,10 @@ var
   i: TSayi4;
 begin
 
-  // dosyalarla iliþkilendirilen öndeðer program
-  Result.Uzanti := ADosyaUzanti;
-  Result.Uygulama := IliskiliUygulamaListesi[0].Uygulama;
-  Result.DosyaTip := IliskiliUygulamaListesi[0].DosyaTip;
+  // öndeðer dosya tipi
+  Result.DosyaTip := dtBilinmiyor;
 
-  for i := 1 to ILISKILI_UYGULAMA_SAYISI - 1 do
+  for i := 0 to ILISKILI_UYGULAMA_SAYISI - 1 do
   begin
 
     if(IliskiliUygulamaListesi[i].Uzanti = ADosyaUzanti) then
@@ -1170,6 +1198,97 @@ begin
       Exit;
     end;
   end;
+end;
+
+{==============================================================================
+  sistemin kullanýcýya bilgi vermesini saðlar
+ ==============================================================================}
+procedure TGorevler.BilgiMesajiGoster(ABilgiMesajTipi: TBilgiMesajTipi;
+  ABaslik, AMesaj: AnsiString);
+var
+  Etiket: TEtiket;
+  Defter: TDefter;
+  Sol, Ust,
+  Gen, Yuk: TSayi4;
+
+  // pencereyi ortala
+  procedure Ortala;
+  begin
+
+    Sol := (GGNesneler.AktifMasaustu.FCizimAlani.Genislik - Gen) div 2;
+    Ust := (GGNesneler.AktifMasaustu.FCizimAlani.Yukseklik - Yuk) div 2;
+  end;
+begin
+
+  // sade bilgi mesajý
+  if(ABilgiMesajTipi = bmtBilgi) then
+  begin
+
+    Gen := 300;
+    Yuk := 100;
+    Ortala;
+
+    FBMPencere := TPencere.Create;
+    FBMPencere.Ozellestir(GGNesneler.AktifMasaustu, Sol, Ust, Gen, Yuk,
+      ptIletisim, ABaslik, RENK_BEYAZ);
+    FBMPencere.OlayYonlAdr := @BilgiMesajiPencereOlayIsle;
+
+    Etiket := TEtiket.Create;
+    Etiket.Ozellestir(ktNesne, FBMPencere, 2, 10, 296, 32, RENK_SIYAH, AMesaj);
+    Etiket.Goster;
+
+    FBMKapat := TDugme.Create;
+    FBMKapat.Ozellestir(ktNesne, FBMPencere, 110, 60, 80, 26, 'Kapat');
+    FBMKapat.OlayYonlAdr := @BilgiMesajiDugmeOlayIsle;
+    FBMKapat.Goster;
+  end
+  // ayrýntýlý bilgi mesajý
+  else if(ABilgiMesajTipi = bmtAyrinti) then
+  begin
+
+    Gen := 300;
+    Yuk := 300;
+    Ortala;
+
+    FBMPencere := TPencere.Create;
+    FBMPencere.Ozellestir(GGNesneler.AktifMasaustu, Sol, Ust, Gen, Yuk,
+      ptIletisim, ABaslik, RENK_BEYAZ);
+    FBMPencere.OlayYonlAdr := @BilgiMesajiPencereOlayIsle;
+
+    Defter := TDefter.Create;
+    Defter.Ozellestir(ktNesne, FBMPencere, 2, 2, 296, 245, RENK_BEYAZ, RENK_SIYAH,
+      True);
+    Defter.YaziEkle(PChar(AMesaj));
+    Defter.Goster;
+
+    FBMKapat := TDugme.Create;
+    FBMKapat.Ozellestir(ktNesne, FBMPencere, 110, 265, 80, 26, 'Kapat');
+    FBMKapat.OlayYonlAdr := @BilgiMesajiDugmeOlayIsle;
+    FBMKapat.Goster;
+  end;
+
+  FBMPencere.Goster;
+end;
+
+{==============================================================================
+  bilgi verme mesaj pencere olaylarýný iþler
+ ==============================================================================}
+procedure TGorevler.BilgiMesajiPencereOlayIsle(AGonderici: TGorselNesne; AOlay: TOlay);
+begin
+
+  if(AOlay.Olay = CO_SONLANDIR) then TPencere(AGonderici).Destroy;
+end;
+
+{==============================================================================
+  bilgi verme mesaj düðme olaylarýný iþler
+ ==============================================================================}
+procedure TGorevler.BilgiMesajiDugmeOlayIsle(AGonderici: TGorselNesne; AOlay: TOlay);
+var
+  D: TDugme;
+begin
+
+  D := TDugme(AGonderici);
+  if(AOlay.Olay = FO_TIKLAMA) and (D.Kimlik = FBMKapat.Kimlik) then FBMPencere.Destroy;
 end;
 
 end.

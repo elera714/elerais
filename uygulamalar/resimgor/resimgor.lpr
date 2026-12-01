@@ -6,13 +6,13 @@
   Program Adý: resimgor.lpr
   Program Ýþlevi: resim görüntüleyici program
 
-  Güncelleme Tarihi: 13/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program resimgor;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

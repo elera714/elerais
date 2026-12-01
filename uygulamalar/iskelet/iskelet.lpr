@@ -6,7 +6,7 @@
   Program Adý: iskelet.lpr
   Program Ýþlevi: ana program iskeleti
 
-  Güncelleme Tarihi: 10/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
   Bilgi: ELERA Ýþletim Sistemi program ana yapýsýnýn Lazarus nesnesel yapýsý ile uyumlu olmasý
     için gerekli çalýþmalar bu iskelet çalýþmasý üzerinden gerçekleþmektedir
@@ -15,7 +15,7 @@
 {$mode objfpc}
 program iskelet;
 
-uses anasayfafrm, islemfrm, onayfrm, _forms;
+uses anasayfafrm, islemfrm, onayfrm, n_uygulama;
 
 begin
 

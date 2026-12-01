@@ -6,7 +6,7 @@
   Dosya Adı: fat16.pas
   Dosya İşlevi: fat16 dosya sistem yönetim işlevlerini yönetir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
   Bilgi: TFAT16 nesne içeriğindeki işlevler dosyalar.pas dosyasının içeriğindeki
     işlevler ile kullanılmalıdır
@@ -326,12 +326,17 @@ begin
       if(Sonuc = HATA_YOK) then
       begin
 
-        Tasi2(Bellek, AHedefBellek, KopyalanacakVeriU);
+        Move(Bellek^, AHedefBellek^, KopyalanacakVeriU);
 
         // okunacak bilginin yerleştirileceği bir sonraki adresi belirle
         AHedefBellek := AHedefBellek + KopyalanacakVeriU;
 
-        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then Exit;
+        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then
+        begin
+
+          FreeMem(Bellek, KBS * 512);
+          Exit;
+        end;
       end;
 
     // eğer 0xFFF8..0xFFFF aralığındaysa bu dosyanın en son zinciridir

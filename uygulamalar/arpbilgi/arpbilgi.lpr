@@ -6,13 +6,13 @@
   Program Adý: arpbilgi.lpr
   Program Ýþlevi: ARP girdileri hakkýnda bilgi verir
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program saat;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

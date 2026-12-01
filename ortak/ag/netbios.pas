@@ -6,7 +6,7 @@
   Dosya Adý: netbios.pas
   Dosya Ýþlevi: netbios tutanak iþlevlerini yönetir
 
-  Güncelleme Tarihi: 05/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -41,7 +41,7 @@ type
 
 implementation
 
-uses sistemmesaj, donusum, islevler, baglantilar;
+uses sistemmesaj, donusum, baglantilar, sysutils;
 
 constructor TNetBios.Create(ABaglanti: TObject);
 begin

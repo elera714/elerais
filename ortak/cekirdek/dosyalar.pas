@@ -6,7 +6,7 @@
   Dosya Adý: dosyalar.pas
   Dosya Ýþlevi: dosya (file) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 21/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -74,8 +74,6 @@ var
   GDosyalar: TDosyalar;
   // dosya çalýþtýrma iþlevi için gerekli yapý
   DosyaCalistir: TDosyaYukleme;
-  // dosya çalýþtýrma aþamasýnda oluþan hatalarý göstermek için oluþturulan program yönetimi
-  DosyaUyari: TDosyaYukleme;
 
 implementation
 

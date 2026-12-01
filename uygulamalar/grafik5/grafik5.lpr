@@ -6,13 +6,13 @@
   Program Adı: grafik5.lpr
   Program İşlevi: çoklu dikdörtgen / kare çizim programı - double değer testi
 
-  Güncelleme Tarihi: 21/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program grafik5;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

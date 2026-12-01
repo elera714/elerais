@@ -17,7 +17,7 @@ Interface
 
 uses unixtype;
 
-{$i errnostr.inc} // BSD or Linux ones
+{$i ..\linux\errnostr.inc} // BSD or Linux ones
 
 Function  StrError(err:cint):string;
 Procedure PError(const s:string; Errno : cint);

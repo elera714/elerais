@@ -7,11 +7,13 @@ program testsrc;
   Program Adý: testsrc.lpr
   Program Ýþlevi: temel aygýt sürücü (device driver) kod dosyasý
 
-  Güncelleme Tarihi: 20/09/2024
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 {$asmmode intel}
+uses yapilar;
+
 type
   TAygitSurucusu = record
     AygitAdi: string[30];

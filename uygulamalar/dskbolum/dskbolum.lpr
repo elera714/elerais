@@ -6,13 +6,13 @@
   Program Adý: dskbolum.lpr
   Program Ýþlevi: sistemdeki mantýksal sürücü bilgisini verir
 
-  Güncelleme Tarihi: 17/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program dskbolum;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

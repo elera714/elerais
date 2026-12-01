@@ -6,7 +6,7 @@
   Dosya Adý: idt.pas
   Dosya Ýþlevi: kesme servis rutinlerini (isr) içerir
 
-  Güncelleme Tarihi: 24/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -28,19 +28,19 @@ const
   USTSINIR_IDT = $35;
 
 type
-  PYazmaclar0 = ^TYazmaclar0;
-  TYazmaclar0 = packed record
-    DS, ES, SS, FS, GS,
-    EDI, ESI, EBP, ESP, EBX, EDX, ECX, EAX: TSayi4;
-    ISRNo, EIP, CS, EFLAGS, OrjESP: TSayi4;
-  end;
-
-type
   PYazmaclar1 = ^TYazmaclar1;
   TYazmaclar1 = packed record
     DS, ES, SS, FS, GS,
     EDI, ESI, EBP, ESP, EBX, EDX, ECX, EAX: TSayi4;
     ISRNo, HataKodu, EIP, CS, EFLAGS, OrjESP: TSayi4;
+  end;
+
+type
+  PYazmaclar2 = ^TYazmaclar2;
+  TYazmaclar2 = packed record
+    DS, ES, SS, FS, GS,
+    EDI, ESI, EBP, ESP, EBX, EDX, ECX, EAX: TSayi4;
+    ISRNo, EIP, CS, EFLAGS, OrjESP: TSayi4;
   end;
 
 type
@@ -96,8 +96,10 @@ procedure KesmeIslevi30;
 procedure KesmeIslevi31;
 procedure KesmeIslevi32;
 procedure KesmeIslevi33;
-procedure YazmacGoruntuleHY(AYazmaclar0: PYazmaclar0);
-procedure YazmacGoruntuleHV(AYazmaclar1: PYazmaclar1);
+procedure YazmaclariKaydet1;
+procedure YazmaclariKaydet2;
+procedure YazmacGoruntule1(AYazmaclar1: PYazmaclar1);
+procedure YazmacGoruntule2(AYazmaclar2: PYazmaclar2);
 
 implementation
 
@@ -218,29 +220,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $00
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$00
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -252,29 +236,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $01
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$01
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -286,29 +252,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $02
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$02
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -320,29 +268,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $03
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$03
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -354,29 +284,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $04
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$04
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -388,29 +300,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $05
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$05
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -422,29 +316,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $06
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$06
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -469,8 +345,6 @@ asm
   { TODO : yapýlandýrýlacak }
   clts
 
-  mov   al,$20
-  out   PIC1_KOMUT,al
   pop   eax
   mov   ds,ax
   mov   es,ax
@@ -489,29 +363,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $08
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$08
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -523,29 +379,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $09
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$09
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -557,29 +395,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0A
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$0A
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -591,29 +411,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0B
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$0B
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -625,29 +427,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0C
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$0C
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -659,42 +443,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0D
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-
-  mov   eax,$0D
-  mov   [esi + TGorev.FHataKodu],eax
-
-  mov   eax,[esp + 04]
-  mov   [esi + TGorev.FEIP],eax
-
-  mov   eax,[esp + 08]
-  mov   [esi + TGorev.FCS],eax
-
-  mov   eax,[esp + 12]
-  mov   [esi + TGorev.FEFLAGS],eax
-
-  mov   eax,[esp + 16]
-  mov   [esi + TGorev.FESP],eax
-
-//  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -706,29 +459,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0E
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$0E
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -740,29 +475,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $0F
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$0F
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -774,29 +491,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $10
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$10
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -808,29 +507,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $11
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$11
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -842,29 +523,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $12
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$12
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -876,30 +539,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $13
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$13
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   eax,esp
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -911,29 +555,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $14
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$14
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -945,29 +571,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $15
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$15
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -979,29 +587,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $16
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$16
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1013,29 +603,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $17
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$17
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1047,29 +619,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $18
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$18
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1081,29 +635,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $19
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$19
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1115,29 +651,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1A
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1A
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1149,29 +667,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1B
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1B
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1183,29 +683,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1C
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1C
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1217,29 +699,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1D
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1D
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1251,29 +715,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1E
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1E
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet1
 end;
 
 {==============================================================================
@@ -1285,29 +731,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $1F
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$1F
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1323,29 +751,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $30
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$30
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1357,29 +767,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $31
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$31
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1391,29 +783,11 @@ asm
   // tüm kesmeleri durdur
   cli
 
-  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
-  mov   ax,SECICI_SISTEM_VERI * 8
-  mov   ds,ax
+  // hata kodu
+  push  DWORD $32
 
-  // programý ilgili deðerlerle iþaretle
-  mov   esi,[GGorevler]
-  mov   eax,[esi + TGorevler.FAktifGrv]
-  imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$32
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
-
-  int   $20
-
-@@son: jmp @@son
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
 end;
 
 {==============================================================================
@@ -1425,53 +799,176 @@ asm
   // tüm kesmeleri durdur
   cli
 
+  // hata kodu
+  push  DWORD $33
+
+  // tüm yazmaçlarý kaydet
+  call  YazmaclariKaydet2
+end;
+
+{==============================================================================
+  yazmaçlarý görevin yazmaç deðiþkenlerine yazar - hata kodu var
+ ==============================================================================}
+procedure YazmaclariKaydet1; nostackframe; assembler;
+asm
+
+  // yazmaçlarý yýðýna at
+  pushad
+
+{ yýðýn durumu
+  +00 EDI                       <---- pushad son
+  +04 ESI
+  +08 EBP
+  +12 ESP                       pushad öncesi esp deðeri
+  +16 EBX
+  +20 EDX
+  +24 ECX
+  +28 EAX                       <---- pushad baþ
+
+  +32 iþlev eip
+  +36 hata kodu - program
+
+  +40 hata kodu                 <---- kesme ile yýðýna atýlan - son
+  +44 EIP
+  +48 CS
+  +52 EFLAGS
+  +56 Ring3 ESP
+  +60 Ring3 SS                  <---- kesme ile yýðýna atýlan - baþ }
+
   // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
   mov   ax,SECICI_SISTEM_VERI * 8
   mov   ds,ax
+  mov   es,ax
 
   // programý ilgili deðerlerle iþaretle
   mov   esi,[GGorevler]
   mov   eax,[esi + TGorevler.FAktifGrv]
   imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
+  mov   edi,[esi + TGorevler.FGorevListesi + eax]
+
   mov   eax,TGorevDurum(gdSonlandiriliyor)
-  mov   [esi + TGorev.FDurum],eax
-  mov   eax,$33
-  mov   [esi + TGorev.FHataKodu],eax
-  mov   [esi + TGorev.FESP],esp
-
-  add   esp,4
-
-  mov   al,$20
-  out   PIC1_KOMUT,al
+  mov   [edi + TGorev.FDurum],eax
+  mov   eax,[esp + 00]
+  mov   [edi + TGorev.FEDI],eax
+  mov   eax,[esp + 04]
+  mov   [edi + TGorev.FESI],eax
+  mov   eax,[esp + 08]
+  mov   [edi + TGorev.FEBP],eax
+  mov   eax,[esp + 16]
+  mov   [edi + TGorev.FEBX],eax
+  mov   eax,[esp + 20]
+  mov   [edi + TGorev.FEDX],eax
+  mov   eax,[esp + 24]
+  mov   [edi + TGorev.FECX],eax
+  mov   eax,[esp + 28]
+  mov   [edi + TGorev.FEAX],eax
+  mov   eax,[esp + 36]
+  mov   [edi + TGorev.FHataKodu],eax
+  mov   eax,[esp + 44]
+  mov   [edi + TGorev.FEIP],eax
+  mov   eax,[esp + 48]
+  mov   [edi + TGorev.FCS],eax
+  mov   eax,[esp + 52]
+  mov   [edi + TGorev.FEFLAGS],eax
+  mov   eax,[esp + 56]
+  mov   [edi + TGorev.FESP],eax
+  mov   [edi + TGorev.FRing3ESP],eax
+  mov   eax,[esp + 60]
+  // aþaðýdaki 3 deðer eþittir
+  mov   [edi + TGorev.FSS],eax
+  mov   [edi + TGorev.FES],eax
+  mov   [edi + TGorev.FDS],eax
+  mov   [edi + TGorev.FRing3SS],eax
 
   int   $20
 
-@@son: jmp @@son
+@@son:
+  jmp   @@son
 end;
 
 {==============================================================================
-  yazmaç içeriklerini görüntüle
+  yazmaçlarý görevin yazmaç deðiþkenlerine yazar - hata kodu yok
  ==============================================================================}
-procedure YazmacGoruntuleHY(AYazmaclar0: PYazmaclar0);
-begin
+procedure YazmaclariKaydet2; nostackframe; assembler;
+asm
 
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, 'Görev: %d, Kesme: %d', [GGorevler.FAktifGrv, AYazmaclar0^.ISRNo]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EIP: %x, ESP: %x', [AYazmaclar0^.EIP, AYazmaclar0^.ESP]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   CS: %x,  DS: %x', [AYazmaclar0^.CS, AYazmaclar0^.DS]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   ES: %x,  SS: %x', [AYazmaclar0^.ES, AYazmaclar0^.SS]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   FS: %x,  GS: %x', [AYazmaclar0^.FS, AYazmaclar0^.GS]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EAX: %x, EBX: %x', [AYazmaclar0^.EAX, AYazmaclar0^.EBX]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ECX: %x, EDX: %x', [AYazmaclar0^.ECX, AYazmaclar0^.EDX]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ESI: %x, EDI: %x', [AYazmaclar0^.ESI, AYazmaclar0^.EDI]);
-  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EBP: %x, FLG: %x', [AYazmaclar0^.EBP, AYazmaclar0^.EFLAGS]);
-  asm @@abc: jmp @@abc end;
+  // yazmaçlarý yýðýna at
+  pushad
+
+{ yýðýn durumu
+  +00 EDI                       <---- pushad son
+  +04 ESI
+  +08 EBP
+  +12 ESP                       pushad öncesi esp deðeri
+  +16 EBX
+  +20 EDX
+  +24 ECX
+  +28 EAX                       <---- pushad baþ
+
+  +32 iþlev eip
+  +36 hata kodu - program
+
+  +40 EIP                       <---- kesme ile yýðýna atýlan - son
+  +44 CS
+  +48 EFLAGS
+  +52 Ring3 ESP
+  +56 Ring3 SS                  <---- kesme ile yýðýna atýlan - baþ }
+
+  // ds ve es yazmaçlarýný sistem yazmaçlarýna ayarla
+  mov   ax,SECICI_SISTEM_VERI * 8
+  mov   ds,ax
+  mov   es,ax
+
+  // programý ilgili deðerlerle iþaretle
+  mov   esi,[GGorevler]
+  mov   eax,[esi + TGorevler.FAktifGrv]
+  imul  eax,SizeOf(TGorev)
+  mov   edi,[esi + TGorevler.FGorevListesi + eax]
+
+  mov   eax,TGorevDurum(gdSonlandiriliyor)
+  mov   [edi + TGorev.FDurum],eax
+  mov   eax,[esp + 00]
+  mov   [edi + TGorev.FEDI],eax
+  mov   eax,[esp + 04]
+  mov   [edi + TGorev.FESI],eax
+  mov   eax,[esp + 08]
+  mov   [edi + TGorev.FEBP],eax
+  mov   eax,[esp + 16]
+  mov   [edi + TGorev.FEBX],eax
+  mov   eax,[esp + 20]
+  mov   [edi + TGorev.FEDX],eax
+  mov   eax,[esp + 24]
+  mov   [edi + TGorev.FECX],eax
+  mov   eax,[esp + 28]
+  mov   [edi + TGorev.FEAX],eax
+  mov   eax,[esp + 36]
+  mov   [edi + TGorev.FHataKodu],eax
+  mov   eax,[esp + 40]
+  mov   [edi + TGorev.FEIP],eax
+  mov   eax,[esp + 44]
+  mov   [edi + TGorev.FCS],eax
+  mov   eax,[esp + 48]
+  mov   [edi + TGorev.FEFLAGS],eax
+  mov   eax,[esp + 52]
+  mov   [edi + TGorev.FESP],eax
+  mov   [edi + TGorev.FRing3ESP],eax
+  mov   eax,[esp + 56]
+  // aþaðýdaki 3 deðer eþittir
+  mov   [edi + TGorev.FSS],eax
+  mov   [edi + TGorev.FES],eax
+  mov   [edi + TGorev.FDS],eax
+  mov   [edi + TGorev.FRing3SS],eax
+
+  int   $20
+
+@@son:
+  jmp   @@son
 end;
 
 {==============================================================================
-  hata kodu da dahil yazmaç içeriklerini görüntüle
+  hata kodu da dahil yazmaç içeriklerini görüntüle - hata kodu var
  ==============================================================================}
-procedure YazmacGoruntuleHV(AYazmaclar1: PYazmaclar1);
+procedure YazmacGoruntule1(AYazmaclar1: PYazmaclar1);
 begin
 
   SISTEM_MESAJ(mtHata, RENK_SIYAH, 'Görev: %d, Kesme: %d, Hata Kodu: %d', [GGorevler.FAktifGrv,
@@ -1484,7 +981,25 @@ begin
   SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ECX: %x, EDX: %x', [AYazmaclar1^.ECX, AYazmaclar1^.EDX]);
   SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ESI: %x, EDI: %x', [AYazmaclar1^.ESI, AYazmaclar1^.EDI]);
   SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EBP: %x, FLG: %x', [AYazmaclar1^.EBP, AYazmaclar1^.EFLAGS]);
-  asm @@abc: jmp @@abc end;
+  asm @@: jmp @@ end;
+end;
+
+{==============================================================================
+  yazmaç içeriklerini görüntüle - hata kodu yok
+ ==============================================================================}
+procedure YazmacGoruntule2(AYazmaclar2: PYazmaclar2);
+begin
+
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, 'Görev: %d, Kesme: %d', [GGorevler.FAktifGrv, AYazmaclar2^.ISRNo]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EIP: %x, ESP: %x', [AYazmaclar2^.EIP, AYazmaclar2^.ESP]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   CS: %x,  DS: %x', [AYazmaclar2^.CS, AYazmaclar2^.DS]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   ES: %x,  SS: %x', [AYazmaclar2^.ES, AYazmaclar2^.SS]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '   FS: %x,  GS: %x', [AYazmaclar2^.FS, AYazmaclar2^.GS]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EAX: %x, EBX: %x', [AYazmaclar2^.EAX, AYazmaclar2^.EBX]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ECX: %x, EDX: %x', [AYazmaclar2^.ECX, AYazmaclar2^.EDX]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  ESI: %x, EDI: %x', [AYazmaclar2^.ESI, AYazmaclar2^.EDI]);
+  SISTEM_MESAJ(mtHata, RENK_SIYAH, '  EBP: %x, FLG: %x', [AYazmaclar2^.EBP, AYazmaclar2^.EFLAGS]);
+  asm @@: jmp @@ end;
 end;
 
 end.

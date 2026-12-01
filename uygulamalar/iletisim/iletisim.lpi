@@ -39,7 +39,8 @@
       <Unit0>
         <Filename Value="iletisim.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="48"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -418,27 +419,24 @@
       </Unit63>
       <Unit64>
         <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="-1"/>
         <CursorPos X="43" Y="14"/>
         <UsageCount Value="17"/>
-        <Loaded Value="True"/>
       </Unit64>
       <Unit65>
         <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <EditorIndex Value="7"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="229"/>
         <CursorPos X="39" Y="244"/>
         <UsageCount Value="17"/>
-        <Loaded Value="True"/>
       </Unit65>
       <Unit66>
         <Filename Value="../../rtl_uygulama/linux/linux.pp"/>
         <UnitName Value="Linux"/>
-        <EditorIndex Value="5"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="7"/>
         <CursorPos X="44" Y="28"/>
         <UsageCount Value="17"/>
-        <Loaded Value="True"/>
       </Unit66>
       <Unit67>
         <Filename Value="../../rtl_uygulama/linux/n_genel.pas"/>
@@ -458,11 +456,10 @@
       </Unit69>
       <Unit70>
         <Filename Value="../../rtl_uygulama/linux/system.pp"/>
-        <EditorIndex Value="6"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="4"/>
         <CursorPos X="73" Y="34"/>
         <UsageCount Value="17"/>
-        <Loaded Value="True"/>
       </Unit70>
       <Unit71>
         <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
@@ -477,10 +474,9 @@
       </Unit72>
       <Unit73>
         <Filename Value="../../rtl_uygulama/unix/sysunixh.inc"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="-1"/>
         <CursorPos X="33" Y="14"/>
         <UsageCount Value="11"/>
-        <Loaded Value="True"/>
       </Unit73>
       <Unit74>
         <Filename Value="../../rtl_uygulama/unix/ports.pp"/>
@@ -503,22 +499,19 @@
       </Unit76>
       <Unit77>
         <Filename Value="../../rtl_uygulama/inc/systemh.inc"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit77>
       <Unit78>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="151"/>
-        <CursorPos X="38" Y="169"/>
+        <CursorPos Y="8"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit78>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="23" HistoryIndex="22">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="151" Column="20" TopLine="134"/>
@@ -604,38 +597,13 @@
         <Caret Line="31" Column="15" TopLine="10"/>
       </Position21>
       <Position22>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="115" Column="39" TopLine="99"/>
+        <Filename Value="iletisim.lpr"/>
+        <Caret Line="9" Column="33"/>
       </Position22>
       <Position23>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="8"/>
       </Position23>
-      <Position24>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="26" Column="50"/>
-      </Position24>
-      <Position25>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="80" Column="32" TopLine="60"/>
-      </Position25>
-      <Position26>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-      </Position26>
-      <Position27>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="37" Column="47" TopLine="9"/>
-      </Position27>
-      <Position28>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="112" Column="27" TopLine="107"/>
-      </Position28>
-      <Position29>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-      </Position29>
-      <Position30>
-        <Filename Value="../../rtl_uygulama/linux/n_iletisim.pas"/>
-        <Caret Line="14" Column="43"/>
-      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -647,7 +615,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

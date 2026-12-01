@@ -3,7 +3,7 @@ unit islemfrm;
 
 interface
 
-uses gn_pencere, n_gorev, gn_dugme, _forms;
+uses n_uygulama, yapilar, gn_pencere, n_gorev, gn_dugme;
 
 type
   TfrmIslem = object(TForm)

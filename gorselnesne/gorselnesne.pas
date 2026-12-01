@@ -6,7 +6,7 @@
   Dosya Adı: gorselnesne.pas
   Dosya İşlevi: tüm görsel nesnelerin türediği temel görsel ana yapı
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
   Bilgi: bu görsel yapı, tüm nesnelerin ihtiyaç duyabileceği ana yapıları içerir
 
@@ -137,7 +137,7 @@ type
 implementation
 
 uses src_ps2, genel8x16, donusum, bmp, gn_islevler, gn_pencere, hamresim, gorev,
-  src_vesa20, sistem;
+  src_vesa20, sistem, sysutils;
 
 {==============================================================================
   görsel ana nesneyi oluşturur
@@ -796,14 +796,39 @@ begin
   else //if(AYaziHiza.Dikey = dhUst) then
     Ust := AAlan.Ust;
 
-  for i := 1 to j do
+  // sol üste hizalı yazılar aşağı limite doğru kaydırılarak yazılacak
+  if(AYaziHiza.Yatay = yhSol) and (AYaziHiza.Dikey = dhUst) then
   begin
 
-    // karakteri yaz
-    HarfYaz(AGorselNesne, Sol, Ust, AYazi[i], RENK_YOK, ARenk);
+    for i := 1 to j do
+    begin
 
-    // karakter genişliğini genişlik değerine ekle
-    Sol := Sol + 8;
+      // karakteri yaz
+      HarfYaz(AGorselNesne, Sol, Ust, AYazi[i], RENK_YOK, ARenk);
+
+      // karakter genişliğini genişlik değerine ekle
+      Sol := Sol + 8;
+      if(Sol > AAlan.Sag) then
+      begin
+
+        Sol := AAlan.Sol;
+        Ust := Ust + 16;
+        if(Ust > AAlan.Alt) then Exit;
+      end;
+    end;
+  end
+  else
+  begin
+
+    for i := 1 to j do
+    begin
+
+      // karakteri yaz
+      HarfYaz(AGorselNesne, Sol, Ust, AYazi[i], RENK_YOK, ARenk);
+
+      // karakter genişliğini genişlik değerine ekle
+      Sol := Sol + 8;
+    end;
   end;
 end;
 

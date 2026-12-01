@@ -33,12 +33,13 @@
         </Mode0>
       </Modes>
     </RunParams>
-    <Units Count="13">
+    <Units Count="64">
       <Unit0>
         <Filename Value="yzmcgor.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="17" Y="13"/>
-        <UsageCount Value="21"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
+        <UsageCount Value="24"/>
         <Loaded Value="True"/>
       </Unit0>
       <Unit1>
@@ -94,14 +95,14 @@
         <WindowIndex Value="-1"/>
         <TopLine Value="-1"/>
         <CursorPos X="-1" Y="-1"/>
-        <UsageCount Value="20"/>
+        <UsageCount Value="23"/>
         <DefaultSyntaxHighlighter Value="None"/>
       </Unit9>
       <Unit10>
         <Filename Value="derle.bat"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="20"/>
+        <UsageCount Value="23"/>
         <DefaultSyntaxHighlighter Value="Bat"/>
       </Unit10>
       <Unit11>
@@ -116,133 +117,324 @@
       <Unit12>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="52"/>
-        <CursorPos X="8" Y="61"/>
-        <UsageCount Value="20"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="23"/>
         <Loaded Value="True"/>
       </Unit12>
+      <Unit13>
+        <Filename Value="../../rtl_uygulama/linux/_forms.pp"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="../../rtl_uygulama/elera/n_gorev.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="22" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="../../rtl_uygulama/elera/elera.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="81" Y="23"/>
+        <UsageCount Value="11"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="../../rtl_uygulama/elera/n_ekran.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="../../rtl_uygulama/linux/linux.pp"/>
+        <UnitName Value="Linux"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="10"/>
+        <CursorPos X="59" Y="36"/>
+        <UsageCount Value="10"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="../../../../../../../lazarus/fpc/3.0.4/source/rtl/unix/unixtype.pp"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit18>
+      <Unit19>
+        <Filename Value="../../../../../../../lazarus/fpc/3.0.4/source/rtl/unix/baseunix.pp"/>
+        <UnitName Value="BaseUnix"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="../../rtl_uygulama/elera/elera.inc"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit20>
+      <Unit21>
+        <Filename Value="../../rtl_uygulama/linux/system.pp"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="75" Y="36"/>
+        <UsageCount Value="11"/>
+      </Unit21>
+      <Unit22>
+        <Filename Value="../../rtl_uygulama/inc/thread.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="511"/>
+        <CursorPos X="10" Y="511"/>
+        <UsageCount Value="10"/>
+      </Unit22>
+      <Unit23>
+        <Filename Value="../../rtl_uygulama/inc/mathh.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="89"/>
+        <CursorPos X="14" Y="89"/>
+        <UsageCount Value="10"/>
+      </Unit23>
+      <Unit24>
+        <Filename Value="../../rtl_uygulama/inc/systemh.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="1070"/>
+        <CursorPos X="13" Y="1070"/>
+        <UsageCount Value="10"/>
+      </Unit24>
+      <Unit25>
+        <Filename Value="../../rtl_uygulama/elera/paylasim.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="40"/>
+        <UsageCount Value="10"/>
+      </Unit25>
+      <Unit26>
+        <Filename Value="../../rtl_uygulama/elera/elera_tip.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit26>
+      <Unit27>
+        <Filename Value="../../rtl_uygulama/elera/gn_masaustu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit27>
+      <Unit28>
+        <Filename Value="../../rtl_uygulama/elera/n_tuval.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit28>
+      <Unit29>
+        <Filename Value="../../rtl_uygulama/elera/gn_pencere.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit29>
+      <Unit30>
+        <Filename Value="../../rtl_uygulama/elera/gn_defter.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit30>
+      <Unit31>
+        <Filename Value="../../rtl_uygulama/elera/gn_panel.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit31>
+      <Unit32>
+        <Filename Value="../../rtl_uygulama/elera/gn_dugme.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit32>
+      <Unit33>
+        <Filename Value="../../rtl_uygulama/elera/gn_gucdugmesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit33>
+      <Unit34>
+        <Filename Value="../../rtl_uygulama/elera/gn_listekutusu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit34>
+      <Unit35>
+        <Filename Value="../../rtl_uygulama/elera/gn_islemgostergesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="9"/>
+        <UsageCount Value="10"/>
+      </Unit35>
+      <Unit36>
+        <Filename Value="../../rtl_uygulama/elera/gn_onaykutusu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit36>
+      <Unit37>
+        <Filename Value="../../rtl_uygulama/elera/gn_giriskutusu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit37>
+      <Unit38>
+        <Filename Value="../../rtl_uygulama/elera/gn_degerdugmesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit38>
+      <Unit39>
+        <Filename Value="../../rtl_uygulama/elera/gn_etiket.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit39>
+      <Unit40>
+        <Filename Value="../../rtl_uygulama/elera/gn_durumcubugu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit40>
+      <Unit41>
+        <Filename Value="../../rtl_uygulama/elera/gn_secimdugmesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit41>
+      <Unit42>
+        <Filename Value="../../rtl_uygulama/elera/gn_baglanti.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit42>
+      <Unit43>
+        <Filename Value="../../rtl_uygulama/elera/gn_resim.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit43>
+      <Unit44>
+        <Filename Value="../../rtl_uygulama/elera/gn_menu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit44>
+      <Unit45>
+        <Filename Value="../../rtl_uygulama/elera/n_zamanlayici.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="17"/>
+        <UsageCount Value="10"/>
+      </Unit45>
+      <Unit46>
+        <Filename Value="../../rtl_uygulama/elera/n_sistemmesaj.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="20" Y="5"/>
+        <UsageCount Value="10"/>
+      </Unit46>
+      <Unit47>
+        <Filename Value="../../rtl_uygulama/elera/n_iletisim.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit47>
+      <Unit48>
+        <Filename Value="../../rtl_uygulama/elera/n_dns.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="22" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit48>
+      <Unit49>
+        <Filename Value="../../rtl_uygulama/elera/gn_listegorunum.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="19"/>
+        <UsageCount Value="10"/>
+      </Unit49>
+      <Unit50>
+        <Filename Value="../../rtl_uygulama/elera/gn_resimdugmesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit50>
+      <Unit51>
+        <Filename Value="../../rtl_uygulama/elera/yapilar.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="1050"/>
+        <CursorPos Y="1091"/>
+        <UsageCount Value="11"/>
+      </Unit51>
+      <Unit52>
+        <Filename Value="../../rtl_uygulama/elera/n_genel.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit52>
+      <Unit53>
+        <Filename Value="../../rtl_uygulama/elera/n_giysi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit53>
+      <Unit54>
+        <Filename Value="../../rtl_uygulama/elera/n_depolama.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="32" Y="10"/>
+        <UsageCount Value="10"/>
+      </Unit54>
+      <Unit55>
+        <Filename Value="../../rtl_uygulama/elera/_forms.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="28" Y="11"/>
+        <UsageCount Value="11"/>
+      </Unit55>
+      <Unit56>
+        <Filename Value="../../rtl_uygulama/elera/gn_kaydirmacubugu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit56>
+      <Unit57>
+        <Filename Value="../../rtl_uygulama/elera/gn_karmaliste.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit57>
+      <Unit58>
+        <Filename Value="../../rtl_uygulama/elera/gn_acilirmenu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit58>
+      <Unit59>
+        <Filename Value="../../rtl_uygulama/elera/gn_degerlistesi.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit59>
+      <Unit60>
+        <Filename Value="../../rtl_uygulama/elera/gn_izgara.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit60>
+      <Unit61>
+        <Filename Value="../../rtl_uygulama/elera/gn_renksecici.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit61>
+      <Unit62>
+        <Filename Value="../../rtl_uygulama/elera/gn_araccubugu.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="14" Y="18"/>
+        <UsageCount Value="10"/>
+      </Unit62>
+      <Unit63>
+        <Filename Value="../../rtl_uygulama/elera/gn_sayfakontrol.pas"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos Y="19"/>
+        <UsageCount Value="10"/>
+      </Unit63>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="2" HistoryIndex="1">
       <Position1>
         <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="51" Column="51" TopLine="28"/>
+        <Caret Line="9" Column="33"/>
       </Position1>
       <Position2>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="28" Column="42" TopLine="14"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="6" Column="26"/>
       </Position2>
-      <Position3>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="16" Column="49"/>
-      </Position3>
-      <Position4>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="19" Column="44"/>
-      </Position4>
-      <Position5>
-        <Filename Value="yzmcgor.lpr"/>
-      </Position5>
-      <Position6>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="39" Column="32" TopLine="19"/>
-      </Position6>
-      <Position7>
-        <Filename Value="yzmcgor.lpr"/>
-      </Position7>
-      <Position8>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="14" Column="8"/>
-      </Position8>
-      <Position9>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="22" Column="8"/>
-      </Position9>
-      <Position10>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="23" Column="10"/>
-      </Position10>
-      <Position11>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="24" Column="14"/>
-      </Position11>
-      <Position12>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="26" Column="6"/>
-      </Position12>
-      <Position13>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="51" Column="38" TopLine="39"/>
-      </Position13>
-      <Position14>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="8"/>
-      </Position14>
-      <Position15>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="25" Column="7" TopLine="7"/>
-      </Position15>
-      <Position16>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="10" Column="33"/>
-      </Position16>
-      <Position17>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="39" Column="27" TopLine="21"/>
-      </Position17>
-      <Position18>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="10" Column="23"/>
-      </Position18>
-      <Position19>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="70" Column="5" TopLine="35"/>
-      </Position19>
-      <Position20>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="20" Column="57"/>
-      </Position20>
-      <Position21>
-        <Filename Value="yzmcgor.lpr"/>
-        <Caret Line="13" Column="17"/>
-      </Position21>
-      <Position22>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="39" Column="69" TopLine="16"/>
-      </Position22>
-      <Position23>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="49" Column="4" TopLine="28"/>
-      </Position23>
-      <Position24>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="55" Column="7" TopLine="37"/>
-      </Position24>
-      <Position25>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="58" Column="6" TopLine="40"/>
-      </Position25>
-      <Position26>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="60" Column="12" TopLine="42"/>
-      </Position26>
-      <Position27>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="67" Column="6" TopLine="45"/>
-      </Position27>
-      <Position28>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="72" Column="11" TopLine="55"/>
-      </Position28>
-      <Position29>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="71" Column="37" TopLine="57"/>
-      </Position29>
-      <Position30>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="17" Column="20"/>
-      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -254,7 +446,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

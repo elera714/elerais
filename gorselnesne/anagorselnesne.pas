@@ -6,7 +6,7 @@
   Dosya Adý: anagorselnesne.pas
   Dosya Ýþlevi: görsel nesne yapýsýnýn ortak / temel deðiþkenlerini içerir
 
-  Güncelleme Tarihi: 30/08/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -130,7 +130,7 @@ var
 
 implementation
 
-uses donusum;
+uses sysutils;
 
 {==============================================================================
   görsel ana nesneyi oluþturur

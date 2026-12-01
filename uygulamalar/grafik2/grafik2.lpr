@@ -6,13 +6,13 @@
   Program Adı: grafik2.lpr
   Program İşlevi: grafik test programı
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program grafik2;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

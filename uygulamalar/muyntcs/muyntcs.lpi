@@ -39,7 +39,7 @@
         <Filename Value="muyntcs.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="109"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -672,11 +672,10 @@
       </Unit117>
       <Unit118>
         <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="239"/>
         <CursorPos X="38" Y="258"/>
         <UsageCount Value="16"/>
-        <Loaded Value="True"/>
       </Unit118>
       <Unit119>
         <Filename Value="../../rtl_uygulama/linux/linux.pp"/>
@@ -688,6 +687,7 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="16" Y="7"/>
         <UsageCount Value="31"/>
         <Loaded Value="True"/>
       </Unit120>
@@ -713,7 +713,7 @@
         <UsageCount Value="10"/>
       </Unit123>
     </Units>
-    <JumpHistory Count="28" HistoryIndex="27">
+    <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="148" Column="35" TopLine="131"/>
@@ -826,6 +826,14 @@
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="153" Column="38" TopLine="139"/>
       </Position28>
+      <Position29>
+        <Filename Value="muyntcs.lpr"/>
+        <Caret Line="26" Column="64"/>
+      </Position29>
+      <Position30>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="7" Column="16"/>
+      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -837,7 +845,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

@@ -6,7 +6,7 @@
   Dosya Adý: src_ide.pas
   Dosya Ýþlevi: ide aygýt sürücüsü
 
-  Güncelleme Tarihi: 17/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -18,9 +18,6 @@ interface
 
 uses paylasim, port, aygit;
 
-type
-  PBoolean = ^Boolean;
-
 const
   USTSINIR_IDE_AYGIT_SAYISI         = 8;
   BEKLEME_SURESI                    = 3;
@@ -28,6 +25,7 @@ const
 const
   ATAYAZMAC_VERI                    = $00;    // okunabilir / yazýlabilir
   ATAYAZMAC_HATA                    = $01;    // okunabilir
+  ATAYAZMAC_OZELLIK                 = $01;    // yazýlabilir
   ATAYAZMAC_SEKTORSAYISI            = $02;    // okunabilir / yazýlabilir
   ATAYAZMAC_SEKTOR_A8               = $03;    // okunabilir / yazýlabilir - Alt 8 bit
   ATAYAZMAC_SEKTOR_O8               = $04;    // okunabilir / yazýlabilir - Orta 8 bit
@@ -51,7 +49,28 @@ const
   ATA_KANAL0                        = 0;
   ATA_KANAL1                        = 1;
 
+  ATAPI_SEKTOR_BOYUT                = 2048;
+
   KOMUT_AYGITTANIMLA                = $EC;
+  KOMUT_ATAPI_PAKET                 = $A0;
+  KOMUT_ATAPI_OKU                   = $28;
+
+type
+  PBoolean = ^Boolean;
+
+type
+  TIDEKayit = record
+    AnaPort, KontrolPort,
+    AnaKanal,               // master / slave kanalý
+    IRQKanal: TSayi4;       // porta baðlý irq kanalý
+  end;
+
+var
+  IDEKayitListesi: array[0..3] of TIDEKayit = (
+    (AnaPort: $1F0; KontrolPort: $3F6; AnaKanal: ATA_KANAL0; IRQKanal: 0),
+    (AnaPort: $1F0; KontrolPort: $3F6; AnaKanal: ATA_KANAL1; IRQKanal: 0),
+    (AnaPort: $170; KontrolPort: $376; AnaKanal: ATA_KANAL0; IRQKanal: 1),
+    (AnaPort: $170; KontrolPort: $376; AnaKanal: ATA_KANAL1; IRQKanal: 1));
 
 type
   PATA4 = ^TATA4;
@@ -121,9 +140,10 @@ type
   public
     constructor Create; override;
     destructor Destroy; override;
-    function Oku28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
-    function Yaz28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
-    procedure Bekle;
+    function ATAOku28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+    function ATAYaz28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+    function ATAPIOku(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+    function ATAPIYaz(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
   end;
 
 type
@@ -134,9 +154,9 @@ type
     function Al(ASiraNo: TISayi4): TIDEAygiti;
     procedure Yaz(ASiraNo: TISayi4; AIDEDisk: TIDEAygiti);
     procedure Yukle;
-    function IDEAygitiMevcutMu(AAnaPort, AKanal: TSayi4): Boolean;
-    function IDEAygitBilgisiAl(AAnaPort, AKanal: TSayi4; AAygitBilgisi: Isaretci): Boolean;
+    function IDEAygitiMevcutMu(AIDEKayit: TIDEKayit; AAygitBilgisi: Isaretci): TFDAygitTipi;
     function IDEAygitiMesgulMu(AAnaPort: TSayi4): Boolean;
+    function IDEVeriHazirMi(AAnaPort: TSayi4): Boolean;
   public
     constructor Create;
     destructor Destroy; override;
@@ -146,6 +166,7 @@ type
 
 procedure IRQ14KesmeIslevi;
 procedure IRQ15KesmeIslevi;
+procedure Bekle(AKontrolPort: TSayi2);
 
 var
   GIDEAygitListesi: TIDEAygitListesi;
@@ -156,20 +177,6 @@ var
 implementation
 
 uses irq, fdepolama, zamanlayici, sistemmesaj;
-
-type
-  TIDEKayit = record
-    AnaPort, KontrolPort,
-    AnaKanal,               // master / slave kanalý
-    IRQKanal: TSayi4;       // porta baðlý irq kanalý
-  end;
-
-var
-  IDEKayitListesi: array[0..3] of TIDEKayit = (
-    (AnaPort: $1F0; KontrolPort: $3F6; AnaKanal: ATA_KANAL0; IRQKanal: 0),
-    (AnaPort: $1F0; KontrolPort: $3F6; AnaKanal: ATA_KANAL1; IRQKanal: 0),
-    (AnaPort: $170; KontrolPort: $376; AnaKanal: ATA_KANAL0; IRQKanal: 1),
-    (AnaPort: $170; KontrolPort: $376; AnaKanal: ATA_KANAL1; IRQKanal: 1));
 
 // ide kanalýný kilitler
 function IDEKanalKilitle(AKanal: TSayi4): Boolean; assembler; nostackframe;
@@ -206,12 +213,12 @@ begin
 end;
 
 {==============================================================================
-  lba modunda 28 bitlik sektör okuma iþlevi - çoklu okuma
+  lba modunda 28 bitlik disk sektör okuma iþlevi - çoklu okuma
  ==============================================================================}
-function TIDEAygiti.Oku28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+function TIDEAygiti.ATAOku28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
 var
   BellekAdresi: Isaretci;
-  BeklemeDegeri,
+  BeklemeSuresi,
   Sektor, i: TSayi4;
   PortNo: TSayi2;
   j: TSayi1;
@@ -233,8 +240,7 @@ begin
 
   if(FIRQKanal = 0) then
     IRQTetiklendi := @IRQ14Tetiklendi
-  else
-    IRQTetiklendi := @IRQ15Tetiklendi;
+  else IRQTetiklendi := @IRQ15Tetiklendi;
 
   try
 
@@ -248,10 +254,17 @@ begin
     i := i or %11100000;
     PortYaz1(FAnaPort + ATAYAZMAC_AYGITSECIM, i);
 
-    Bekle;
+    Bekle(FKontrolPort);
 
-    // irq durumu sýfýrlanýyor
-    IRQTetiklendi^ := False;
+    // aygýtýn meþgul durumu varsa bitmesini bekle
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    while True do
+    begin
+
+      i := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((i and ATAYAZMAC_DURUM_MESGUL) = 0) then Break;
+      if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+    end;
 
     // okunacak sektör sayýsý
     PortYaz1(FAnaPort + ATAYAZMAC_SEKTORSAYISI, ASektorSayisi and $FF);
@@ -264,24 +277,27 @@ begin
     // LBA 23..16
     PortYaz1(FAnaPort + ATAYAZMAC_SEKTOR_U8, ((AIlkSektor shr 16) and $FF));
 
-    PortNo := FAnaPort;
+    // irq durumu sýfýrlanýyor
+    IRQTetiklendi^ := False;
 
     sti;
 
     // sektör oku komutu gönder
     PortYaz1(FAnaPort + ATAYAZMAC_KOMUT, ATAKOMUT_SEKTOROKU);
 
+    PortNo := FAnaPort + ATAYAZMAC_VERI;
+
     // çoklu okuma iþlevini gerçekleþtir
     for Sektor := 0 to ASektorSayisi - 1 do
     begin
 
-      BeklemeDegeri := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+      BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
 
       // belirlenen süre içerisinde sektör okuma için irq sinyalini bekle
       while not IRQTetiklendi^ do
       begin
 
-        if(BeklemeDegeri <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+        if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
       end;
 
       // irq durumu sýfýrlanýyor
@@ -317,7 +333,7 @@ begin
     end;
 
     // belirlenen süre içerisinde son iþlem durumunu bekle
-    BeklemeDegeri := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
 
     repeat
 
@@ -333,7 +349,7 @@ begin
       // durum meþgul kontrolü
       if((j and ATAYAZMAC_DURUM_MESGUL) = 0) then Break;
 
-    until BeklemeDegeri <= GZamanlayicilar.FZamanlayiciSayaci;
+    until BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci;
 
     // durum meþgul kontrolü
     if((j and ATAYAZMAC_DURUM_MESGUL) <> 0) then Exit;
@@ -347,12 +363,12 @@ begin
 end;
 
 {==============================================================================
-  lba modunda 28 bitlik sektör yazma iþlevi - çoklu yazma
+  lba modunda 28 bitlik disk sektör yazma iþlevi - çoklu yazma
  ==============================================================================}
-function TIDEAygiti.Yaz28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+function TIDEAygiti.ATAYaz28(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
 var
   BellekAdresi: Isaretci;
-  BeklemeDegeri, ZamanAsimi,
+  BeklemeSuresi, ZamanAsimi,
   i, Sektor: TSayi4;
   PortNo: TSayi2;
   j: TSayi1;
@@ -370,8 +386,7 @@ begin
 
   if(FIRQKanal = 0) then
     IRQTetiklendi := @IRQ14Tetiklendi
-  else
-    IRQTetiklendi := @IRQ15Tetiklendi;
+  else IRQTetiklendi := @IRQ15Tetiklendi;
 
   try
 
@@ -385,10 +400,17 @@ begin
     i := i or %11100000;
     PortYaz1(FAnaPort + ATAYAZMAC_AYGITSECIM, i);
 
-    Bekle;
+    Bekle(FKontrolPort);
 
-    // irq durumu sýfýrlanýyor
-    IRQTetiklendi^ := False;
+    // aygýtýn meþgul durumu varsa bitmesini bekle
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    while True do
+    begin
+
+      i := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((i and ATAYAZMAC_DURUM_MESGUL) = 0) then Break;
+      if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+    end;
 
     // yazýlacak sektör sayýsý
     // 0 deðeri 256 sektör olarak yorumlanýr
@@ -402,12 +424,15 @@ begin
     // LBA 23..16
     PortYaz1(FAnaPort + ATAYAZMAC_SEKTOR_U8, ((AIlkSektor shr 16) and $FF));
 
-    PortNo := FAnaPort;
+    // irq durumu sýfýrlanýyor
+    IRQTetiklendi^ := False;
 
     sti;
 
     // sektör yaz komutu gönder
     PortYaz1(FAnaPort + ATAYAZMAC_KOMUT, ATAKOMUT_SEKTORYAZ);
+
+    PortNo := FAnaPort + ATAYAZMAC_VERI;
 
     // çoklu yazma iþlevini gerçekleþtir
     for Sektor := 0 to ASektorSayisi - 1 do
@@ -417,13 +442,13 @@ begin
       if(Sektor > 0) then
       begin
 
-        BeklemeDegeri := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+        BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
 
         // belirlenen süre içerisinde sektör yazma için irq sinyalini bekle
         while not IRQTetiklendi^ do
         begin
 
-          if(BeklemeDegeri <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+          if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
         end;
 
         // irq durumu sýfýrlanýyor
@@ -431,7 +456,7 @@ begin
       end;
 
       // yazmaç durum kontrolü - drq ve hata kontrolü
-      BeklemeDegeri := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+      BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
 
       repeat
 
@@ -449,7 +474,7 @@ begin
         if((j and ATAYAZMAC_DURUM_MESGUL) = 0) and
           ((j and ATAYAZMAC_DURUM_VERIHAZIR) <> 0) then Break;
 
-      until BeklemeDegeri <= GZamanlayicilar.FZamanlayiciSayaci;
+      until BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci;
 
       // veri hazýr kontrolü
       if((j and ATAYAZMAC_DURUM_VERIHAZIR) = 0) then Exit;
@@ -465,13 +490,13 @@ begin
       BellekAdresi := BellekAdresi + 512;
     end;
 
-    BeklemeDegeri := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
 
     // belirlenen süre içerisinde sektör yazma tamamlanmasý için irq sinyalini bekle
     while not IRQTetiklendi^ do
     begin
 
-      if(BeklemeDegeri <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+      if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
     end;
 
     // irq durumu sýfýrlanýyor
@@ -498,16 +523,177 @@ begin
   end;
 end;
 
-{==============================================================================
-  4 milisaniye bekleme iþlevi
- ==============================================================================}
-procedure TIDEAygiti.Bekle;
+function TIDEAygiti.ATAPIOku(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+var
+  BellekAdresi: Isaretci;
+  BeklemeSuresi,
+  Sektor, OkunanacakBayt, i: TSayi4;
+  KomutPaketi: array[0..11] of TSayi1;
+  P2: PSayi2;
+  PortNo: TSayi2;
+  j: TSayi1;
+  IRQTetiklendi: PBoolean;
 begin
 
-  PortAl1(FKontrolPort);
-  PortAl1(FKontrolPort);
-  PortAl1(FKontrolPort);
-  PortAl1(FKontrolPort);
+  Result := HATA_AYGITMESGUL;
+
+  // iþlev kontrolleri
+  if(ASektorSayisi = 0) or (ASektorSayisi > $FFFF) then Exit;
+
+  // kanal kilitliyse (aygýt kullanýmda) çýk
+  if not(IDEKanalKilitle(FIRQKanal)) then Exit;
+
+  if(FIRQKanal = 0) then
+    IRQTetiklendi := @IRQ14Tetiklendi
+  else IRQTetiklendi := @IRQ15Tetiklendi;
+
+  try
+
+    BellekAdresi := ABellekAdresi;
+
+    // 4. bit - aygýt seçimi -> 0 = 0. aygýt, 1 = 1. aygýt
+    i := (FAnaKanal shl 4);
+    // 7. bit - 1, 6. bit - LBA ise 1, 5. bit = 1
+    i := i or %11100000;
+    PortYaz1(FAnaPort + ATAYAZMAC_AYGITSECIM, i);
+
+    Bekle(FKontrolPort);
+
+    // aygýtýn meþgul durumu varsa bitmesini bekle
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    while True do
+    begin
+
+      i := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((i and ATAYAZMAC_DURUM_MESGUL) = 0) then Break;
+      if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+    end;
+
+    // 2. PIO modu ve sektör baþýna beklenen bayt sýnýrý (2048 = $0800)
+    PortYaz1(FAnaPort + ATAYAZMAC_OZELLIK, 0);
+    PortYaz1(FAnaPort + ATAYAZMAC_SEKTOR_O8, ATAPI_SEKTOR_BOYUT and $FF);
+    PortYaz1(FAnaPort + ATAYAZMAC_SEKTOR_U8, (ATAPI_SEKTOR_BOYUT shr 8) and $FF);
+
+    // irq durumu sýfýrlanýyor
+    IRQTetiklendi^ := False;
+
+    sti;
+
+    PortYaz1(FAnaPort + ATAYAZMAC_KOMUT, KOMUT_ATAPI_PAKET);
+
+    // komut göndermeden önce aygýtýn meþgul olmadýðýndan ve veri göndermeye
+    // hazýr olduðundan emin ol
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    repeat
+
+      j := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((j and ATAYAZMAC_DURUM_HATA) <> 0) then
+      begin
+
+        PortAl1(FAnaPort + ATAYAZMAC_HATA);
+        Exit;
+      end;
+
+      if((j and ATAYAZMAC_DURUM_MESGUL) <> 0) then Continue;
+      if((j and ATAYAZMAC_DURUM_VERIHAZIR) <> 0) then Break;
+
+    until (BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci);
+
+    if((j and ATAYAZMAC_DURUM_MESGUL) <> 0) then Exit;
+
+    // 4. 12 baytlýk SCSI READ(10) paketini hazýrla (Big-Endian LBA ve transfer sayýsý)
+    FillByte(KomutPaketi, SizeOf(KomutPaketi), 0);
+    KomutPaketi[0] := KOMUT_ATAPI_OKU;
+    KomutPaketi[2] := (AIlkSektor shr 24) and $FF;
+    KomutPaketi[3] := (AIlkSektor shr 16) and $FF;
+    KomutPaketi[4] := (AIlkSektor shr 8) and $FF;
+    KomutPaketi[5] := AIlkSektor and $FF;
+    KomutPaketi[7] := (ASektorSayisi shr 8) and $FF;
+    KomutPaketi[8] := ASektorSayisi and $FF;
+
+    P2 := @KomutPaketi[0];
+    for i := 0 to 5 do
+    begin
+
+      // paket komut içeriðine 2 byte olarak ters çevirerek gönder
+      PortYaz2(FAnaPort + ATAYAZMAC_VERI, P2^);
+      Inc(P2);
+    end;
+
+    PortNo := FAnaPort + ATAYAZMAC_VERI;
+
+    // her sektör için 2048 baytlýk veriyi oku
+    for Sektor := 0 to ASektorSayisi - 1 do
+    begin
+
+      BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+      while not IRQTetiklendi^ do
+      begin
+
+        if(BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci) then Exit;
+      end;
+
+      IRQTetiklendi^ := False;
+
+      j := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((j and ATAYAZMAC_DURUM_HATA) <> 0) then
+      begin
+
+        PortAl1(FAnaPort + ATAYAZMAC_HATA);
+        Exit;
+      end;
+
+      if((j and ATAYAZMAC_DURUM_MESGUL) <> 0) then Exit;
+      if((j and ATAYAZMAC_DURUM_VERIHAZIR) = 0) then Exit;
+
+      OkunanacakBayt := PortAl1(FAnaPort + ATAYAZMAC_SEKTOR_O8) or
+        (PortAl1(FAnaPort + ATAYAZMAC_SEKTOR_U8) shl 8);
+
+      if(OkunanacakBayt = 0) or (OkunanacakBayt > ATAPI_SEKTOR_BOYUT) then
+        OkunanacakBayt := ATAPI_SEKTOR_BOYUT;
+
+      asm
+        mov dx,PortNo
+        mov ecx,OkunanacakBayt
+        shr ecx,1
+        mov edi,BellekAdresi
+        cld
+        rep insw
+      end;
+
+      BellekAdresi := BellekAdresi + OkunanacakBayt;
+    end;
+
+    // iþlem sonrasý meþgul durumunun kalkmasýný bekle
+    BeklemeSuresi := GZamanlayicilar.FZamanlayiciSayaci + (BEKLEME_SURESI * CALISMA_FREKANSI);
+    repeat
+
+      j := PortAl1(FAnaPort + ATAYAZMAC_DURUM);
+      if((j and ATAYAZMAC_DURUM_HATA) <> 0) then
+      begin
+
+        PortAl1(FAnaPort + ATAYAZMAC_HATA);
+        Exit;
+      end;
+
+      if((j and ATAYAZMAC_DURUM_MESGUL) = 0) then Break;
+
+    until BeklemeSuresi <= GZamanlayicilar.FZamanlayiciSayaci;
+
+    if((j and ATAYAZMAC_DURUM_MESGUL) <> 0) then Exit;
+
+    Result := HATA_YOK;
+
+  finally
+
+    IDEKanalKilidiAc(FIRQKanal);
+  end;
+end;
+
+function TIDEAygiti.ATAPIYaz(AIlkSektor, ASektorSayisi: TSayi4; ABellekAdresi: Isaretci): TSayi4;
+begin
+
+  Result := 1;
 end;
 
 {==============================================================================
@@ -573,6 +759,7 @@ procedure TIDEAygitListesi.Yukle;
 var
   FD: TFDAygiti;
   Bellek: TATA4;
+  AygitTipi: TFDAygitTipi;
   i: TSayi4;
 begin
 
@@ -589,15 +776,14 @@ begin
   begin
 
     // ide aygýtý mevcut mu ?
-    if(IDEAygitiMevcutMu(IDEKayitListesi[i].AnaPort, IDEKayitListesi[i].AnaKanal)) then
+    AygitTipi := IDEAygitiMevcutMu(IDEKayitListesi[i], @Bellek);
+    if(AygitTipi <> fdaBelirsiz) then
     begin
-
-      // ide aygýt bilgilerini al
-      IDEAygitBilgisiAl(IDEKayitListesi[i].AnaPort, IDEKayitListesi[i].AnaKanal, @Bellek);
 
       {$IFDEF IDE_BILGI}
       SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '  - Aygýt: %d', [i + 1]);
-      SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '    - Port No: $%.4x', [IDEAygitlari[i].AnaPort]);
+      SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '  - Aygýt Tipi: %d', [AygitTipi]);
+      SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '    - Port No: $%.4x', [IDEKayitListesi[i].AnaPort]);
       SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '    - Kafa Sayýsý: %d', [Bellek.KafaSayisi]);
       SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '    - Silindir Sayýsý: %d', [Bellek.SilindirSayisi]);
       SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, '    - Ýz Baþýna Sektör: %d', [Bellek.IzBasinaSektor]);
@@ -606,7 +792,7 @@ begin
       {$ENDIF}
 
       // aygýt mevcut ise fiziksel sürücü yapýsýný oluþtur
-      FD := GFizikselDepolama.AygitOlustur(SURUCUTIP_DISK);
+      FD := GFizikselDepolama.AygitOlustur(AygitTipi);
       if(FD <> nil) then
       begin
 
@@ -617,13 +803,29 @@ begin
 
         TIDEAygiti(FD).FOzellikler := 0;
 
-        FD.FOku := @TIDEAygiti(FD).Oku28;
-        FD.FYaz := @TIDEAygiti(FD).Yaz28;
+        if(FD.AygitTipi = fdaDisk) then
+        begin
 
-        FD.FSilindirSayisi := Bellek.SilindirSayisi;
-        FD.FKafaSayisi := Bellek.KafaSayisi;
-        FD.FIzBasinaSektorSayisi := Bellek.IzBasinaSektor;
-        FD.FToplamSektorSayisi := Bellek.SilindirSayisi * Bellek.KafaSayisi * Bellek.IzBasinaSektor;
+          FD.FOku := @TIDEAygiti(FD).ATAOku28;
+          FD.FYaz := @TIDEAygiti(FD).ATAYaz28;
+
+          FD.FSilindirSayisi := Bellek.SilindirSayisi;
+          FD.FKafaSayisi := Bellek.KafaSayisi;
+          FD.FIzBasinaSektorSayisi := Bellek.IzBasinaSektor;
+          FD.FToplamSektorSayisi := Bellek.SilindirSayisi * Bellek.KafaSayisi * Bellek.IzBasinaSektor;
+        end
+        else if(FD.AygitTipi = fdaCDROM) then
+        begin
+
+          FD.FOku := @TIDEAygiti(FD).ATAPIOku;
+          FD.FYaz := @TIDEAygiti(FD).ATAPIYaz;
+
+          { TODO - aþaðýdaki deðerler iþlevin çalýþabilmesi için geçicidir }
+          FD.FSilindirSayisi := $FFFFFFFF; //Bellek.SilindirSayisi;
+          FD.FKafaSayisi := $FFFFFFFF; //Bellek.KafaSayisi;
+          FD.FIzBasinaSektorSayisi := $FFFFFFFF; //Bellek.IzBasinaSektor;
+          FD.FToplamSektorSayisi := $FFFFFFFF; //Bellek.SilindirSayisi * Bellek.KafaSayisi * Bellek.IzBasinaSektor;
+        end;
 
         // kesmeyi aktifleþtir
         PortYaz1(FD.FKontrolPort, 0);
@@ -635,68 +837,65 @@ end;
 {==============================================================================
   ide aygýtýnýn sistemde mevcut olup olmadýðýný kontrol eder
  ==============================================================================}
-function TIDEAygitListesi.IDEAygitiMevcutMu(AAnaPort, AKanal: TSayi4): Boolean;
+function TIDEAygitListesi.IDEAygitiMevcutMu(AIDEKayit: TIDEKayit; AAygitBilgisi: Isaretci): TFDAygitTipi;
 var
-  i: TSayi4;
+  i, j: TSayi1;
+  PortNo: TSayi4;
 begin
 
   // öndeðer geri dönüþ deðeri
-  Result := False;
+  Result := fdaBelirsiz;
 
-  i := (AKanal shl 4) or %11100000;
-  PortYaz1(AAnaPort + ATAYAZMAC_AYGITSECIM, i);
+  i := %11100000 or (AIDEKayit.AnaKanal shl 4);
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_AYGITSECIM, i);
+
+  // 400ns bekleme süresi
+  Bekle(AIDEKayit.KontrolPort);
+
+  i := PortAl1(AIDEKayit.AnaPort + ATAYAZMAC_DURUM);
+  if(i = 0) then Exit;
 
   // aygýt meþgul mü ?
-  if(IDEAygitiMesgulMu(AAnaPort)) then Exit;
+  if(IDEAygitiMesgulMu(AIDEKayit.AnaPort)) then Exit;
 
-  i := (AKanal shl 4) or %11100000;
-  PortYaz1(AAnaPort + ATAYAZMAC_AYGITSECIM, i);
+  // sektör deðerlerini sýfýrla
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTORSAYISI, 0);
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTOR_A8, 0);
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTOR_O8, 0);
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTOR_U8, 0);
 
-  if(PortAl1(AAnaPort + ATAYAZMAC_AYGITSECIM) <> i) then Exit;
+  PortYaz1(AIDEKayit.AnaPort + ATAYAZMAC_KOMUT, KOMUT_AYGITTANIMLA);
 
-  PortYaz1(AAnaPort + ATAYAZMAC_SEKTOR_O8, $AA);
-  if(PortAl1(AAnaPort + ATAYAZMAC_SEKTOR_O8) <> $AA) then Exit;
+  // 400ns bekleme süresi
+  Bekle(AIDEKayit.KontrolPort);
 
-  PortYaz1(AAnaPort + ATAYAZMAC_SEKTOR_O8, $55);
-  if(PortAl1(AAnaPort + ATAYAZMAC_SEKTOR_O8) <> $55) then Exit;
+  i := PortAl1(AIDEKayit.AnaPort + ATAYAZMAC_DURUM);
+  if(i = 0) then Exit;
 
-  i := PortAl1(AAnaPort + ATAYAZMAC_DURUM);
-  if((i and ATAYAZMAC_DURUM_AYGITHAZIR) = 0) then Exit;
+  // aygýt meþgul mü ?
+  if(IDEAygitiMesgulMu(AIDEKayit.AnaPort)) then Exit;
 
-  Result := True;
-end;
+  i := PortAl1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTOR_O8);
+  j := PortAl1(AIDEKayit.AnaPort + ATAYAZMAC_SEKTOR_U8);
 
-{==============================================================================
-  ide aygýtýyla ilgili tanýmlayýcý bilgileri alýr
- ==============================================================================}
-function TIDEAygitListesi.IDEAygitBilgisiAl(AAnaPort, AKanal: TSayi4; AAygitBilgisi: Isaretci): Boolean;
-var
-  PortNo, i: TSayi4;
-begin
+  // atapi / cdrom aygýtý mevcut mu?
+  if((i = $14) and (j = $EB)) or ((i = $69) and (j = $96)) then Exit(fdaCDROM);
 
-  Result := False;
+  if(IDEVeriHazirMi(AIDEKayit.AnaPort)) then
+  begin
 
-  i := (AKanal shl 4) or %11100000;
-  PortYaz1(AAnaPort + ATAYAZMAC_AYGITSECIM, i);
+    PortNo := AIDEKayit.AnaPort + ATAYAZMAC_VERI;
 
-  if(IDEAygitiMesgulMu(AAnaPort)) then Exit;
+    asm
+      mov edx,PortNo
+      mov ecx,512 / 2
+      mov edi,AAygitBilgisi
+      cld
+      rep insw
+    end;
 
-  PortYaz1(AAnaPort + $206, 2);
-  PortYaz1(AAnaPort + ATAYAZMAC_KOMUT, KOMUT_AYGITTANIMLA);
-
-  if(IDEAygitiMesgulMu(AAnaPort)) then Exit;
-
-  PortNo := AAnaPort;
-
-  asm
-    mov edx,PortNo
-    mov ecx,512 / 2
-    mov edi,AAygitBilgisi
-    cld
-    rep insw
+    Exit(fdaDisk);
   end;
-
-  Result := True;
 end;
 
 {==============================================================================
@@ -710,12 +909,39 @@ begin
 
   Result := True;
 
-  for i := 1 to 100 do
+  for i := 1 to 10000 do
   begin
 
     j := PortAl1(AAnaPort + ATAYAZMAC_DURUM);
 
     if((j and ATAYAZMAC_DURUM_MESGUL) = 0) then Exit(False);
+  end;
+end;
+
+{==============================================================================
+  ide aygýtýnýn veri alýþ / veriþine hazýr olup olmadýðýný kontrol eder
+ ==============================================================================}
+function TIDEAygitListesi.IDEVeriHazirMi(AAnaPort: TSayi4): Boolean;
+var
+  i: TSayi4;
+  j: TSayi1;
+begin
+
+  Result := False;
+
+  for i := 1 to 10000 do
+  begin
+
+    j := PortAl1(AAnaPort + ATAYAZMAC_DURUM);
+
+    if((j and ATAYAZMAC_DURUM_HATA) <> 0) then
+    begin
+
+      PortAl1(AAnaPort + ATAYAZMAC_DURUM_HATA);
+      Exit;
+    end;
+
+    if((j and ATAYAZMAC_DURUM_VERIHAZIR) <> 0) then Exit(True);
   end;
 end;
 
@@ -735,6 +961,18 @@ procedure IRQ15KesmeIslevi;
 begin
 
   IRQ15Tetiklendi := True;
+end;
+
+{==============================================================================
+  4 milisaniye bekleme iþlevi
+ ==============================================================================}
+procedure Bekle(AKontrolPort: TSayi2);
+begin
+
+  PortAl1(AKontrolPort);
+  PortAl1(AKontrolPort);
+  PortAl1(AKontrolPort);
+  PortAl1(AKontrolPort);
 end;
 
 end.

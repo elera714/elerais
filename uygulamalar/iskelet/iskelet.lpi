@@ -38,7 +38,8 @@
       <Unit0>
         <Filename Value="iskelet.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="19" Y="29"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="48" Y="18"/>
         <UsageCount Value="44"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -83,10 +84,8 @@
       <Unit10>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="43"/>
-        <CursorPos X="8" Y="59"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="39"/>
         <Loaded Value="True"/>
       </Unit10>
@@ -723,45 +722,40 @@
       </Unit118>
       <Unit119>
         <Filename Value="../../rtl_uygulama/linux/system.pp"/>
-        <EditorIndex Value="11"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="20"/>
         <CursorPos X="5" Y="33"/>
         <UsageCount Value="14"/>
-        <Loaded Value="True"/>
       </Unit119>
       <Unit120>
         <Filename Value="islemfrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="5"/>
-        <TopLine Value="22"/>
-        <CursorPos X="5" Y="54"/>
+        <EditorIndex Value="2"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="31"/>
         <Loaded Value="True"/>
       </Unit120>
       <Unit121>
         <Filename Value="onayfrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="6"/>
-        <TopLine Value="31"/>
-        <CursorPos Y="63"/>
+        <EditorIndex Value="3"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="31"/>
         <Loaded Value="True"/>
       </Unit121>
       <Unit122>
         <Filename Value="../../rtl_uygulama/linux/n_sistemmesaj.pas"/>
-        <EditorIndex Value="9"/>
+        <EditorIndex Value="-1"/>
         <CursorPos Y="14"/>
         <UsageCount Value="13"/>
-        <Loaded Value="True"/>
       </Unit122>
       <Unit123>
         <Filename Value="../../rtl_uygulama/linux/linux.pp"/>
         <UnitName Value="Linux"/>
-        <EditorIndex Value="10"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="2"/>
         <CursorPos X="9" Y="35"/>
         <UsageCount Value="13"/>
-        <Loaded Value="True"/>
       </Unit123>
       <Unit124>
         <Filename Value="../../rtl_uygulama/linux/elerah.inc"/>
@@ -770,68 +764,60 @@
       </Unit124>
       <Unit125>
         <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <EditorIndex Value="12"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="120"/>
         <CursorPos Y="141"/>
         <UsageCount Value="13"/>
-        <Loaded Value="True"/>
       </Unit125>
       <Unit126>
         <Filename Value="../../rtl_uygulama/linux/n_genel.pas"/>
-        <EditorIndex Value="14"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="356"/>
         <CursorPos X="10" Y="372"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit126>
       <Unit127>
         <Filename Value="../../rtl_uygulama/linux/n_gorev.pas"/>
-        <EditorIndex Value="13"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="117"/>
         <CursorPos X="3" Y="119"/>
         <UsageCount Value="13"/>
-        <Loaded Value="True"/>
       </Unit127>
       <Unit128>
         <Filename Value="../../rtl_uygulama/linux/paylasim.inc"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="110"/>
         <CursorPos X="52" Y="121"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit128>
       <Unit129>
         <Filename Value="../../rtl_uygulama/linux/_forms.pp"/>
-        <EditorIndex Value="7"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="59"/>
         <CursorPos X="3" Y="101"/>
         <UsageCount Value="23"/>
-        <Loaded Value="True"/>
       </Unit129>
       <Unit130>
         <Filename Value="../../rtl_uygulama/linux/gn_pencere.pas"/>
-        <EditorIndex Value="8"/>
+        <EditorIndex Value="-1"/>
         <UsageCount Value="11"/>
-        <Loaded Value="True"/>
       </Unit130>
       <Unit131>
         <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="131"/>
         <CursorPos X="65" Y="153"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit131>
       <Unit132>
         <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="101"/>
         <CursorPos Y="106"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit132>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="14" HistoryIndex="13">
       <Position1>
         <Filename Value="iskelet.lpr"/>
         <Caret Line="12" Column="69"/>
@@ -845,112 +831,48 @@
         <Caret Line="59" Column="21" TopLine="37"/>
       </Position3>
       <Position4>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="34" Column="46" TopLine="7"/>
-      </Position4>
-      <Position5>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="103" Column="3" TopLine="101"/>
-      </Position5>
-      <Position6>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="46" Column="11" TopLine="27"/>
-      </Position6>
-      <Position7>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="163" Column="11" TopLine="143"/>
-      </Position7>
-      <Position8>
-        <Filename Value="../../rtl_uygulama/linux/paylasim.inc"/>
-        <Caret Line="129" Column="3" TopLine="110"/>
-      </Position8>
-      <Position9>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="172" TopLine="143"/>
-      </Position9>
-      <Position10>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="31" Column="15"/>
-      </Position10>
-      <Position11>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="143" Column="21" TopLine="109"/>
-      </Position11>
-      <Position12>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="135" TopLine="109"/>
-      </Position12>
-      <Position13>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="43" Column="11" TopLine="23"/>
-      </Position13>
-      <Position14>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="139" Column="11" TopLine="124"/>
-      </Position14>
-      <Position15>
-        <Filename Value="../../rtl_uygulama/linux/gn_gucdugmesi.pas"/>
-        <Caret Line="34" Column="23"/>
-      </Position15>
-      <Position16>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="42" Column="11" TopLine="24"/>
-      </Position16>
-      <Position17>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="131" Column="11" TopLine="115"/>
-      </Position17>
-      <Position18>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="30" Column="11" TopLine="24"/>
-      </Position18>
-      <Position19>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="73" Column="14" TopLine="62"/>
-      </Position19>
-      <Position20>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="69" TopLine="54"/>
-      </Position20>
-      <Position21>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="30" Column="15" TopLine="10"/>
-      </Position21>
-      <Position22>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="77" Column="19" TopLine="58"/>
-      </Position22>
-      <Position23>
-        <Filename Value="../../rtl_uygulama/linux/gn_dugme.pas"/>
-        <Caret Line="44" Column="11" TopLine="25"/>
-      </Position23>
-      <Position24>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="61" Column="7" TopLine="45"/>
-      </Position24>
-      <Position25>
+      </Position4>
+      <Position5>
         <Filename Value="anasayfafrm.pas"/>
-      </Position25>
-      <Position26>
+      </Position5>
+      <Position6>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="51" TopLine="44"/>
-      </Position26>
-      <Position27>
+      </Position6>
+      <Position7>
         <Filename Value="iskelet.lpr"/>
         <Caret Line="29" Column="19"/>
-      </Position27>
-      <Position28>
+      </Position7>
+      <Position8>
         <Filename Value="islemfrm.pas"/>
         <Caret Line="16" Column="27" TopLine="2"/>
-      </Position28>
-      <Position29>
+      </Position8>
+      <Position9>
         <Filename Value="onayfrm.pas"/>
         <Caret Line="35" Column="52" TopLine="16"/>
-      </Position29>
-      <Position30>
+      </Position9>
+      <Position10>
         <Filename Value="onayfrm.pas"/>
         <Caret Line="18" Column="15"/>
-      </Position30>
+      </Position10>
+      <Position11>
+        <Filename Value="iskelet.lpr"/>
+        <Caret Line="27" Column="63"/>
+      </Position11>
+      <Position12>
+        <Filename Value="islemfrm.pas"/>
+        <Caret Line="6" Column="26"/>
+      </Position12>
+      <Position13>
+        <Filename Value="onayfrm.pas"/>
+        <Caret Line="6" Column="26"/>
+      </Position13>
+      <Position14>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="6" Column="26"/>
+      </Position14>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -962,7 +884,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

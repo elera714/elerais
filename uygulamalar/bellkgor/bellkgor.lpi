@@ -37,7 +37,8 @@
       <Unit0>
         <Filename Value="bellkgor.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="23" Y="9"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="31"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -180,22 +181,19 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="183"/>
-        <CursorPos X="27" Y="207"/>
+        <CursorPos X="20" Y="7"/>
         <UsageCount Value="22"/>
         <Loaded Value="True"/>
       </Unit23>
       <Unit24>
         <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <IsVisibleTab Value="True"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="160"/>
         <CursorPos X="35" Y="181"/>
         <UsageCount Value="11"/>
-        <Loaded Value="True"/>
       </Unit24>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="26" HistoryIndex="25">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="99" Column="8" TopLine="81"/>
@@ -293,29 +291,13 @@
         <Caret Line="207" Column="27" TopLine="183"/>
       </Position24>
       <Position25>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="40" Column="15" TopLine="22"/>
+        <Filename Value="bellkgor.lpr"/>
+        <Caret Line="9" Column="33"/>
       </Position25>
       <Position26>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="107" Column="3" TopLine="102"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="7" Column="20"/>
       </Position26>
-      <Position27>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="57" Column="11" TopLine="39"/>
-      </Position27>
-      <Position28>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="174" Column="6" TopLine="160"/>
-      </Position28>
-      <Position29>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="173" TopLine="157"/>
-      </Position29>
-      <Position30>
-        <Filename Value="../../rtl_uygulama/linux/n_tuval.pas"/>
-        <Caret Line="57" Column="11" TopLine="30"/>
-      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -327,7 +309,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

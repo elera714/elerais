@@ -6,7 +6,7 @@
   Dosya Adý: fat12.pas
   Dosya Ýþlevi: fat12 dosya sistem yönetim iþlevlerini yönetir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
   Bilgi: TFAT12 nesne içeriðindeki iþlevler dosyalar.pas dosyasýnýn içeriðindeki
     iþlevler ile kullanýlmalýdýr
@@ -331,12 +331,17 @@ begin
       if(Sonuc = HATA_YOK) then
       begin
 
-        Tasi2(Bellek, AHedefBellek, KopyalanacakVeriU);
+        Move(Bellek^, AHedefBellek^, KopyalanacakVeriU);
 
         // okunacak bilginin yerleþtirileceði bir sonraki adresi belirle
         AHedefBellek := AHedefBellek + KopyalanacakVeriU;
 
-        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then Exit;
+        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then
+        begin
+
+          FreeMem(Bellek, KBS * 512);
+          Exit;
+        end;
       end;
 
     // eðer 0x0FF8..0x0FFF aralýðýndaysa bu dosyanýn en son zinciridir

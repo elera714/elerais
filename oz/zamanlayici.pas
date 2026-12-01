@@ -6,7 +6,7 @@
   Dosya Adý: zamanlayici.pas
   Dosya Ýþlevi: zamanlayýcý yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 24/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -372,8 +372,42 @@ asm
   mov   esi,[GGorevler]
   mov   eax,[esi + TGorevler.FAktifGrv]
   imul  eax,SizeOf(TGorev)
-  mov   esi,[esi + TGorevler.FGorevListesi + eax]
-  mov   [esi + TGorev.FKayitliESP],esp
+  mov   edi,[esi + TGorevler.FGorevListesi + eax]
+  mov   [edi + TGorev.FKayitliESP],esp
+
+  // çalýþan görevin yazmaçlarýný görev deðiþkenlerine kaydet
+  // þu aþamada 8 yazmaç kaydedilmektedir
+  { yýðýn durumu
+  +00 EFLAGS
+    +04 EDI                       <---- pushad son
+    +08 ESI
+    +12 EBP
+    +16 ESP                       pushad öncesi esp deðeri
+    +20 EBX
+    +24 EDX
+    +28 ECX
+    +32 EAX                       <---- pushad baþ
+    +36 EIP
+    +40 CS
+    +48 EFLAGS
+  +56 Ring3 ESP
+  +60 Ring3 SS                  <---- kesme ile yýðýna atýlan - baþ }
+  mov   eax,[esp + 04]
+  mov   [edi + TGorev.FEDI],eax
+  mov   eax,[esp + 08]
+  mov   [edi + TGorev.FESI],eax
+  mov   eax,[esp + 12]
+  mov   [edi + TGorev.FEBP],eax
+  mov   eax,[esp + 16]
+  mov   [edi + TGorev.FESP],eax
+  mov   eax,[esp + 20]
+  mov   [edi + TGorev.FEBX],eax
+  mov   eax,[esp + 24]
+  mov   [edi + TGorev.FEDX],eax
+  mov   eax,[esp + 28]
+  mov   [edi + TGorev.FECX],eax
+  mov   eax,[esp + 32]
+  mov   [edi + TGorev.FEAX],eax
 
   mov   eax,GorevDegistirme
   cmp   eax,1

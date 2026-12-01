@@ -6,13 +6,13 @@
   Program Adý: saat.lpr
   Program Ýþlevi: dijital tarih / saat programý
 
-  Güncelleme Tarihi: 10/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program saat;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

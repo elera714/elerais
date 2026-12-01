@@ -6,7 +6,7 @@
   Dosya Adý: sistem.pas
   Dosya Ýþlevi: sistem yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 15/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -39,7 +39,8 @@ var
 
 implementation
 
-uses port, dosyalar, gorselnesne, gorev, donusum, sistemmesaj, gn_islevler;
+uses port, dosyalar, gorselnesne, gorev, sistemmesaj, gn_islevler,
+  sysutils;
 
 constructor TSistem.Create;
 begin

@@ -6,13 +6,13 @@
   Program Adý: kaydirma.lpr
   Program Ýþlevi: kaydýrma çubuðu tasarým çalýþmasý
 
-  Güncelleme Tarihi: 16/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program kaydirma;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

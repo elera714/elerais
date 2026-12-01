@@ -6,13 +6,13 @@
   Program Adý: grfktest.lpr
   Program Ýþlevi: grafik test programý (fps deðerini ölçer)
 
-  Güncelleme Tarihi: 10/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program grfktest;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

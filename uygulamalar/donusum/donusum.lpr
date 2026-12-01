@@ -6,13 +6,13 @@
   Program Adý: donusum.lpr
   Program Ýþlevi: sayýsal deðer çevrim / dönüþüm programý
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program donusum;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

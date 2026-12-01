@@ -39,7 +39,7 @@
         <Filename Value="grafik3.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="80"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -249,17 +249,17 @@
       <Unit40>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="1"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="22"/>
         <Loaded Value="True"/>
       </Unit40>
       <Unit41>
         <Filename Value="../../rtl_uygulama/linux/_forms.pp"/>
-        <EditorIndex Value="1"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="53"/>
         <CursorPos X="15" Y="43"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit41>
     </Units>
     <JumpHistory Count="30" HistoryIndex="29">
@@ -364,24 +364,24 @@
         <Caret Line="9" Column="25"/>
       </Position25>
       <Position26>
-        <Filename Value="../../rtl_uygulama/linux/_forms.pp"/>
-        <Caret Line="43" Column="15" TopLine="23"/>
+        <Filename Value="grafik3.lpr"/>
+        <Caret Line="9" Column="25"/>
       </Position26>
       <Position27>
         <Filename Value="grafik3.lpr"/>
         <Caret Line="9" Column="25"/>
       </Position27>
       <Position28>
-        <Filename Value="../../rtl_uygulama/linux/_forms.pp"/>
-        <Caret Line="43" Column="15" TopLine="23"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="57" Column="56" TopLine="34"/>
       </Position28>
       <Position29>
         <Filename Value="grafik3.lpr"/>
-        <Caret Line="9" Column="25"/>
+        <Caret Line="9" Column="33"/>
       </Position29>
       <Position30>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="57" Column="56" TopLine="34"/>
+        <Caret Line="6" Column="26"/>
       </Position30>
     </JumpHistory>
   </ProjectOptions>
@@ -394,7 +394,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

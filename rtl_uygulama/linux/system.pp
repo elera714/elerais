@@ -31,39 +31,12 @@ unit system;
 {$i osdefs.inc}
 {$I ..\unix\sysunixh.inc}
 
-// elera iþletim sistemine ait tüm sabit/deðiþken/yapý/iþlev/ek dosyalar bu dosyanýn içerisindedir
-{$i elera.inc}
-
-
 function get_cmdline:Pchar; 
 property cmdline:Pchar read get_cmdline;
-
-function Trim(const S: string): string;
-function IntToStr(ADeger: TISayi4): string;
-function StrToInt(const s: string): TISayi4;
-function HexToStr(Val: LongInt; WritePrefix: LongBool; DivNum: LongInt): string;
-function TimeToStr(Buffer: array of Byte): string;
-function Saat2KK(ADeger: TSayi4): string;
-function DateToStr(Buffer: array of Word; GunAdiEkle: Boolean): string;
-function Tarih2KK(ADeger: TSayi4): string;
-function StrToHex(Val: string): LongWord;
-function UpperCase(s: string): string;
-procedure Tasi2(AKaynak, AHedef: Isaretci; AUzunluk: TSayi4);
-function ntohs(ADeger: TSayi2): TSayi2;
-function ntohs(ADeger: TSayi4): TSayi4;
-function htons(ADeger: TSayi2): TSayi2;
-function htons(ADeger: TSayi4): TSayi4;
-function StrToIP(AIPAdres: string): TIP4Adres;
-function IPAdresiGecerliMi(AIPAdresi: string): Boolean;
-function IP_KarakterKatari4(AIPAdres: TIP4Adres): string;
-function IP_KarakterKatari6(AIPAdres: TIP6Adres2): string;
-function MAC_KarakterKatari(AMACAdres: TMACAdres): string;
+function ParamStr(Index: LongInt): string;
 procedure StrPasEx(Src, Dest: Pointer);
 function StrPasEx(ASrc: PChar): string;
-function IPKarsilastir(IP1, IP2: TIP4Adres): Boolean;
 function ParamCount: LongInt;
-function ParamStr(Index: LongInt): string;
-function ParamStr1(Index: LongInt): string;
 
 {$if defined(CPUARM) or defined(CPUM68K) or (defined(CPUSPARC) and defined(VER2_6))}
 
@@ -78,542 +51,38 @@ function ParamStr1(Index: LongInt): string;
 {*****************************************************************************}
                                  implementation
 {*****************************************************************************}
-const
-  SayiSistemi16: PChar = ('0123456789ABCDEF');
 
-{$asmmode intel}
-
-{TODO - lazarus'tan buraya eklendi. lazarus birimi eklenince kaldýrýlacak }
-function Trim(const S: string): string;
+function ParamStr(Index: LongInt): string;
 var
-  Ofs, Len: sizeint;
-begin
-  len := Length(S);
-  while (Len>0) and (S[Len]<=' ') do
-   dec(Len);
-  Ofs := 1;
-  while (Ofs<=Len) and (S[Ofs]<=' ') do
-    Inc(Ofs);
-  result := Copy(S, Ofs, 1 + Len - Ofs);
-end;
-
-procedure MoveEx(Src, Dest: Pointer; Size: LongInt); assembler;
-asm
-
-  pushad
-  mov esi,Src
-  mov edi,Dest
-  mov ecx,Size
-  cld
-  rep movsb
-  popad
-end;
-{$asmmode att}
-
-{==============================================================================
-  10lu sayý sistem sayý deðerini karakter katarýna dönüþtürür
- ==============================================================================}
-function IntToStr(ADeger: TISayi4): string;
-var
-  _Bellek: array[0..11] of Char;
-  _Negatif: Boolean;
-  _HaneSayisi: TISayi4;
-  _Deger: TISayi4;
-	_p: PChar;
-begin
-
-  // 32 bit maximum sayý = 4294967295 - on hane
-
-  // hane sayýsýný sýfýrla
-  _HaneSayisi := 0;
-
-  // deðerlerin yerleþtirileceði belleðin en son kýsmýna konumlan
-  _p := @_Bellek[11];
-
-  // sayýsal deðer negatif mi ? pozitif mi ?
-	if (ADeger < 0) then
-	begin
-
-		_Deger := -ADeger;
-		_Negatif := True;
-	end
-	else
-	begin
-
-		_Deger := ADeger;
-		_Negatif := False;
-	end;
-
-  // sayýsal deðeri çevir
-	repeat
-
-		_p^ := Char((_Deger mod 10) + Byte('0'));
-		_Deger := _Deger div 10;
-    Inc(_HaneSayisi);
-		Dec(_p);
-	until (_Deger = 0);
-
-  // sayýsal deðer negatif ise - iþaretini de ekle
-	if(_Negatif) then
-	begin
-
-		PChar(_p)^ := '-';
-    Inc(_HaneSayisi);
-	end;
-
-  // deðeri hedef bölgeye kopyala
-  Tasi2(@_Bellek[11 - _HaneSayisi + 1], @Result[1], _HaneSayisi);
-  SetLength(Result, _HaneSayisi);
-end;
-
-function StrToInt(const s: string): TISayi4;
-var
-  Basl, i: TISayi4;
-  Negatif: Boolean;
-begin
-
-  Result := 0;
-
-  if(Length(s) = 0) then Exit;
-
-  i := 1;
-  Negatif := False;
-
-  if(s[1] = '-') then
-  begin
-
-    Negatif := True;
-    Inc(i);
-  end
-  else if(s[1] = '+') then
-    Inc(i);
-
-  if(i > Length(s)) then Exit;
-
-  Basl := i;
-
-  while (i <= Length(s)) do
-  begin
-
-    if(S[i] < '0') or (s[i] > '9') then Exit;
-
-    Result := (Result * 10) + (Ord(s[i]) - Ord('0'));
-    Inc(i);
-  end;
-
-  if(Negatif) then Result := -Result;
-end;
-
-{==============================================================================
-  saat deðerini string deðere dönüþtürür
- ==============================================================================}
-function TimeToStr(Buffer: array of Byte): string;
-begin
-
-  // array[0] = saat
-  // array[1] = dakika
-  // array[2] = saniye
-  SetLength(Result, 8);
-
-  // saat deðerini string'e çevir
-  if(Buffer[0] > 9) then
-    Result := IntToStr(Buffer[0])
-  else Result := '0' + IntToStr(Buffer[0]);
-  Result += ':';
-
-  // dakika deðerini string'e çevir
-  if(Buffer[1] > 9) then
-    Result += IntToStr(Buffer[1])
-  else Result += '0' + IntToStr(Buffer[1]);
-  Result += ':';
-
-  // saniye deðerini string'e çevir
-  if(Buffer[2] > 9) then
-    Result += IntToStr(Buffer[2])
-  else Result += '0' + IntToStr(Buffer[2]);
-end;
-
-{==============================================================================
-  dosya saat deðerini karakter katarýna çevirir
- ==============================================================================}
-function Saat2KK(ADeger: TSayi4): string;
-var
-  s: string;
-begin
-
-  SetLength(Result, 8);
-
-  // saat deðerini karakter katarýna çevir
-  s := IntToStr(ADeger and $FF);
-  if(Length(s) = 1) then
-    Result := '0' + s
-  else Result := s;
-
-  // dakika deðerini karakter katarýna çevir
-  s := IntToStr((ADeger shr 8) and $FF);
-  if(Length(s) = 1) then
-    Result += ':0' + s
-  else Result += ':' + s;
-
-  // saniye deðerini karakter katarýna çevir
-  s := IntToStr((ADeger shr 16) and $FF);
-  if(Length(s) = 1) then
-    Result += ':0' + s
-  else Result += ':' + s;
-
-  // bilgi: salise deðeri sonuç deðerine eklenmiyor - eklenebilir
-end;
-
-{==============================================================================
-  tarih deðerini string deðere dönüþtürür
- ==============================================================================}
-function DateToStr(Buffer: array of Word; GunAdiEkle: Boolean): string;
-const
-  Gunler: array[0..6] of string = ('Pz', 'Pt', 'Sa', 'Ça', 'Pe', 'Cu', 'Ct');
-begin
-
-  // array[0] = gün
-  // array[1] = ay
-  // array[2] = yýl
-  // array[3] = haftanýn günü
-  if(GunAdiEkle) then
-    SetLength(Result, 13)
-  else SetLength(Result, 10);
-
-  // gün deðerini string'e çevir
-  if(Buffer[0] > 9) then
-    Result := IntToStr(Buffer[0])
-  else Result := '0' + IntToStr(Buffer[0]);
-  Result += '.';
-
-  // ay deðerini string'e çevir
-  if(Buffer[1] > 9) then
-    Result += IntToStr(Buffer[1])
-  else Result += '0' + IntToStr(Buffer[1]);
-
-  if(GunAdiEkle) then
-  begin
-
-    Result += '.';
-    Result += IntToStr(Buffer[2]) + ' ';
-    Result += Gunler[Buffer[3]];
-  end
-  else
-  begin
-
-    Result += '.';
-    Result += IntToStr(Buffer[2]);
-  end;
-end;
-
-{==============================================================================
-  dosya tarih deðerini karakter katarýna çevirir
- ==============================================================================}
-function Tarih2KK(ADeger: TSayi4): string;
-var
-  s: string;
-begin
-
-  SetLength(Result, 10);
-
-  // gün deðerini karakter katarýna çevir
-  s := IntToStr(ADeger and $FF);
-  if(Length(s) = 1) then
-    Result := '0' + s
-  else Result := s;
-
-  // ay deðerini karakter katarýna çevir
-  s := IntToStr((ADeger shr 8) and $FF);
-  if(Length(s) = 1) then
-    Result += '.0' + s
-  else Result += '.' + s;
-
-  // yýl deðerini karakter katarýna çevir
-  Result += '.' + IntToStr((ADeger shr 16) and $FFFF);
-end;
-
-{==============================================================================
-  hexadesimal sayý deðerini string deðere dönüþtürür
- ==============================================================================}
-function HexToStr(Val: LongInt; WritePrefix: LongBool; DivNum: LongInt): string;
-var
-  i: Byte;
+  i, j: LongInt;
   p: PChar;
 begin
 
-  p := @Result;
-
-  // eðer ön ek varsa ekle ve yerleþtirilecek sayýsal deðerin
-  // en sonuna konumlan
-  if(WritePrefix) then
-  begin
-
-    SetLength(Result, DivNum + 2);
-    p[1] := '0';
-    p[2] := 'x';
-    Inc(p, DivNum + 2);
-  end
-  else
-  begin
-
-    SetLength(Result, DivNum);
-    Inc(p, DivNum);
-  end;
-
-  // sayýsal deðeri sondan baþa doðru belleðe yerleþtir
-  for i := 0 to DivNum - 1 do
-  begin
-
-    p^ := SayiSistemi16[(Val shr (i * 4) and $F)];
-    Dec(p);
-  end;
-end;
-
-{==============================================================================
-  string deðeri hexadesimal sayý deðerine dönüþtürür
- ==============================================================================}
-function StrToHex(Val: string): LongWord;
-var
-  i: LongInt;
-  s: string;
-begin
-
-  Result := 0;
-  if(Length(Val) > 0) then
-  begin
-
-    s := UpperCase(Val);
-    for i := 1 to Length(s) do
-    begin
-
-      Result := Result shl 4;
-      case s[i] of
-        '0'..'9': begin Result := Result + Ord(s[i]) - 48 end;
-        'A'..'F': begin Result := Result + Ord(s[i]) - 55 end;
-      end;
-    end;
-  end;
-end;
-
-{==============================================================================
-  string deðeri büyük harfe çevirir
- ==============================================================================}
-function UpperCase(s: string): string;
-var
-  i: Integer;
-  C: Char;
-begin
-
-  if(Length(s) > 0) then
-  begin
-
-    Result := '';
-    for i := 1 to Length(s) do
-    begin
-
-      C := s[i];
-    	if(C in [#97..#122]) then
-        Result := Result + Char(Byte(C) - 32)
-      else Result := Result + C;
-    end;
-  end else Result := '';
-end;
-
-{$asmmode intel}
-procedure Tasi2(AKaynak, AHedef: Isaretci; AUzunluk: TSayi4); assembler;
-asm
-  pushad
-  mov esi,AKaynak
-  mov edi,AHedef
-  mov ecx,AUzunluk
-  cld
-  rep movsb
-  popad
-end;
-
-// big endian -> little endian çevrimi
-
-// network sýralý deðeri host sýralý deðere çevirir (örnek: $1234 -> $3412)
-function ntohs(ADeger: TSayi2): TSayi2;
-begin
-
-  Result := SwapEndian(ADeger);
-end;
-
-// network sýralý deðeri host sýralý deðere çevirir (örnek: $12345678 -> $56781234)
-function ntohs(ADeger: TSayi4): TSayi4;
-begin
-
-  Result := SwapEndian(ADeger);
-end;
-
-// host sýralý deðeri network sýralý deðere çevirir (örnek: $1234 -> $3412)
-function htons(ADeger: TSayi2): TSayi2;
-begin
-
-  Result := SwapEndian(ADeger);
-end;
-
-// host sýralý deðeri network sýralý deðere çevirir (örnek: $12345678 -> $56781234)
-function htons(ADeger: TSayi4): TSayi4;
-begin
-
-  Result := SwapEndian(ADeger);
-end;
-
-{==============================================================================
-  IP v4 adresini karakter katarýna dönüþtürür
- ==============================================================================}
-function IP_KarakterKatari4(AIPAdres: TIP4Adres): string;
-var
-  Toplam, i: TSayi4;
-  Deger: string[3];
-begin
-
-  Toplam := 0;
-  Result := '';
-
-  // ip adresini çevir
-  for i := 0 to 3 do
-  begin
-
-    Deger := IntToStr(AIPAdres[i]);
-    Toplam := Toplam + Length(Deger);
-    Result := Result + Deger;
-
-    if(i < 3) then
-    begin
-
-      Result := Result + '.'
-    end;
-  end;
-
-  SetLength(Result, Toplam + 3);  // + 3 = sayý aralardaki her nokta
-end;
-
-{==============================================================================
-  IP v6 adresini karakter katarýna dönüþtürür
- ==============================================================================}
-function IP_KarakterKatari6(AIPAdres: TIP6Adres2): string;
-var
-  i: TSayi4;
-  Deger: string[4];
-begin
+  i := ParamCount;
 
   Result := '';
+  if(Index < 0) or (Index > i) then Exit;
 
-  // ip adresini çevir
-  for i := 0 to 7 do
+  if(Index = 0) then
   begin
 
-    Deger := HexStr(ntohs(AIPAdres[i]), 4);
-    Result := Result + Deger;
-
-    if(i < 7) then Result := Result + ':'
+    Result := StrPasEx(Pointer(4));
+    //Exit;
   end;
 
-  SetLength(Result, 39);
-end; 
+  {j := 0;
+  p := PChar(4);
 
-{==============================================================================
-  karakter katar deðerini IP adres deðerine dönüþtürür
- ==============================================================================}
-function StrToIP(AIPAdres: string): TIP4Adres;
-var
-  IPAdres, s: string;
-  NoktaSayisi, SiraNo,
-  Sonuc, i: TSayi1;
-  s2: TSayi2;
-  Deger: Char;
-label
-  Hata;
-begin
-
-  // ip adresinin sað / sol taraflarýndaki boþluklarý yok et
-  IPAdres := Trim(AIPAdres);
-  NoktaSayisi := 0;
-  SiraNo := 0;
-  s := '';
-
-  // ip adresini çevir
-  for i := 1 to Length(IPAdres) do
+  while not(Index = j) do
   begin
 
-    Deger := IPAdres[i];
-    if(Deger = '.') then
-    begin
+    while (p^ <> #0) do begin Inc(p); end;
 
-      Inc(NoktaSayisi);
-
-      // 2 nokta arasýnda rakam yoksa çýk
-      if(Length(s) = 0) then Goto Hata;
-
-      Val(s, s2, Sonuc);
-      if(s2 > 255) then Goto Hata;
-
-      Result[SiraNo] := s2;
-
-      s := '';
-      Inc(SiraNo);
-    end
-    else
-    begin
-
-      if(Deger in ['0'..'9']) then
-        s += IPAdres[i]
-      else Goto Hata;
-    end;
+    Inc(p);
+    Inc(j);
   end;
 
-  Val(s, s2, Sonuc);
-  if(s2 > 255) then Goto Hata;
-
-  Result[SiraNo] := s2;
-
-  if(NoktaSayisi <> 3) then Goto Hata;
-  Exit;
-
-Hata:
-  Result := IPAdres0;
-end;
-
-{==============================================================================
-  IP adresinin geçerli bir ip adresi olup olmadýðýný kontrol eder
- ==============================================================================}
-function IPAdresiGecerliMi(AIPAdresi: string): Boolean;
-var
-  IPAdres: TIP4Adres;
-begin
-
-  IPAdres := StrToIP(AIPAdresi);
-  Result := not(IPKarsilastir(IPAdres, IPAdres0));
-end;
-
-{==============================================================================
-  MAC adresini karakter katarýna dönüþtürür
- ==============================================================================}
-function MAC_KarakterKatari(AMACAdres: TMACAdres): string;
-var
-  Deger, i: TSayi4;
-begin
-
-  Result := '';
-
-  // mac adresini çevir
-  for i := 0 to 5 do
-  begin
-
-    Deger := AMACAdres[i];
-    Result := Result + SayiSistemi16[((Deger shr 4) and $F)];
-    Result := Result + SayiSistemi16[Deger and $F];
-    if(i < 5) then
-    begin
-
-      Result := Result + Char('-');
-    end;
-  end;
-
-  SetLength(Result, 17);
+  Result := StrPasEx(p);}
 end;
 
 {$if defined(CPUI386) and not defined(FPC_USE_LIBC)}
@@ -686,90 +155,6 @@ end;}
 var
  execpathstr : shortstring;
 
-function IPKarsilastir(IP1, IP2: TIP4Adres): Boolean;
-var
-  i: TISayi4;
-begin
-
-  Result := False;
-
-  for i := 0 to 3 do if(IP1[i] <> IP2[i]) then Exit;
-
-  Result := True;
-end;
-
-function ParamCount: LongInt;
-begin
-
-  Result := PLongWord(32 + 0)^;
-end;
-
-function ParamStr(Index: LongInt): string;
-var
-  i, j: LongInt;
-  p: PChar;
-begin
-
-  i := ParamCount;
-
-  Result := '';
-  if(Index < 0) or (Index > i) then Exit;
-
-  if(Index = 0) then
-  begin
-
-    Result := StrPasEx(Pointer(4));
-    //Exit;
-  end;
-
-  {j := 0;
-  p := PChar(4);
-
-  while not(Index = j) do
-  begin
-
-    while (p^ <> #0) do begin Inc(p); end;
-
-    Inc(p);
-    Inc(j);
-  end;
-
-  Result := StrPasEx(p);}
-end;
-
-function ParamStr1(Index: LongInt): string;
-var
-  i, j: LongInt;
-  p: PChar;
-begin
-
-  i := ParamCount;
-
-  Result := '';
-  if(Index < 0) or (Index > i) then Exit;
-
-  if(Index = 0) then
-  begin
-
-    Result := StrPasEx(PChar(32 + 4));
-    Exit;
-  end;
-
-  j := 0;
-  p := PChar(32 + 4);
-
-  while not(Index = j) do
-  begin
-
-    while (p^ <> #0) do begin Inc(p); end;
-
-    Inc(p);
-    Inc(j);
-  end;
-
-  Result := StrPasEx(p);
-end;
-
 procedure StrPasEx(Src, Dest: Pointer);
 var
   p, p2: PChar;
@@ -809,6 +194,11 @@ begin
     Inc(i);
   end;
   SetLength(Result, i);
+end;
+
+function ParamCount: LongInt;
+begin
+
 end;
 
 Procedure Randomize;

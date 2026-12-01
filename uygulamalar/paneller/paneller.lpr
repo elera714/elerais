@@ -6,13 +6,13 @@
   Program Adı: paneller.lpr
   Program İşlevi: panel test programı
 
-  Güncelleme Tarihi: 10/01/2025
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program paneller;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

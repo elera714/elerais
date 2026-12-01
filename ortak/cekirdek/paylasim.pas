@@ -388,10 +388,6 @@ type
     Uzunluk: TSayi2;                // udp veya tcp 'nin data ile beraber uzunluðu
   end;
 
-const
-  SURUCUTIP_DISKET  = 1;
-  SURUCUTIP_DISK    = 2;
-
 const   // DST = dosya sistem tipi (FAT)
   DST_BELIRSIZ      = TSayi1($00);
   DST_FAT12         = TSayi1($01);
@@ -693,7 +689,8 @@ type
   TSistemBilgisi = record
     SistemAdi, DerlemeBilgisi,
     FPCMimari, FPCSurum: string;
-    YatayCozunurluk, DikeyCozunurluk: TSayi4;
+    GrafikGenislik, GrafikYukseklik,
+    GrafikBitSayisi: TSayi4;
   end;
 
 type
@@ -746,7 +743,7 @@ function TarihSaatBilgisiAl: string;
 
 implementation
 
-uses cmos, donusum;
+uses cmos, donusum, sysutils;
 
 {==============================================================================
   verilerin toplam saðlama iþlemini gerçekleþtirir

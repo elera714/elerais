@@ -6,7 +6,7 @@
   Dosya Adı: k_gorev.pas
   Dosya İşlevi: görev (program) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 24/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -20,7 +20,7 @@ function GorevCagriIslevleri(AIslevNo: TSayi4; ADegiskenler: Isaretci): TISayi4;
 
 implementation
 
-uses gorev, islevler;
+uses gorev;
 
 {==============================================================================
   uygulama kesme çağrılarını yönetir
@@ -28,11 +28,10 @@ uses gorev, islevler;
 function GorevCagriIslevleri(AIslevNo: TSayi4; ADegiskenler: Isaretci): TISayi4;
 var
   G: TGorev;
-  GKimlik: TKimlik;
   GKayit3: PGorevKayit3;
   PKayit: TProgramKayit;
   PKayit2: PProgramKayit;
-  p4: Isaretci;
+  p4: PTSS;
   s: string;
   p2: PSayi4;
   IslevNo: TSayi4;
@@ -127,13 +126,19 @@ begin
     if(i >= 0) and (i < USTSINIR_GOREVSAYISI) then
     begin
 
-      GKimlik := GGorevler.GorevSiraNumarasiniAl(i);
-      if(GKimlik >= 0) then
+      G := GGorevler.GorevAl(i);
+      if(G <> nil) then
       begin
 
-        { TODO - çoklu tss tekli tss'ye dönüştüğü için işlevini yitirdi }
         p4 := Isaretci(PSayi4(ADegiskenler + 04)^ + GGorevler.FAktifGrvBelAdr);
-        Tasi2(GSistemTSS, p4, 104);
+        p4^.EAX := G.FEAX;
+        p4^.EBX := G.FEBX;
+        p4^.ECX := G.FECX;
+        p4^.EDX := G.FEDX;
+        p4^.ESI := G.FESI;
+        p4^.EDI := G.FEDI;
+        p4^.EBP := G.FEBP;
+        p4^.ESP := G.FESP;
 
         Result := HATA_YOK;
       end else Result := HATA_GOREVNO;

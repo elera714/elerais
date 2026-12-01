@@ -6,13 +6,13 @@
   Program Adı: grafik4.lpr
   Program İşlevi: çoklu poligon çizim programı
 
-  Güncelleme Tarihi: 21/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program grafik4;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

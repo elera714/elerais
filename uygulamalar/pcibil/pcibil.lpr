@@ -6,13 +6,13 @@
   Program Adý: pcibil.lpr
   Program Ýþlevi: pci aygýtlarý hakkýnda bilgi verir
 
-  Güncelleme Tarihi: 21/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program pcibil;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

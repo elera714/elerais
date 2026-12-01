@@ -6,7 +6,7 @@
   Dosya Adı: ethernet.pas
   Dosya İşlevi: ethernet ağ (network) kartı yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 01/11/2026
+  Güncelleme Tarihi: 01/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -119,7 +119,7 @@ begin
     SISTEM_MESAJ(mtBilgi, RENK_LACIVERT, 'ETH: VeriU: %d', [AVeriU]);}
 
     Bellek := @EPaket^.Veri;
-    Tasi2(AVeri, Bellek, AVeriU);
+    Move(AVeri^, Bellek^, AVeriU);
 
     if(Assigned(FVeriGonder)) then
     begin
@@ -168,7 +168,7 @@ begin
     if(PaketleriIsle) then
     begin
 
-      Tasi2(@Bellek[0], AHedefBellekAdresi, i);
+      Move(Bellek[0], AHedefBellekAdresi^, i);
       Inc(FGelenByte, i);
       Result := i;
     end

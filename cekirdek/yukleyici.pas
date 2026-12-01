@@ -6,7 +6,7 @@
   Dosya Adý: yukleyici.pas
   Dosya Ýþlevi: sistem ilk açýlýþ yükleme iþlevleri gerçekleþtirir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -214,9 +214,6 @@ begin
   GSistem.FSistemResimler := BMP.Yukle('disk1:\resimler\sistem.bmp');
   GSistem.FSistemResimler2 := BMP.Yukle('disk1:\resimler\sistem2.bmp');
   BMP.Destroy;
-
-  SistemUyariBellekAdresi := Isaretci($3200000);
-  DosyaUyari := DosyaOku('disket1:\suyari.c', SistemUyariBellekAdresi);
 end;
 
 end.

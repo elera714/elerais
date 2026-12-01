@@ -38,7 +38,7 @@
         <Filename Value="dskbolum.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="28"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -122,33 +122,32 @@
       </Unit13>
       <Unit14>
         <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="177"/>
         <CursorPos X="41" Y="190"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit14>
       <Unit15>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="21"/>
         <Loaded Value="True"/>
       </Unit15>
       <Unit16>
         <Filename Value="../../rtl_uygulama/linux/paylasim.inc"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="-1"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit16>
       <Unit17>
         <Filename Value="../../rtl_uygulama/linux/system.pp"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="2"/>
         <UsageCount Value="10"/>
         <Loaded Value="True"/>
       </Unit17>
     </Units>
-    <JumpHistory Count="30" HistoryIndex="29">
+    <JumpHistory Count="29" HistoryIndex="28">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="53" Column="32" TopLine="35"/>
@@ -226,49 +225,45 @@
         <Caret Line="156" Column="42" TopLine="129"/>
       </Position19>
       <Position20>
-        <Filename Value="../../rtl_uygulama/linux/paylasim.inc"/>
-        <Caret Line="34" Column="73" TopLine="16"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="18" Column="50"/>
       </Position20>
       <Position21>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="18" Column="50"/>
+        <Caret Line="145" Column="49" TopLine="126"/>
       </Position21>
       <Position22>
-        <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <Caret Line="197" TopLine="177"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="19"/>
       </Position22>
       <Position23>
-        <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
-        <Caret Line="190" Column="41" TopLine="177"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="97" Column="54" TopLine="71"/>
       </Position23>
       <Position24>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="145" Column="49" TopLine="126"/>
+        <Caret Line="35" Column="4" TopLine="13"/>
       </Position24>
       <Position25>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="19"/>
+        <Caret Line="128" Column="16" TopLine="106"/>
       </Position25>
       <Position26>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="97" Column="54" TopLine="71"/>
+        <Caret Line="151" Column="13" TopLine="126"/>
       </Position26>
       <Position27>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="35" Column="4" TopLine="13"/>
+        <Caret Line="146" Column="40" TopLine="126"/>
       </Position27>
       <Position28>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="128" Column="16" TopLine="106"/>
+        <Filename Value="dskbolum.lpr"/>
+        <Caret Line="9" Column="33"/>
       </Position28>
       <Position29>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="151" Column="13" TopLine="126"/>
+        <Caret Line="6" Column="26"/>
       </Position29>
-      <Position30>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="146" Column="40" TopLine="126"/>
-      </Position30>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -280,7 +275,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

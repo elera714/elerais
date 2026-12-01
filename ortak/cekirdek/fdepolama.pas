@@ -6,7 +6,7 @@
   Dosya Adý: fdepolama.pas
   Dosya Ýþlevi: fiziksel depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 30/10/2026
+  Güncelleme Tarihi: 20/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -16,9 +16,24 @@ interface
 
 uses paylasim, aygit;
 
+{
+  fiziksel depolama aygýt isimlendirmeleri
+
+  disket -> disket1, disket2, .. disket...
+  disk -> disk1, disk2, .. disk...
+  cdrom -> cdrom1, cdrom2, .. cdrom...
+}
+
 const
-  USTSINIR_FD       = 6;          // desteklenen fiziksel depolama aygýt sayýsý
+  USTSINIR_FD       = 36;         // desteklenen fiziksel depolama aygýt sayýsý
   ILKDEGER_FDKIMLIK = $1000;      // fiziksel depolama kimlik sayacý
+
+type
+  TSiraListesi = array[1..12] of TSayi1;
+  TSurucuListeleri = array[TFDAygitTipi] of TSiraListesi;
+
+var
+  GSurucuListeleri: TSurucuListeleri;
 
 type
   TFizikselDepolama = class
@@ -31,7 +46,7 @@ type
   public
     constructor Create;
     procedure Yukle;
-    function AygitOlustur(AAygitTipi: TSayi4): TFDAygiti;
+    function AygitOlustur(AAygitTipi: TFDAygitTipi): TFDAygiti;
     function SurucuAl(ASiraNo: TISayi4): TFDAygiti;
     function SurucuAl2(AKimlik: TKimlik): TFDAygiti;
     function SurucuAl3(AAygitAdi: string): TFDAygiti;
@@ -50,23 +65,31 @@ var
 
 implementation
 
-uses donusum, src_disket, src_ide;
+uses src_disket, src_ide, sysutils;
 
 {==============================================================================
   fiziksel depolama nesne yükleme iþlevlerini gerçekleþtirir
  ==============================================================================}
 constructor TFizikselDepolama.Create;
 var
+  AygitTipi: TFDAygitTipi;
   i: TSayi4;
 begin
 
   PDisket1 := nil;
   PDisket2 := nil;
 
-  // fiziksel sürücü deðiþkenlerini sýfýrla
+  // fiziksel sürücü dizi deðiþkenlerini sýfýrla
   FAygitSayisi := 0;
 
   for i := 0 to USTSINIR_FD - 1 do Aygit[i] := nil;
+
+  // fiziksel sürücü sýra no deðiþkenlerini sýfýrla
+  for AygitTipi := fdaDisket to fdaCDROM do
+  begin
+
+    for i := 1 to 12 do GSurucuListeleri[AygitTipi][i] := 0;
+  end;
 end;
 
 {==============================================================================
@@ -101,13 +124,37 @@ end;
 {==============================================================================
   fiziksel depolama aygýtý için sistemde sürücü oluþturma iþlevi
  ==============================================================================}
-function TFizikselDepolama.AygitOlustur(AAygitTipi: TSayi4): TFDAygiti;
+function TFizikselDepolama.AygitOlustur(AAygitTipi: TFDAygitTipi): TFDAygiti;
 var
   FD: TFDAygiti;
   IDEAygiti: TIDEAygiti;
   Disket: TDisket;
-  i: TSayi4;
+  AygitNo, i: TSayi4;
+
+  function AygitNoAl: TSayi4;
+  var
+    ii: TSayi4;
+  begin
+
+    for ii := 1 to 12 do
+    begin
+
+      if(GSurucuListeleri[AAygitTipi][ii] = 0) then
+      begin
+
+        GSurucuListeleri[AAygitTipi][ii] := 1;
+        Exit(ii);
+      end;
+    end;
+
+    Result := 0;
+  end;
 begin
+
+  Result := nil;
+
+  AygitNo := AygitNoAl;
+  if(AygitNo = 0) then Exit;
 
   // fiziksel sürücü için yeni bellek yapýsý oluþtur
   for i := 0 to USTSINIR_FD - 1 do
@@ -116,7 +163,14 @@ begin
     if(Aygit[i] = nil) then
     begin
 
-      if(AAygitTipi = SURUCUTIP_DISK) then
+      if(AAygitTipi = fdaDisket) then
+      begin
+
+        Disket := TDisket.Create;
+        Aygit[i] := Disket;
+        FD := Disket;
+      end
+      else if(AAygitTipi = fdaDisk) or (AAygitTipi = fdaCDROM) then
       begin
 
         IDEAygiti := TIDEAygiti.Create;
@@ -126,17 +180,20 @@ begin
       else
       begin
 
-        Disket := TDisket.Create;
-        Aygit[i] := Disket;
-        FD := Disket;
+        GSurucuListeleri[AAygitTipi][AygitNo] := 0;
+        Exit;
       end;
 
       FD.Kimlik := ILKDEGER_FDKIMLIK + i;
 
-      FD.SurucuTipi := AAygitTipi;
+      FD.AygitTipi := AAygitTipi;
 
-      // fda = fiziksel depolama aygýtý
-      FD.FAygitAdi := 'fda' + IntToStr(i + 1);
+      // fda = fiziksel depolama aygýt adý
+      case AAygitTipi of
+        fdaDisket : FD.FAygitAdi := 'disket' + IntToStr(AygitNo);
+        fdaDisk   : FD.FAygitAdi := 'disk' + IntToStr(AygitNo);
+        fdaCDROM  : FD.FAygitAdi := 'cdrom' + IntToStr(AygitNo);
+      end;
 
       // fiziksel sürücü sayýsýný artýr
       Inc(FAygitSayisi);
@@ -145,7 +202,7 @@ begin
     end;
   end;
 
-  Result := nil;
+  GSurucuListeleri[AAygitTipi][AygitNo] := 0;
 end;
 
 {==============================================================================

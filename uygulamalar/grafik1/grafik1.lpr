@@ -6,13 +6,13 @@
   Program Adı: grafik1.lpr
   Program İşlevi: grafik test programı
 
-  Güncelleme Tarihi: 10/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program grafik1;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

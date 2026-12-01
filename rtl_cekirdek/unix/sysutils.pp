@@ -56,7 +56,7 @@ uses
 {$ENDIF}
 
 { Include platform independent interface part }
-{$i sysutilh.inc}
+{$i ..\objpas\sysutils\sysutilh.inc}
 
 Function AddDisk(const path:string) : Byte;
 

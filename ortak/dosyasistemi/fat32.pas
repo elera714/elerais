@@ -6,7 +6,7 @@
   Dosya Adý: fat32.pas
   Dosya Ýþlevi: fat32 dosya sistem yönetim iþlevlerini yönetir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
   Bilgi: TFAT32 nesne içeriðindeki iþlevler dosyalar.pas dosyasýnýn içeriðindeki
     iþlevler ile kullanýlmalýdýr
@@ -286,7 +286,6 @@ procedure TFAT32.Read(AHedefBellek: Isaretci);
 var
   KopyalanacakVeriU,
   KBS, OkunacakVeriU,
-  YeniKumeSN, OkunacakFAT,
   Sonuc, i: TSayi4;
   Bellek: Isaretci;
 begin
@@ -327,12 +326,17 @@ begin
       if(Sonuc = HATA_YOK) then
       begin
 
-        Tasi2(Bellek, AHedefBellek, KopyalanacakVeriU);
+        Move(Bellek^, AHedefBellek^, KopyalanacakVeriU);
 
         // okunacak bilginin yerleþtirileceði bir sonraki adresi belirle
         AHedefBellek := AHedefBellek + KopyalanacakVeriU;
 
-        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then Exit;
+        if not(BirSonrakiKumeyiAl(FIslem.FSektorKumeNo)) then
+        begin
+
+          FreeMem(Bellek, KBS * 512);
+          Exit;
+        end;
       end;
 
     // eðer 0x0FFFFFF8..0xFFFFFFFF aralýðýndaysa bu dosyanýn en son zinciridir

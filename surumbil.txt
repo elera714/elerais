@@ -2,6 +2,13 @@
   Sürüm: 0.4.4 (sunucu / istemci) - 00.00.0000 (R40) - Beta
 *******************************************************************************
 
+  + görev hata kesme işlevleri iyileştirildi
+  + fiziksel aygıtların isimlendirilmesi güncellendi
+  + sisteme cdrom desteği eklendi. (tanımlama ve sektör okuma işlevi)
+  + uygulama rtl birimleri tek bir klasöre alındı (rtl_uygulama\elera)
+  + sistem hatalarının iletişim kutuları ile gösterilmesi özelliği çekirdeğe eklendi
+  + sysutils ve diğer fpc birimlerinin çekirdek içerisinde kullanılmasına başlandı (uyum çalışması)
+  + ansistring değişken yapısının çekirdek içerisinde kullanımına başlandı
   + masaüstü parlaklık ayarı eklendi
   + TKaydirmaCubugu nesnesine artış değeri eklendi
   + sisteme sse / xmm desteği eklendi, yapı ekran çift ekran belleğine uygulandı

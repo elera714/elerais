@@ -38,7 +38,8 @@
       <Unit0>
         <Filename Value="suyari.lpr"/>
         <IsPartOfProject Value="True"/>
-        <CursorPos X="49" Y="26"/>
+        <IsVisibleTab Value="True"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="72"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -165,15 +166,13 @@
       <Unit22>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="7"/>
-        <CursorPos X="63" Y="27"/>
+        <CursorPos X="26" Y="6"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit22>
     </Units>
-    <JumpHistory Count="17" HistoryIndex="16">
+    <JumpHistory Count="19" HistoryIndex="18">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="13" Column="20"/>
@@ -242,6 +241,14 @@
         <Filename Value="suyari.lpr"/>
         <Caret Line="13" Column="51"/>
       </Position17>
+      <Position18>
+        <Filename Value="suyari.lpr"/>
+        <Caret Line="9" Column="33"/>
+      </Position18>
+      <Position19>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="6" Column="26"/>
+      </Position19>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -253,7 +260,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

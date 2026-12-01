@@ -6,7 +6,7 @@
   Dosya Adı: aygit.pas
   Dosya İşlevi: sistemde mevcut tüm aygıtların temel sınıflarını içerir
 
-  Güncelleme Tarihi: 17/11/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -17,12 +17,15 @@ interface
 uses pci, paylasim;
 
 type
+  TFDAygitTipi = (fdaBelirsiz, fdaDisket, fdaDisk, fdaCDROM);
+
+type
   { bilgi: sistemde mevcut tüm aygıtların türeyeceği temel sınıf }
   PTemelAygit = ^TTemelAygit;
   TTemelAygit = class
   private
     FKimlik: TKimlik;
-    FSurucuTipi: TSayi4;
+    FAygitTipi: TFDAygitTipi;
     FSiraNo: TISayi4;
   private
     // aygıtın yüklenip yüklenmediğini belirtir
@@ -34,7 +37,7 @@ type
     constructor Create; virtual;
   published
     property Kimlik: TKimlik read FKimlik write FKimlik;
-    property SurucuTipi: TSayi4 read FSurucuTipi write FSurucuTipi;
+    property AygitTipi: TFDAygitTipi read FAygitTipi write FAygitTipi;
 
     property Yuklendi: Boolean read FYuklendi write FYuklendi;
     property Aktif: Boolean read FAktif write FAktif;

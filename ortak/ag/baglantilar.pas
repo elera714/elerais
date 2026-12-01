@@ -7,7 +7,7 @@
   Dosya Ýþlevi: að baðlantýlarý ve ona baðlý baðlantý (soket) iletiþim
     yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 15/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -257,7 +257,7 @@ var
 
 implementation
 
-uses islevler, donusum, aygityonetimi, zamanlayici;
+uses islevler, donusum, aygityonetimi, zamanlayici, sysutils;
 
 {==============================================================================
   temel að baðlantý nesnesi ana yükleme iþlevlerini içerir

@@ -33,12 +33,12 @@
         </Mode0>
       </Modes>
     </RunParams>
-    <Units Count="40">
+    <Units Count="41">
       <Unit0>
         <Filename Value="defter.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="24" Y="9"/>
+        <CursorPos X="30" Y="14"/>
         <UsageCount Value="328"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -222,10 +222,9 @@
       </Unit29>
       <Unit30>
         <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <EditorIndex Value="2"/>
+        <EditorIndex Value="-1"/>
         <CursorPos X="4" Y="6"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit30>
       <Unit31>
         <Filename Value="../../rtl_uygulama/linux/system.pp"/>
@@ -248,11 +247,10 @@
       </Unit33>
       <Unit34>
         <Filename Value="../../rtl_uygulama/linux/paylasim.inc"/>
-        <EditorIndex Value="5"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="144"/>
         <CursorPos X="3" Y="162"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit34>
       <Unit35>
         <Filename Value="../../rtl_uygulama/linux/elera.inc"/>
@@ -265,32 +263,37 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <TopLine Value="72"/>
+        <CursorPos X="46" Y="14"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit36>
       <Unit37>
         <Filename Value="../../rtl_uygulama/linux/gn_panel.pas"/>
-        <EditorIndex Value="4"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="73"/>
         <CursorPos X="11" Y="92"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit37>
       <Unit38>
         <Filename Value="../../rtl_uygulama/linux/n_genel.pas"/>
-        <EditorIndex Value="3"/>
+        <EditorIndex Value="-1"/>
         <TopLine Value="228"/>
         <CursorPos X="48" Y="243"/>
         <UsageCount Value="10"/>
-        <Loaded Value="True"/>
       </Unit38>
       <Unit39>
         <Filename Value="../../rtl_uygulama/linux/gn_karmaliste.pas"/>
         <EditorIndex Value="-1"/>
         <UsageCount Value="10"/>
       </Unit39>
+      <Unit40>
+        <Filename Value="../../rtl_uygulama/elera/yapilar.pas"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="10"/>
+      </Unit40>
     </Units>
-    <JumpHistory Count="23" HistoryIndex="22">
+    <JumpHistory Count="15" HistoryIndex="14">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="152" Column="38" TopLine="135"/>
@@ -300,89 +303,57 @@
         <Caret Line="155" Column="38" TopLine="57"/>
       </Position2>
       <Position3>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="153" Column="66" TopLine="132"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="123" Column="41" TopLine="96"/>
       </Position3>
       <Position4>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="31" Column="21" TopLine="18"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="85" Column="7" TopLine="66"/>
       </Position4>
       <Position5>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="88" Column="46" TopLine="80"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="155" Column="34" TopLine="137"/>
       </Position5>
       <Position6>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="32" Column="15" TopLine="13"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="162" Column="30" TopLine="137"/>
       </Position6>
       <Position7>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="96" Column="38" TopLine="87"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="156" Column="5" TopLine="138"/>
       </Position7>
       <Position8>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="44" Column="11" TopLine="26"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="83" Column="61" TopLine="66"/>
       </Position8>
       <Position9>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="163" Column="40" TopLine="141"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="159" Column="28" TopLine="136"/>
       </Position9>
       <Position10>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="123" Column="41" TopLine="96"/>
+        <Caret Line="160" Column="38" TopLine="136"/>
       </Position10>
       <Position11>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="85" Column="7" TopLine="66"/>
+        <Filename Value="defter.lpr"/>
+        <Caret Line="9" Column="33"/>
       </Position11>
       <Position12>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="155" Column="34" TopLine="137"/>
+        <Caret Line="7" Column="19"/>
       </Position12>
       <Position13>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="162" Column="30" TopLine="137"/>
+        <Caret Line="28" Column="34" TopLine="7"/>
       </Position13>
       <Position14>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="32" Column="15" TopLine="14"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="7" Column="71"/>
       </Position14>
       <Position15>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="95" Column="3" TopLine="93"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="14" Column="46" TopLine="72"/>
       </Position15>
-      <Position16>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="44" Column="11" TopLine="26"/>
-      </Position16>
-      <Position17>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="167" Column="11" TopLine="141"/>
-      </Position17>
-      <Position18>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="156" Column="5" TopLine="138"/>
-      </Position18>
-      <Position19>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="83" Column="61" TopLine="66"/>
-      </Position19>
-      <Position20>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="159" Column="28" TopLine="136"/>
-      </Position20>
-      <Position21>
-        <Filename Value="../../rtl_uygulama/linux/gn_defter.pas"/>
-        <Caret Line="167" Column="11" TopLine="141"/>
-      </Position21>
-      <Position22>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="160" Column="38" TopLine="136"/>
-      </Position22>
-      <Position23>
-        <Filename Value="defter.lpr"/>
-        <Caret Line="9" Column="33"/>
-      </Position23>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
@@ -394,7 +365,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="../../rtl_uygulama/linux/units/i386-linux"/>
       <UnitOutputDirectory Value="../_/_"/>
-      <SrcPath Value="../../rtl_uygulama/linux"/>
+      <SrcPath Value="../../rtl_uygulama/elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>

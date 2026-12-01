@@ -6,7 +6,7 @@
   Dosya Adı: donusum.pas
   Dosya İşlevi: değer dönüşüm (convert) işlevlerini içerir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -30,9 +30,6 @@ function IP_KarakterKatari4(AIP4Adres: TIP4Adres): string;
 function IP_KarakterKatari6(AIP6Adres: TIP6Adres2): string;
 function StrToIP6(AIP6Adres: string): TIP6Adres;
 function StrToIP4(AIP4Adres: string): TIP4Adres;
-function LowerCase(AKarakter: Char): Char;
-function UpperCase(AKarakter: Char): Char;
-function UpperCase(ADeger: string): string;
 function ntohs(ADeger: TSayi2): TSayi2;
 function ntohs(ADeger: TSayi4): TSayi4;
 function htons(ADeger: TSayi2): TSayi2;
@@ -51,7 +48,7 @@ function RGB24CevirRGB16(Color: TRenk): Word;
 
 implementation
 
-uses islevler;
+uses islevler, sysutils;
 
 const
   SayiSistemi16: PChar = ('0123456789ABCDEF');
@@ -412,54 +409,6 @@ begin
 
 Hata:
   Result := IP4Adres0;
-end;
-
-{==============================================================================
-  karakteri küçük harfe çevirir
- ==============================================================================}
-function LowerCase(AKarakter: Char): Char;
-begin
-
-	if(AKarakter in [#65..#90]) then
-
-  	Result := Char(Byte(AKarakter) + 32)
-	else Result := AKarakter;
-end;
-
-{==============================================================================
-  karakteri büyük harfe çevirir
- ==============================================================================}
-function UpperCase(AKarakter: Char): Char;
-begin
-
-	if(AKarakter in [#97..#122]) then
-
-  	Result := Char(Byte(AKarakter) - 32)
-	else Result := AKarakter;
-end;
-
-{==============================================================================
-  karakter katar değerini büyük harfe çevirir
- ==============================================================================}
-function UpperCase(ADeger: string): string;
-var
-  i: TISayi4;
-  C: Char;
-begin
-
-  if(Length(ADeger) > 0) then
-  begin
-
-    Result := '';
-    for i := 1 to Length(ADeger) do
-    begin
-
-      C := ADeger[i];
-    	if(C in [#97..#122]) then
-        Result := Result + Char(Byte(C) - 32)
-      else Result := Result + C;
-    end;
-  end else Result := '';
 end;
 
 // big endian -> little endian çevrimi

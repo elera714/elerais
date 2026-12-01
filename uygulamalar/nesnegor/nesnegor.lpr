@@ -6,13 +6,13 @@
   Program Adý: nesnegor.lpr
   Program Ýþlevi: Görsel nesneler hakkýnda bilgiler verir.
 
-  Güncelleme Tarihi: 11/08/2026
+  Güncelleme Tarihi: 27/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program nesnegor;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

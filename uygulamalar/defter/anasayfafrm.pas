@@ -3,8 +3,8 @@ unit anasayfafrm;
 
 interface
 
-uses n_gorev, gn_pencere, n_genel, _forms, gn_durumcubugu, gn_etiket, gn_giriskutusu,
-  gn_dugme, gn_defter, gn_onaykutusu, gn_panel, gn_karmaliste;
+uses n_uygulama, n_gorev, gn_pencere, n_genel, gn_durumcubugu, gn_etiket, gn_giriskutusu,
+  gn_dugme, gn_defter, gn_onaykutusu, gn_panel, gn_karmaliste, yapilar;
 
 type
   TfrmAnaSayfa = object(TForm)

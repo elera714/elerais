@@ -6,13 +6,13 @@
   Program Adý: sisbilgi.lpr
   Program Ýþlevi: sistem hakkýnda bilgi verir
 
-  Güncelleme Tarihi: 16/08/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
 program sisbilgi;
 
-uses anasayfafrm, _forms;
+uses anasayfafrm, n_uygulama;
 
 begin
 

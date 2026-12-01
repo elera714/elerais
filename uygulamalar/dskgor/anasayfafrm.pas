@@ -3,7 +3,7 @@ unit anasayfafrm;
 
 interface
 
-uses n_gorev, gn_pencere, _forms, gn_dugme, gn_etiket, gn_durumcubugu,
+uses n_uygulama, yapilar, n_gorev, gn_pencere, gn_dugme, gn_etiket, gn_durumcubugu,
   gn_giriskutusu, n_depolama;
 
 type
@@ -43,7 +43,9 @@ var
   SeciliAygitSN, i: TISayi4;
   AygitOkumaDurumu, ToplamSektor, MevcutSektor: TISayi4;
   FizikselDepolamaListesi: array[0..5] of TFDNesne3;
-  DiskBellek: array[0..511] of TSayi1;
+  // cdrom'dan yapýlacak okumalar da alýnacak.
+  // disket/disk sektör boyutu=512 byte, cdrom sektör boyutu=2048 byte
+  DiskBellek: array[0..2048-1] of TSayi1;
   s: string;
 
 procedure TfrmAnaSayfa.Olustur;
@@ -270,6 +272,7 @@ var
   Sol, Ust, Deger: TSayi4;
 begin
 
+  // þu anda belleðin sadece 512 byte'ý ekranda gösterilecek
   for  Ust := 0 to 31 do
   begin
 

@@ -6,7 +6,7 @@
   Dosya Adý: mdepolama.pas
   Dosya Ýþlevi: mantýksal depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 30/11/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -123,7 +123,7 @@ type
   PMDNesne3 = ^TMDNesne3;
   TMDNesne3 = packed record
     Kimlik: TKimlik;
-    SurucuTipi: TSayi4;
+    AygitTipi: TFDAygitTipi;
     AygitAdi: string[16];
     DST: TSayi4;                      // dosya sistem tipi
     BolumIlkSektor: TSayi4;
@@ -136,7 +136,7 @@ type
   TMDNesne = class
   public
     FKimlik: TKimlik;
-    FSurucuTipi: TSayi4;
+    FAygitTipi: TFDAygitTipi;
     FAygitAdi: string[16];
     FDST: TSayi4;                     // dosya sistem tipi
     FBolumIlkSektor: TSayi4;
@@ -158,7 +158,7 @@ type
     procedure Yukle;
     function AygitOlustur: TMDNesne;
     function SurucuBul(ATamAdresYolu: string): TMDNesne;
-    function AygitNumarasiAl(ASurucuTipi: TSayi4): TISayi4;
+    function AygitNumarasiAl(AAygitTipi: TFDAygitTipi): TISayi4;
     function SurucuAl(ASiraNo: TISayi4): TMDNesne;
     function SurucuAl(AAygitAdi: string): TMDNesne;
     function SurucuAl2(AKimlik: TKimlik): TMDNesne;
@@ -173,7 +173,7 @@ var
 
 implementation
 
-uses donusum, sistemmesaj;
+uses sistemmesaj, sysutils;
 
 const
   MD_KIMLIK_ILKDEGER = $2000;    // mantýksal depolama
@@ -249,7 +249,7 @@ begin
       begin
 
         // aygýt disket sürücüsü ise ...
-        if(FD.SurucuTipi = SURUCUTIP_DISKET) then
+        if(FD.AygitTipi = fdaDisket) then
         begin
 
           // disketin ilk sektörünü oku
@@ -264,7 +264,7 @@ begin
             begin
 
               // mantýksal sürücü için sürücü numarasý al
-              SurucuNo := AygitNumarasiAl(SURUCUTIP_DISKET);
+              SurucuNo := AygitNumarasiAl(fdaDisket);
               if(SurucuNo > -1) then
               begin
 
@@ -275,7 +275,7 @@ begin
 
                   // mantýksal sürücü deðerlerini ata
                   MD.FD := FD;
-                  MD.FSurucuTipi := FD.SurucuTipi;
+                  MD.FAygitTipi := FD.AygitTipi;
                   MD.FAygitAdi := 'disket' + IntToStr(SurucuNo);
                   MD.FDST := DST_FAT12;
                   MD.FBolumIlkSektor := AcilisKayit1x^.BolumOncesiSektorSayisi;
@@ -306,7 +306,7 @@ begin
         end
 
         // aygýt disk sürücüsü ise ...
-        else if(FD.SurucuTipi = SURUCUTIP_DISK) then
+        else if(FD.AygitTipi = fdaDisk) then
         begin
 
           // diskin ilk sektörünü (MBR) oku
@@ -338,7 +338,7 @@ begin
                 begin
 
                   // mantýksal sürücü için sürücü numarasý al
-                  SurucuNo := AygitNumarasiAl(SURUCUTIP_DISK);
+                  SurucuNo := AygitNumarasiAl(fdaDisk);
                   if(SurucuNo > -1) then
                   begin
 
@@ -349,7 +349,7 @@ begin
 
                       // mantýksal sürücü deðerlerini ata
                       MD.FD := FD;
-                      MD.FSurucuTipi := FD.SurucuTipi;
+                      MD.FAygitTipi := FD.AygitTipi;
                       MD.FAygitAdi := 'disk' + IntToStr(SurucuNo);
                       MD.FDST := DiskBolum^.BolumTipi;
                       MD.FBolumIlkSektor := BolumIlkSektor;
@@ -523,13 +523,13 @@ end;
 {==============================================================================
   mantýksal depolama aygýtý için aygýt numarasý (kimlik) alýr
  ==============================================================================}
-function TMantiksalDepolama.AygitNumarasiAl(ASurucuTipi: TSayi4): TISayi4;
+function TMantiksalDepolama.AygitNumarasiAl(AAygitTipi: TFDAygitTipi): TISayi4;
 var
   i: TSayi4;
 begin
 
   // disket sürücüsü için
-  if(ASurucuTipi = SURUCUTIP_DISKET) then
+  if(AAygitTipi = fdaDisket) then
   begin
 
     for i := 0 to 1 do
@@ -545,7 +545,7 @@ begin
   end
 
   // disk sürücüsü için
-  else if(ASurucuTipi = SURUCUTIP_DISK) then
+  else if(AAygitTipi = fdaDisk) then
   begin
 
     for i := 0 to 3 do

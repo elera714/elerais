@@ -31,12 +31,12 @@
       <FormatVersion Value="2"/>
       <Modes Count="0"/>
     </RunParams>
-    <Units Count="6">
+    <Units Count="4">
       <Unit0>
         <Filename Value="takvim.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="41" Y="17"/>
+        <CursorPos X="29" Y="15"/>
         <UsageCount Value="28"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -58,24 +58,10 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
+        <CursorPos X="18" Y="7"/>
         <UsageCount Value="22"/>
         <Loaded Value="True"/>
       </Unit3>
-      <Unit4>
-        <Filename Value="..\..\rtl_uygulama\linux\gn_izgara.pas"/>
-        <EditorIndex Value="2"/>
-        <CursorPos X="57" Y="21"/>
-        <UsageCount Value="12"/>
-        <Loaded Value="True"/>
-      </Unit4>
-      <Unit5>
-        <Filename Value="..\..\rtl_uygulama\linux\paylasim.inc"/>
-        <EditorIndex Value="3"/>
-        <TopLine Value="245"/>
-        <CursorPos X="3" Y="263"/>
-        <UsageCount Value="12"/>
-        <Loaded Value="True"/>
-      </Unit5>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
@@ -88,7 +74,7 @@
       <IncludeFiles Value="$(ProjOutDir)"/>
       <OtherUnitFiles Value="..\..\rtl_uygulama\linux\units\i386-linux"/>
       <UnitOutputDirectory Value="..\_\_"/>
-      <SrcPath Value="..\..\rtl_uygulama\linux"/>
+      <SrcPath Value="..\..\rtl_uygulama\elera"/>
     </SearchPaths>
     <CodeGeneration>
       <SmartLinkUnit Value="True"/>
