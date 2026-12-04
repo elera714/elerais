@@ -6,7 +6,7 @@
   Dosya Adý: dhcpv4i.pas
   Dosya Ýþlevi: DHCP v4 istemci tutanak iþlevlerini yönetir
 
-  Güncelleme Tarihi: 05/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -221,7 +221,7 @@ var
   DHCPYapiUzunlugu: TSayi4;
 begin
 
-  DHCPYapi := GetMem(4096);
+  GetMem(DHCPYapi, 4096);
 
 	DHCPYapi^.Islem := DHCP_BOOT_MTIP_ISTEK;
 	DHCPYapi^.DonanimTip := 1;		      // ethernet
@@ -347,7 +347,7 @@ var
   DHCPYapiUzunlugu: TSayi4;
 begin
 
-  DHCPYapi := GetMem(4096);
+  GetMem(DHCPYapi, 4096);
 
 	DHCPYapi^.Islem := DHCP_BOOT_MTIP_ISTEK;
 	DHCPYapi^.DonanimTip := 1;		      // ethernet
@@ -512,7 +512,7 @@ var
   DHCPYapiUzunlugu: TSayi4;
 begin
 
-  DHCPYapi := GetMem(4096);
+  GetMem(DHCPYapi, 4096);
 
 	DHCPYapi^.Islem := DHCP_BOOT_MTIP_ISTEK;
 	DHCPYapi^.DonanimTip := 1;		      // ethernet

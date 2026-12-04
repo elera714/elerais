@@ -6,7 +6,7 @@
   Dosya Adı: gn_izgara.pas
   Dosya İşlevi: ızgara nesnesi (TStringGrid) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -394,16 +394,16 @@ begin
       CizimAlani.Alt := CizimAlani.Ust + FSatirYukseklik - 1;
 
       if(i < FSabitSatirSayisi) then
-        EgimliDoldur3(Self, CizimAlani, $EAECEE, $ABB2B9)
+        EgimliDoldur3(CizimAlani, $EAECEE, $ABB2B9)
       else if(j < FSabitSutunSayisi) then
-        EgimliDoldur3(Self, CizimAlani, $EAECEE, $ABB2B9)
+        EgimliDoldur3(CizimAlani, $EAECEE, $ABB2B9)
 
       else if(FSeciliSatir = i) and (FSeciliSutun = j) then
-        DikdortgenDoldur(Self, CizimAlani, RENK_KIRMIZI, RENK_BEYAZ)
-      else DikdortgenDoldur(Self, CizimAlani, RENK_BEYAZ, RENK_BEYAZ);
+        DikdortgenDoldur(CizimAlani, RENK_KIRMIZI, RENK_BEYAZ)
+      else DikdortgenDoldur(CizimAlani, RENK_BEYAZ, RENK_BEYAZ);
 
       // başlık
-      AlanaYaziYaz(Self, CizimAlani, 4, 3, FDegerler.Yazi[(i * (FSutunSayisi)) + j],
+      AlanaYaziYaz(CizimAlani, 4, 3, FDegerler.Yazi[(i * (FSutunSayisi)) + j],
         RENK_LACIVERT);
 
       CizimAlani.Sol := CizimAlani.Sol + FSutunGenislik + 1;

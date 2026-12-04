@@ -6,7 +6,7 @@
   Dosya Adı: gn_karmaliste.pas
   Dosya İşlevi: karma liste (açılır / kapanır liste kutusu (TComboBox)) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -282,7 +282,7 @@ begin
 
   OkResminiCiz(Self, CizimAlani);
 
-  YaziYaz(Self, CizimAlani.Sol + 4, CizimAlani.Ust + 4, Baslik, RENK_SIYAH);
+  YaziYaz(CizimAlani.Sol + 4, CizimAlani.Ust + 4, Baslik, RENK_SIYAH);
 end;
 
 {==============================================================================
@@ -382,7 +382,7 @@ begin
     begin
 
       if(Renk^ = $00000000) then
-        PixelYaz(AGorselNesne, (AAlan.Sag - 12) + Yatay, (AAlan.Ust + 9) + Dikey, RENK_SIYAH);
+        PixelYaz((AAlan.Sag - 12) + Yatay, (AAlan.Ust + 9) + Dikey, RENK_SIYAH);
 
       Inc(Renk);
     end;

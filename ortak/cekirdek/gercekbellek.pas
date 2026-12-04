@@ -6,7 +6,7 @@
   Dosya Adý: gercekbellek.pas
   Dosya Ýþlevi: gerçek (fiziksel) bellek yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 17/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}

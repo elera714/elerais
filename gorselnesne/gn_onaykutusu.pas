@@ -6,7 +6,7 @@
   Dosya Adı: gn_onaykutusu.pas
   Dosya İşlevi: onay kutusu (TCheckBox) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -203,13 +203,13 @@ begin
   // onay kutusu normal durum çizimi
   if(FSecimDurumu = sdNormal) then
 
-    DikdortgenDoldur(Self, CizimAlani, RENK_GUMUS, RENK_BEYAZ)
+    DikdortgenDoldur(CizimAlani, RENK_GUMUS, RENK_BEYAZ)
 
   // onay kutusu seçilmiş durum çizimi
   else if(FSecimDurumu = sdSecili) then
   begin
 
-    DikdortgenDoldur(Self, CizimAlani, RENK_GUMUS, $6485B5);
+    DikdortgenDoldur(CizimAlani, RENK_GUMUS, $6485B5);
 
     p1 := PByte(@ResimOnay);
     for D := 1 to 10 do
@@ -218,7 +218,7 @@ begin
       for Y := 1 to 10 do
       begin
 
-        if(p1^ = 1) then PixelYaz(Self, CizimAlani.Sol + 2 + Y, CizimAlani.Ust + 1 + D, RENK_BEYAZ);
+        if(p1^ = 1) then PixelYaz(CizimAlani.Sol + 2 + Y, CizimAlani.Ust + 1 + D, RENK_BEYAZ);
         Inc(p1);
       end;
     end;
@@ -226,14 +226,14 @@ begin
 
   // onay kutusu başlığı
   if(Length(Baslik) > 0) then
-    YaziYaz(Self, CizimAlani.Sag + 3, CizimAlani.Ust + 1, Baslik, RENK_SIYAH);
+    YaziYaz(CizimAlani.Sag + 3, CizimAlani.Ust + 1, Baslik, RENK_SIYAH);
 
   // nesne odaklanılmış ise nesnenin kenarlarını işaretle
   if(Odaklanildi) then
   begin
 
     CizimAlani := FCizimAlani;
-    Dikdortgen(Self, ctNokta, CizimAlani, RENK_SIYAH);
+    Dikdortgen(ctNokta, CizimAlani, RENK_SIYAH);
   end;
 end;
 

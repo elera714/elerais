@@ -6,7 +6,7 @@
   Dosya Adı: gn_giriskutusu.pas
   Dosya İşlevi: giriş kutusu (TEdit) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -277,23 +277,23 @@ begin
   CizimAlani := FCizimAlani;
 
   // nesne odaklanılmış ise nesnenin kenarlarını işaretle
-  if(Odaklanildi) then Dikdortgen(Self, ctNokta, CizimAlani, RENK_SIYAH);
+  if(Odaklanildi) then Dikdortgen(ctNokta, CizimAlani, RENK_SIYAH);
 
-  HarfYaz(Self, 3 + (ImlecX * 8), 2, #255, RENK_ACIKYESIL, RENK_ACIKYESIL);
+  HarfYaz(3 + (ImlecX * 8), 2, #255, RENK_ACIKYESIL, RENK_ACIKYESIL);
 
   // nesnenin içerik değeri.
   if(Yazilamaz) then
 
-    YaziYaz(Self, CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH)
+    YaziYaz(CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH)
   else
   begin
 
     // nesne odak kazanmışsa sonuna #255 = klavye kursörü ekle
     if(Odaklanildi) then
 
-      YaziYaz(Self, CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH)
+      YaziYaz(CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH)
 
-    else YaziYaz(Self, CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH);
+    else YaziYaz(CizimAlani.Sol + 2, CizimAlani.Ust + 3, Baslik, RENK_SIYAH);
   end;
 
   FSilmeDugmesi.Ciz;

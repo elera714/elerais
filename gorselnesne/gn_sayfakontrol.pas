@@ -6,7 +6,7 @@
   Dosya Adı: gn_sayfakontrol.pas
   Dosya İşlevi: sayfa kontrol (TPageControl) nesne yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -17,18 +17,18 @@ interface
 uses gorselnesne, paylasim, gn_panel, gn_dugme, gn_etiket;
 
 const
-  AZAMI_SEKMESAYISI   = 4;    // sayfa kontrol nesnesinde kullanılacak azami sekme sayısı (panel)
-  AZAMI_ETIKETSAYISI  = 4;    // (sekme) panel nesne içeriğindeki azami etiket sayısı
+  AZAMI_SEKMESAYISI   = 32;     // sayfa kontrol nesnesinde kullanılacak azami sekme sayısı (panel)
+  AZAMI_ETIKETSAYISI  = 1024;   // (sekme) panel nesne içeriğindeki azami etiket sayısı
 
 type
   PSayfaKontrol = ^TSayfaKontrol;
   TSayfaKontrol = class(TPanel)
   private
     FSayfaSayisi, FAktifSayfa: TISayi4;
-    FDugmeler: array[0..AZAMI_SEKMESAYISI - 1] of TDugme;     // nesnedeki her bir paneli temsil eden düğmeler
-    FPaneller: array[0..AZAMI_SEKMESAYISI - 1] of TPanel;     // nesnedeki paneller
-    FEtiketler: array[0..(AZAMI_SEKMESAYISI * AZAMI_ETIKETSAYISI) - 1] of TEtiket;
-    FBaslikG: array[0..AZAMI_SEKMESAYISI - 1] of TSayi4;      // her bir düğmenin başlık genişliği
+    FDugmeler: array of TDugme;     // nesnedeki her bir paneli temsil eden düğmeler
+    FPaneller: array of TPanel;     // nesnedeki paneller
+    FEtiketler: array of TEtiket;   // panel içerisindeki etiketler
+    FSayfaBaslikX: TSayi4;          // en son eklenecek sayfanın başlık x değeri
   public
     constructor Create; override;
     destructor Destroy; override;
@@ -49,7 +49,7 @@ function SayfaKontrolGNOlustur(AAtaNesne: TGorselNesne; ASol, AUst, AGenislik, A
 
 implementation
 
-uses gorev, gn_islevler, src_ps2;
+uses gorev, gn_islevler, src_ps2, sistemmesaj;
 
 {==============================================================================
   sayfa kontrol kesme çağrılarını yönetir
@@ -148,22 +148,32 @@ end;
  ==============================================================================}
 destructor TSayfaKontrol.Destroy;
 var
-  i: TSayi4;
+  U, i: TSayi4;
 begin
 
   // (sekme) panel içerisindeki etiket nesneleri yok ediliyor
-  for i := 0 to (AZAMI_SEKMESAYISI * AZAMI_ETIKETSAYISI) - 1 do
+  U := Length(FEtiketler);
+  if(U > 0) then
   begin
 
-    if not(FEtiketler[i] = nil) then FEtiketler[i].Destroy;
+    for i := 0 to U - 1 do
+    begin
+
+      if not(FEtiketler[i] = nil) then FEtiketler[i].Destroy;
+    end;
   end;
+  SetLength(FEtiketler, 0);
 
   // sekmeler yok ediliyor
-  for i := 0 to AZAMI_SEKMESAYISI - 1 do
+  if(FSayfaSayisi > 0) then
   begin
 
-    if not(FPaneller[i] = nil) then FPaneller[i].Destroy;
-    if not(FDugmeler[i] = nil) then FDugmeler[i].Destroy;
+    for i := 0 to FSayfaSayisi - 1 do
+    begin
+
+      if Assigned(FPaneller[i]) then FPaneller[i].Destroy;
+      if Assigned(FDugmeler[i]) then FDugmeler[i].Destroy;
+    end;
   end;
 
   GGNesneler.YokEt(Self);
@@ -176,8 +186,6 @@ end;
  ==============================================================================}
 function TSayfaKontrol.Ozellestir(AKullanimTipi: TKullanimTipi; AAtaNesne: TGorselNesne;
   ASol, AUst, AGenislik, AYukseklik: TISayi4): TISayi4;
-var
-  i: TSayi4;
 begin
 
   Yapilandir2(AKullanimTipi, Self, AAtaNesne, ASol, AUst, AGenislik, AYukseklik,
@@ -188,14 +196,11 @@ begin
   FSayfaSayisi := 0;
   FAktifSayfa := -1;
 
-  for i := 0 to AZAMI_SEKMESAYISI - 1 do
-  begin
+  FPaneller := nil;
+  FDugmeler := nil;
+  FEtiketler := nil;
 
-    FPaneller[i] := nil;
-    FDugmeler[i] := nil;
-  end;
-
-  for i := 0 to (AZAMI_SEKMESAYISI * AZAMI_ETIKETSAYISI) - 1 do FEtiketler[i] := nil;
+  FSayfaBaslikX := 0;
 
   // geri dönüş değeri
   Result := HATA_YOK;
@@ -207,38 +212,7 @@ end;
 procedure TSayfaKontrol.Goster;
 begin
 
-  if(FAktifSayfa = 0) then
-  begin
-
-    FPaneller[0].Goster;
-    FPaneller[1].Gizle;
-    FPaneller[2].Gizle;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 1) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Goster;
-    FPaneller[2].Gizle;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 2) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Gizle;
-    FPaneller[2].Goster;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 3) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Gizle;
-    FPaneller[2].Gizle;
-    FPaneller[3].Goster;
-  end;
+  if(FSayfaSayisi = 0) then Exit;
 
   inherited Goster;
 end;
@@ -267,38 +241,7 @@ end;
 procedure TSayfaKontrol.Ciz;
 begin
 
-  if(FAktifSayfa = 0) then
-  begin
-
-    FPaneller[0].Goster;
-    FPaneller[1].Gizle;
-    FPaneller[2].Gizle;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 1) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Goster;
-    FPaneller[2].Gizle;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 2) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Gizle;
-    FPaneller[2].Goster;
-    FPaneller[3].Gizle;
-  end
-  else if(FAktifSayfa = 3) then
-  begin
-
-    FPaneller[0].Gizle;
-    FPaneller[1].Gizle;
-    FPaneller[2].Gizle;
-    FPaneller[3].Goster;
-  end;
+  if(FSayfaSayisi = 0) then Exit;
 
   // öncelikle kendini çiz
   inherited Ciz;
@@ -325,6 +268,7 @@ procedure TSayfaKontrol.SekmeOlaylariniIsle(AGonderici: TGorselNesne; AOlay: TOl
 var
   Dugme: TDugme;
   SayfaKontrol: TSayfaKontrol;
+  i, U: TSayi4;
 begin
 
   // nesnenin kimlik, tip değerlerini denetle.
@@ -337,14 +281,22 @@ begin
   if(AOlay.Olay = FO_SOLTUS_BASILDI) then
   begin
 
-    if(AOlay.Kimlik = SayfaKontrol.FDugmeler[0].Kimlik) then
-      SayfaKontrol.FAktifSayfa := 0
-    else if(AOlay.Kimlik = SayfaKontrol.FDugmeler[1].Kimlik) then
-      SayfaKontrol.FAktifSayfa := 1
-    else if(AOlay.Kimlik = SayfaKontrol.FDugmeler[2].Kimlik) then
-      SayfaKontrol.FAktifSayfa := 2
-    else if(AOlay.Kimlik = SayfaKontrol.FDugmeler[3].Kimlik) then
-      SayfaKontrol.FAktifSayfa := 3;
+    U := Length(FDugmeler);
+    if(U > 0) then
+    begin
+
+      for i := 0 to U - 1 do
+      begin
+
+        if(AOlay.Kimlik = FDugmeler[i].Kimlik) then
+        begin
+
+          FPaneller[i].Gorunum := True;
+          SayfaKontrol.FAktifSayfa := i;
+
+        end else FPaneller[i].Gorunum := False;
+      end;
+    end;
 
     SayfaKontrol.Ciz;
   end
@@ -352,151 +304,70 @@ end;
 
 function TSayfaKontrol.SayfaEkle(ABaslik: string): TKimlik;
 var
-  i: TSayi4;
+  G, i: TSayi4;
 begin
 
   i := FSayfaSayisi;
   if(i >= AZAMI_SEKMESAYISI) then Exit(HATA_ALTNESNEBELLEKDOLU);
 
+  SetLength(FPaneller, FSayfaSayisi + 1);
+  SetLength(FDugmeler, FSayfaSayisi + 1);
+
+  // sayfa başlık genişliği
+  G := Length(ABaslik) * 8 + 10;
+
+  // sekme düğmesi
+  FDugmeler[FSayfaSayisi] := TDugme.Create;
+  FDugmeler[FSayfaSayisi].Ozellestir(ktBilesen, Self, FSayfaBaslikX, 0, G, 20, ABaslik);
+  FDugmeler[FSayfaSayisi].CizimModelDegistir(False, RENK_GRI, RENK_GUMUS, RENK_SIYAH, RENK_KIRMIZI);
+  FDugmeler[FSayfaSayisi].OlayYonlAdr := @SekmeOlaylariniIsle;
+  FDugmeler[FSayfaSayisi].Goster;
+
+  // sekme paneli
+  FPaneller[FSayfaSayisi] := TPanel.Create;
+  FPaneller[FSayfaSayisi].Yapilandir2(ktBilesen, FPaneller[FSayfaSayisi], Self, 0, 20,
+    FAtananAlan.Genislik, FAtananAlan.Yukseklik - 20, 3, RENK_SIYAH, RENK_BEYAZ, 0, '');
+  //FPaneller[i].FHiza := hzTum;
+
   if(i = 0) then
-  begin
+    FPaneller[FSayfaSayisi].Gorunum := True
+  else FPaneller[FSayfaSayisi].Gorunum := False;
 
-    // sekme düğme başlık genişliği
-    FBaslikG[0] := Length(ABaslik) * 8 + 10;
+  Result := FPaneller[FSayfaSayisi].Kimlik;
 
-    // sekme düğmesi
-    FDugmeler[0] := TDugme.Create;
-    FDugmeler[0].Ozellestir(ktBilesen, Self, 0, 0, FBaslikG[0], 20, ABaslik);
-    FDugmeler[0].CizimModelDegistir(False, RENK_GRI, RENK_GUMUS, RENK_SIYAH, RENK_KIRMIZI);
-    FDugmeler[0].OlayYonlAdr := @SekmeOlaylariniIsle;
-    FDugmeler[0].Goster;
+  FSayfaSayisi := FSayfaSayisi + 1;
 
-    // sekme paneli
-    FPaneller[0] := TPanel.Create;
-    FPaneller[0].Yapilandir2(ktBilesen, FPaneller[0], Self, 0, 20,
-      FAtananAlan.Genislik, FAtananAlan.Yukseklik - 20, 3, RENK_SIYAH, RENK_BEYAZ, 0, '');
-    //FPaneller[i].FHiza := hzTum;
-    FPaneller[0].FDeger1 := 0;
-    FPaneller[0].Gorunum := True;
+  FAktifSayfa := 0;
 
-    FSayfaSayisi := 1;
-    FAktifSayfa := 0;
-
-    Result := FPaneller[0].Kimlik;
-  end
-  else if(i = 1) then
-  begin
-
-    // sekme düğme başlık genişliği
-    FBaslikG[1] := Length(ABaslik) * 8 + 10;
-
-    // sekme düğmesi
-    FDugmeler[1] := TDugme.Create;
-    FDugmeler[1].Ozellestir(ktBilesen, Self, FBaslikG[0], 0, FBaslikG[1], 20, ABaslik);
-    FDugmeler[1].CizimModelDegistir(False, RENK_GRI, RENK_GUMUS, RENK_SIYAH, RENK_KIRMIZI);
-    FDugmeler[1].OlayYonlAdr := @SekmeOlaylariniIsle;
-    FDugmeler[1].Goster;
-
-    // sekme paneli
-    FPaneller[1] := TPanel.Create;
-    FPaneller[1].Yapilandir2(ktBilesen, FPaneller[1], Self, 0, 20,
-      FAtananAlan.Genislik, FAtananAlan.Yukseklik - 20, 3, RENK_SIYAH, RENK_BEYAZ, 0, '');
-    //FPaneller[i].FHiza := hzTum;
-    FPaneller[1].FDeger1 := 0;
-    FPaneller[1].Gorunum := False;
-
-    FSayfaSayisi := 2;
-    FAktifSayfa := 0;
-
-    Result := FPaneller[1].Kimlik;
-  end
-  else if(i = 2) then
-  begin
-
-    // sekme düğme başlık genişliği
-    FBaslikG[2] := Length(ABaslik) * 8 + 10;
-
-    // sekme düğmesi
-    FDugmeler[2] := TDugme.Create;
-    FDugmeler[2].Ozellestir(ktBilesen, Self, FBaslikG[0] + FBaslikG[1], 0, FBaslikG[2], 20, ABaslik);
-    FDugmeler[2].CizimModelDegistir(False, RENK_GRI, RENK_GUMUS, RENK_SIYAH, RENK_KIRMIZI);
-    FDugmeler[2].OlayYonlAdr := @SekmeOlaylariniIsle;
-    FDugmeler[2].Goster;
-
-    // sekme paneli
-    FPaneller[2] := TPanel.Create;
-    FPaneller[2].Yapilandir2(ktBilesen, FPaneller[2], Self, 0, 20,
-      FAtananAlan.Genislik, FAtananAlan.Yukseklik - 20, 3, RENK_SIYAH, RENK_BEYAZ, 0, '');
-    //FPaneller[i].FHiza := hzTum;
-    FPaneller[2].FDeger1 := 0;
-    FPaneller[2].Gorunum := False;
-
-    FSayfaSayisi := 3;
-    FAktifSayfa := 0;
-
-    Result := FPaneller[2].Kimlik;
-  end
-  else //if(i = 3) then
-  begin
-
-    // sekme düğme başlık genişliği
-    FBaslikG[3] := Length(ABaslik) * 8 + 10;
-
-    // sekme düğmesi
-    FDugmeler[3] := TDugme.Create;
-    FDugmeler[3].Ozellestir(ktBilesen, Self, FBaslikG[0] + FBaslikG[1] + FBaslikG[2], 0, FBaslikG[3], 20, ABaslik);
-    FDugmeler[3].CizimModelDegistir(False, RENK_GRI, RENK_GUMUS, RENK_SIYAH, RENK_KIRMIZI);
-    FDugmeler[3].OlayYonlAdr := @SekmeOlaylariniIsle;
-    FDugmeler[3].Goster;
-
-    // sekme paneli
-    FPaneller[3] := TPanel.Create;
-    FPaneller[3].Yapilandir2(ktBilesen, FPaneller[3], Self, 0, 20,
-      FAtananAlan.Genislik, FAtananAlan.Yukseklik - 20, 3, RENK_SIYAH, RENK_BEYAZ, 0, '');
-    //FPaneller[i].FHiza := hzTum;
-    FPaneller[3].FDeger1 := 0;
-    FPaneller[3].Gorunum := False;
-
-    FSayfaSayisi := 4;
-    FAktifSayfa := 0;
-
-    Result := FPaneller[3].Kimlik;
-  end;
+  // sekme düğme başlık genişliği
+  FSayfaBaslikX := FSayfaBaslikX + G;
 end;
 
 {==============================================================================
   her bir sekmeyi temsil eden panelinin içerisine etiket (yazı) ekler
  ==============================================================================}
-{ TODO : ileride tüm görsel nesnelerin bu panele eklenmesi sağlanacak }
 procedure TSayfaKontrol.EtiketEkle(ASayfaNo, ASol, AUst: TISayi4; ABaslik: string);
 var
   Panel: TPanel;
-  Genislik, i,
-  SiraNo: TSayi4;
+  Genislik, i: TSayi4;
 begin
 
-  if(ASayfaNo = 0) then
-    Panel := FPaneller[0]
-  else if(ASayfaNo = 1) then
-    Panel := FPaneller[1]
-  else if(ASayfaNo = 2) then
-    Panel := FPaneller[2]
-  else //if(ASayfaNo = 3) then
-    Panel := FPaneller[3];
+  if(ASayfaNo < FSayfaSayisi) then
+  begin
 
-  Genislik := Length(ABaslik) * 8;
+    Panel := FPaneller[ASayfaNo];
 
-  // belirtilen etiket sayısı kadar panel nesnesine ekleme yapılabilir
-  if(Panel.FDeger1 >= AZAMI_ETIKETSAYISI) then Exit;
+    Genislik := Length(ABaslik) * 8;
 
-  SiraNo := (ASayfaNo * 4) + Panel.FDeger1;
-  FEtiketler[SiraNo] := TEtiket.Create;
-  FEtiketler[SiraNo].Ozellestir(ktNesne, Panel, ASol, AUst, Genislik, 16, RENK_SIYAH, ABaslik);
-  FEtiketler[SiraNo].Gorunum := True;
+    // etiket limit sayısı aşıldı mı?
+    i := Length(FEtiketler);
+    if(i >= AZAMI_ETIKETSAYISI) then Exit;
 
-  i := Panel.FDeger1;
-  Inc(i);
-  Panel.FDeger1 := i;
+    SetLength(FEtiketler, i + 1);
+    FEtiketler[i] := TEtiket.Create;
+    FEtiketler[i].Ozellestir(ktNesne, Panel, ASol, AUst, Genislik, 16, RENK_SIYAH, ABaslik);
+    FEtiketler[i].Gorunum := True;
+  end;
 end;
 
 end.

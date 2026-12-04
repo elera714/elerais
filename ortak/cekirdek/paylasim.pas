@@ -78,6 +78,9 @@ type
   PBaglantiTipi = ^TBaglantiTipi;
   TBaglantiTipi = (btIP, btYayin);
 
+type
+  PObject = ^TObject;
+
 {==============================================================================
   big endian > little endian çevrimi
 

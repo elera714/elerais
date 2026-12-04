@@ -6,7 +6,7 @@
   Dosya Adý: tcp.pas
   Dosya Ýþlevi: tcp v4/v6 katmaný veri iletiþimini gerçekleþtirir
 
-  Güncelleme Tarihi: 15/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -344,7 +344,7 @@ var
   p: PByte;
 begin
 
-  TCPPaket := GetMem(TCP_BASLIK_U + AVeriU);
+  GetMem(TCPPaket, TCP_BASLIK_U + AVeriU);
 
   // baþlýk verisi için ek baþlýk saðlama deðeri hesaplanýyor
   if(FIletisimTipi = itIP6) then

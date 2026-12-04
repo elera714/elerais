@@ -6,7 +6,7 @@
   Dosya Adý: icmp6.pas
   Dosya Ýþlevi: ICMP v6 tutanak (protokol) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 12/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -223,7 +223,7 @@ var
 begin
 
   // tutanak verisi için bellekte yer ayýr
-  ICMPPaket := GetMem(4096);
+  GetMem(ICMPPaket, 4096);
 
   // icmp v6 veri içeriðini hazýrla
   ICMPPaket^.MesajTipi := AMesajTipi;
@@ -338,7 +338,7 @@ begin
   FIP6.FHedefIPAdres := AHedefIP6Adres;
 
   // tutanak verisi için bellekte yer ayýr
-  PingPaket := GetMem(4096);
+  GetMem(PingPaket, 4096);
 
   // icmp v6 veri içeriðini hazýrla
   PingPaket^.MesajTipi := AMesajTipi;

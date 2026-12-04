@@ -6,7 +6,7 @@
   Dosya Adı: bmp.pas
   Dosya İşlevi: bmp dosya işlevlerini içerir
 
-  Güncelleme Tarihi: 19/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -101,7 +101,7 @@ begin
       DosyaUzunlugu := FileSize(DosyaKimlik);
 
       // dosyanın belleğe yüklenmesi için bellekte yer ayır
-      DosyaBellek := GetMem(DosyaUzunlugu);
+      GetMem(DosyaBellek, DosyaUzunlugu);
       if(DosyaBellek = nil) then
       begin
 
@@ -120,7 +120,7 @@ begin
       GoruntuYapi.Genislik := BMPBicim^.Genislik;
       GoruntuYapi.Yukseklik := BMPBicim^.Yukseklik;
 
-      GoruntuYapi.BellekAdresi := GetMem(GoruntuYapi.Genislik * GoruntuYapi.Yukseklik * 4);
+      GetMem(GoruntuYapi.BellekAdresi, GoruntuYapi.Genislik * GoruntuYapi.Yukseklik * 4);
       if(GoruntuYapi.BellekAdresi = nil) then Exit;
 
       //SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'BMP: %d', [BMPBicim^.PixelBasinaBitSayisi]);

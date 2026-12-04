@@ -6,7 +6,7 @@
   Dosya Adý: yonetim.pas
   Dosya Ýþlevi: sistem ana yönetim / kontrol kýsmý
 
-  Güncelleme Tarihi: 24/11/2026
+  Güncelleme Tarihi: 03/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -15,7 +15,7 @@ unit yonetim;
 
 interface
 
-uses paylasim, gn_pencere, zamanlayici, gorselnesne, arge;
+uses paylasim, gn_pencere, zamanlayici, gorselnesne, arge, gn_dugme;
 
 type
   TYonetim = object
@@ -145,9 +145,9 @@ procedure TYonetim.SistemAnaKontrol;
 const
   PingVeri: string = 'abcdefghijklmnopqrstuvwabcdefghi';
 var
-  TusDegeri: TSayi2;
-  TusKontrolDegeri: TSayi1;
-  TusKarakterDegeri: char;
+  TusDegeri,
+  TusKontrolDegeri: TSayi2;
+  TusKarakterDegeri: Char;
   TusDurum: TTusDurum;
   i: TSayi4;
   Masaustu: TMasaustu;
@@ -156,8 +156,8 @@ var
   MD: TMDNesne;
   B: TBaglanti;
   DSELR: TELR1;
-  A: AnsiString;
-  P: PChar;
+  DosyaKimlik: TKimlik;
+  FDugme: array of TDugme;
 begin
 
   // masaüstü aktif olana kadar bekle
@@ -189,7 +189,7 @@ begin
     // klavyeden basýlan tuþu al
     // 2 bytelýk TusDegeri deðiþken deðerinin üst byte'ý kontrol deðeri, alt byte'ý ise karakter deðeridir
     TusDurum := GKlavye.KlavyedenTusAl(TusDegeri);
-    TusKontrolDegeri := (TusDegeri shr 8);
+    TusKontrolDegeri := (TusDegeri and $FF00);
     TusKarakterDegeri := Char(TusDegeri and $FF);
 
     if(TusDegeri <> 0) then
@@ -241,7 +241,23 @@ begin
           else if(TusKarakterDegeri = '3') then
           begin
 
-            //DosyaKopyala('disk3:\surumbil.txt', 'disk2:\surumbil.txt');
+            //CreateDir('disk2:\kayýtlar');
+            //CreateDir('disk2:\kedi1\kedi2');
+
+            {AssignFile(DosyaKimlik, 'disk2:\kayýtlar\kayýt-1.kayýt');
+            ReWrite(DosyaKimlik);
+            Write(DosyaKimlik, 'disk2:\kayýtlar\kayýt-1.kayýt');
+            CloseFile(DosyaKimlik);}
+            //DosyaKopyala('disk1:\progrmlr\agbilgi.c', 'disk2:\progrmlr\agbilgi.c');
+            //DosyalariKopyala;
+
+            i := Length(FDugme);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);
+            SetLength(FDugme, 1);
+            i := Length(FDugme);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);
+
+
 
             {MD := GMantiksalDepolama.SurucuAl('disk2');
             DSELR := TELR1(GDosyalar.Yeni(MD));
@@ -340,12 +356,12 @@ begin
               end;
             end;
           end
-          else if(TusDegeri >= TUS_F1) and (TusDegeri <= TUS_F4) then
+          else if(TusKontrolDegeri >= TUS_F1) and (TusKontrolDegeri <= TUS_F4) then
           begin
 
-            i := (TusDegeri - TUS_F1);
+            i := ((TusKontrolDegeri shr 8) - (TUS_F1 shr 8));
 
-            //SISTEM_MESAJ(mtBilgi, RENK_YESIL, 'Aktif Masaüstü: %d', [i])
+            //SISTEM_MESAJ(mtBilgi, RENK_YESIL, 'Aktif Masaüstü: %d', [i]);
 
             // aktif masaüstünü deðiþtir
             Masaustu := GGNesneler.Masaustleri[i];
@@ -486,7 +502,7 @@ begin
   begin
 
     U := FileSize(DosyaKimlik);
-    Bellek := GetMem(U);
+    GetMem(Bellek, U);
 
     Read(DosyaKimlik, Bellek);
 

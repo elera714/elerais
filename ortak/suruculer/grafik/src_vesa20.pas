@@ -6,7 +6,7 @@
   Dosya Adı: src_vesa20.pas
   Dosya İşlevi: genel vesa 2.0 grafik kartı sürücüsü
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -101,7 +101,7 @@ begin
   //GDTRGirdisiEkle(SECICI_GRAFIK_LFB, KartBilgisi.BellekAdresi, $FFFFFF, $92, $D0);
 
   // arka plan için bellek ayır
-  ArkaBellek := GetMem(KartBilgisi.YatayCozunurluk *
+  GetMem(FArkaBellek, KartBilgisi.YatayCozunurluk *
     KartBilgisi.DikeyCozunurluk * (KartBilgisi.PixelBasinaBitSayisi div 8));
 
   // ekran parlaklık değeri
@@ -384,7 +384,7 @@ var
   BaslatMenu: TMenu;
   GN: TGorselNesne;
   MasaustuMenu: TAcilirMenu;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   KaynakBellek, HedefBellek, CizimBellekAdresi: Isaretci;
   Sol, KaynakA2,            // nesnelerin taşınması için
   Ust, KaynakB2,            // nesnelerin taşınması için
@@ -431,12 +431,12 @@ begin
   if(Masaustu.AltNesneSayisi > 0) then
   begin
 
-    GNBellekAdresi := Masaustu.AltNesneBellekAdresi;
+    GNBellekAdresi := Masaustu.AltNesneler;
 
     for i := 0 to Masaustu.AltNesneSayisi - 1 do
     begin
 
-      GN := GNBellekAdresi[i];
+      GN := TGorselNesne(GNBellekAdresi[i]);
 
       if not(GN = nil) and (GN.NesneTipi = gntPencere) then
       begin

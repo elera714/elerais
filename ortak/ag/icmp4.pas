@@ -6,7 +6,7 @@
   Dosya Adý: icmp4.pas
   Dosya Ýþlevi: ICMP v4 tutanak (protokol) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 01/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -123,7 +123,7 @@ begin
   Tasi2(@AICMPPaket^.Veri, @s[0], i);
 
   // gönderilecek paket için bellek bölgesi oluþtur
-  ICMP4Paket := GetMem(4096);
+  GetMem(ICMP4Paket, 4096);
 
   // paket hazýrlama iþlemi
   ICMP4Paket^.MesajTipi := ICMP4_YANKI_YANIT;

@@ -6,7 +6,7 @@
   Dosya Adı: gn_panel.pas
   Dosya İşlevi: panel (TPanel) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -209,7 +209,7 @@ end;
 procedure TPanel.Hizala;
 var
   GN: TGorselNesne;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i: TSayi4;
 begin
 
@@ -219,14 +219,14 @@ begin
   if(AltNesneSayisi > 0) then
   begin
 
-    GNBellekAdresi := AltNesneBellekAdresi;
+    GNBellekAdresi := AltNesneler;
 
     // ilk oluşturulan alt nesneden son oluşturulan alt nesneye doğru
     // panelin alt nesnelerini yeniden hizala
     for i := 0 to AltNesneSayisi - 1 do
     begin
 
-      GN := GNBellekAdresi[i];
+      GN := TGorselNesne(GNBellekAdresi[i]);
       if(GN.Gorunum) then
       begin
 
@@ -271,7 +271,7 @@ end;
 procedure TPanel.Ciz;
 var
   GN: TGorselNesne;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i: TSayi4;
 begin
 
@@ -279,13 +279,13 @@ begin
 
   if(AltNesneSayisi = 0) or (Gorunum = False) then Exit;
 
-  GNBellekAdresi := AltNesneBellekAdresi;
+  GNBellekAdresi := AltNesneler;
 
   // alt nesneleri yeniden çiz
   for i := 0 to AltNesneSayisi - 1 do
   begin
 
-    GN := GNBellekAdresi[i];
+    GN := TGorselNesne(GNBellekAdresi[i]);
 
     if(GN.Gorunum) then
     begin

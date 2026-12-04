@@ -6,7 +6,7 @@
   Dosya Adı: gn_durumcubugu.pas
   Dosya İşlevi: durum çubuğu (TStatusBar) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -207,14 +207,13 @@ begin
     for Sol := 1 to 12 do
     begin
 
-      if not(Renk^ = $FFFFFFFF) then
-        PixelYaz(Self, Yatay + Sol, Dikey + Ust, Renk^);
+      if not(Renk^ = $FFFFFFFF) then PixelYaz(Yatay + Sol, Dikey + Ust, Renk^);
       Inc(Renk);
     end;
   end;
 
   // durum çubuğu başlığı
-  YaziYaz(Self, CizimAlani.Sol + 3, CizimAlani.Ust + 2, Baslik, RENK_SIYAH);
+  YaziYaz(CizimAlani.Sol + 3, CizimAlani.Ust + 2, Baslik, RENK_SIYAH);
 end;
 
 {==============================================================================

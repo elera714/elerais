@@ -6,7 +6,7 @@
   Dosya Adı: gn_menu.pas
   Dosya İşlevi: menü yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -207,7 +207,7 @@ begin
   FCizimBellekAdresi := nil;
 
   FCizimBellekUzunlugu := (FAtananAlan.Genislik * FAtananAlan.Yukseklik) * 4;
-  FCizimBellekAdresi := GetMem(FCizimBellekUzunlugu);
+  GetMem(FCizimBellekAdresi, FCizimBellekUzunlugu);
 
   // nesnenin kullanacağı diğer değerler
   IlkSiraNo := 0;
@@ -294,7 +294,7 @@ begin
 
   // menü çizimi için bellekte yer ayır
   FCizimBellekUzunlugu := (FAtananAlan.Genislik * FAtananAlan.Yukseklik) * 4;
-  FCizimBellekAdresi := GetMem(FCizimBellekUzunlugu);
+  GetMem(FCizimBellekAdresi, FCizimBellekUzunlugu);
   if(FCizimBellekAdresi = nil) then
   begin
 
@@ -363,16 +363,16 @@ begin
       if(SiraNo = SeciliSiraNo) then
       begin
 
-        DikdortgenDoldur(Self, Sol, Ust - 4, Genislik, Ust + 20, $60A3AE, $60A3AE);
+        DikdortgenDoldur(Sol, Ust - 4, Genislik, Ust + 20, $60A3AE, $60A3AE);
 
-        YaziYaz(Self, Sol + 5, Ust, s, RENK_BEYAZ);
-      end else YaziYaz(Self, Sol + 5, Ust, s, RENK_SIYAH);
+        YaziYaz(Sol + 5, Ust, s, RENK_BEYAZ);
+      end else YaziYaz(Sol + 5, Ust, s, RENK_SIYAH);
 
       if(ResimCiz) then
       begin
 
         // menü resmini çiz
-        if(SiraNo >= 0) and (SiraNo <= 15) then KaynaktanResimCiz2(Self, 4, Ust - 4,
+        if(SiraNo >= 0) and (SiraNo <= 15) then KaynaktanResimCiz2(4, Ust - 4,
           FMenuResimListesi.Sayi[SiraNo]);
       end;
 

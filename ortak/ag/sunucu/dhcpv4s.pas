@@ -6,7 +6,7 @@
   Dosya Adý: dhcpv4s.pas
   Dosya Ýþlevi: DHCP v4 sunucu tutanak iþlevlerini yönetir
 
-  Güncelleme Tarihi: 05/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -87,8 +87,8 @@ begin
   for i := 0 to AYRILMIS_IPSAYISI - 1 do
   begin
 
-    IstemciListesi[i] := GetMem(SizeOf(TIstemciKayit));
-    IstemciListesi[i]^.Durum := kdAyrildi;
+    GetMem(FIstemciListesi[i], SizeOf(TIstemciKayit));
+    FIstemciListesi[i]^.Durum := kdAyrildi;
   end;
 
   // iletiþim udp tutanaðý üzerinden gerçekleþeceði için 1 adet udp

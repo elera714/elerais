@@ -9,7 +9,6 @@
 - çekirdek sürücü model çalýþmalarý (görev)
 - ses kartý ile ilgili iþlevler aktif ve çalýþýr hale getirilecek
 - program geliþtirmek için tasarlanan widget'in grafiksel arabirimi geliþtirilecek
-- servis iþlemleri için ayrý görevler tanýmlanacak
 - sayfalama (paging) özelliði çekirdeðe eklenecek
 - tüm aygýt sürücülerinin (device driver) standartlaþmasý
 - ELF biçimindeki dosyalar hakkýnda bilgi veren bir program yazýlacak

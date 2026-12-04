@@ -6,7 +6,7 @@
   Dosya Adı: gn_kaydirmacubugu.pas
   Dosya İşlevi: kaydırma çubuğu (TScrollBar) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -308,7 +308,7 @@ begin
 
     i := Round(MevcutDeger * Frekans);
 
-    DikdortgenDoldur(Self, CizimAlani.Sol + 2, CizimAlani.Ust + 20 + i,
+    DikdortgenDoldur(CizimAlani.Sol + 2, CizimAlani.Ust + 20 + i,
       CizimAlani.Sag - 2, CizimAlani.Ust + 20 + i + 20, $7F7F7F, $7F7F7F);
   end
   else
@@ -319,7 +319,7 @@ begin
 
     i := Round(MevcutDeger * Frekans);
 
-    DikdortgenDoldur(Self, CizimAlani.Sol + 20 + i, CizimAlani.Ust + 2,
+    DikdortgenDoldur(CizimAlani.Sol + 20 + i, CizimAlani.Ust + 2,
       CizimAlani.Sol + 20 + i + 20, CizimAlani.Alt - 2, $7F7F7F, $7F7F7F);
   end;
 end;

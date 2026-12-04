@@ -6,7 +6,7 @@
   Dosya Adý: anagorselnesne.pas
   Dosya Ýþlevi: görsel nesne yapýsýnýn ortak / temel deðiþkenlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -49,7 +49,7 @@ type
     // ata nesnenin alt nesne sayýsý
     FAltNesneSayisi: TSayi4;
     // ata nesnenin alt nesnelerinin yerleþtirileceði bellek adresi
-    FAltNesneBellekAdresi: Isaretci;    // PPGorselNesne;
+    FAltNesneler: PObject;
     // nesnenin kullaným tipi
     FKullanimTipi: TKullanimTipi;
     // nesnelerin oluþturulmasý esnasýnda atanan ilk nazari (bir nokta baz alýnarak) deðerler
@@ -88,7 +88,7 @@ type
     destructor Destroy; override;
     property AltBilesenSayisi: TSayi4 read FAltBilesenSayisi write FAltBilesenSayisi;
     property AltNesneSayisi: TSayi4 read FAltNesneSayisi write FAltNesneSayisi;
-    property AltNesneBellekAdresi: Isaretci read FAltNesneBellekAdresi write FAltNesneBellekAdresi;
+    property AltNesneler: PObject read FAltNesneler;
   published
     property GrvKimlik: TKimlik read FGrvKimlik write FGrvKimlik;
     property NesneTipi: TGNTip read FNesneTipi write NesneTipiYaz;
@@ -138,6 +138,14 @@ uses sysutils;
 constructor TAnaGorselNesne.Create;
 begin
 
+  // alt nesneler için bellek bölgesi oluþtur
+  GetMem(FAltNesneler, 4096);
+
+  FillByte(FAltNesneler^, 4096, 0);
+
+  // nesnenin alt nesne sayýsý
+  FAltNesneSayisi := 0;
+
   Baslik := '';
 
   FYenidenCiz := False;
@@ -148,6 +156,8 @@ end;
  ==============================================================================}
 destructor TAnaGorselNesne.Destroy;
 begin
+
+  if not(FAltNesneler = nil) then FreeMem(FAltNesneler, 4096);
 
   inherited;
 end;

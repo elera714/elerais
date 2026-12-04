@@ -6,7 +6,7 @@
   Dosya Adý: sistem.pas
   Dosya Ýþlevi: sistem yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 03/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -88,7 +88,7 @@ begin
 
   CalisanUygulamalariKaydet;
 
-  DosyaAdi := 'elera.ini';
+  DosyaAdi := 'disk2:\kayýtlar\sistem.kayýt';
   IzKaydiOlustur(DosyaAdi, 'sistem-adý=' + SistemAdi);
 
   if(AKaydetmeSebebi = 1) then
@@ -100,7 +100,7 @@ begin
   // programýn iz kayýt dosyasýný oluþtur
   TS := TarihSaatBilgisiAl;
 
-  DosyaAdi := 'elera.log';
+  DosyaAdi := 'disk2:\kayýtlar\s-kayýtlar.kayýt';
   IzKaydiOlustur(DosyaAdi, 'Sistem ' + TS + ' itibariyle ' + s + #13#10, False);
 end;
 

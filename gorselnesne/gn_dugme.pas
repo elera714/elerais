@@ -6,7 +6,7 @@
   Dosya Adı: gn_dugme.pas
   Dosya İşlevi: düğme (TButton) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -287,7 +287,7 @@ begin
   begin
 
     CizimAlani := FCizimAlani;
-    Dikdortgen(Self, ctNokta, CizimAlani, RENK_SIYAH);
+    Dikdortgen(ctNokta, CizimAlani, RENK_SIYAH);
   end;
 end;
 

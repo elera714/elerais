@@ -6,7 +6,7 @@
   Dosya Adý: udp.pas
   Dosya Ýþlevi: udp protokol yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 15/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -158,7 +158,7 @@ var
   B1: PSayi1;
 begin
 
-  UDPPaket := GetMem(AVeriUzunlugu + UDP_BASLIK_U);
+  GetMem(UDPPaket, AVeriUzunlugu + UDP_BASLIK_U);
 
   // baþlýk verisi için ek baþlýk saðlama deðeri hesaplanýyor
   if(FIletisimTipi = itIP6) then

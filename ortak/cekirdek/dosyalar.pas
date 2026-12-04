@@ -6,7 +6,7 @@
   Dosya Adý: dosyalar.pas
   Dosya Ýþlevi: dosya (file) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -704,14 +704,10 @@ end;
 procedure IzKaydiOlustur(ADosyaAdi, AKayit: string; AYeniDosyaOlustur: Boolean = True);
 var
   DosyaKimlik: TKimlik;
-  DosyaAdi: string;
   HataKodu: TISayi4;
 begin
-  exit;
-  //DosyaAdi := 'disk2:\klasor\' + ADosyaAdi;
-  DosyaAdi := 'disk2:\' + ADosyaAdi;
 
-  AssignFile(DosyaKimlik, DosyaAdi);
+  AssignFile(DosyaKimlik, ADosyaAdi);
 
   if(AYeniDosyaOlustur) then
 
@@ -734,7 +730,8 @@ begin
   else
   begin
 
-    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, '%s dosyasý oluþturma / yazma hatasý. Hata Kodu: %d', [DosyaAdi, HataKodu]);
+    SISTEM_MESAJ(mtHata, RENK_KIRMIZI, '%s dosyasý oluþturma / yazma hatasý. ' +
+      'Hata Kodu: %d', [ADosyaAdi, HataKodu]);
     CloseFile(DosyaKimlik);
   end;
 end;
@@ -745,38 +742,37 @@ end;
 procedure DosyalariKopyala;
 var
   AramaKaydi: TDosyaArama;
-  DosyaSayisi: TSayi4;
+  KopyalananDosya: TSayi4;
   i, Sonuc: TISayi4;
 begin
 
-  DosyaSayisi := 0;
+  KopyalananDosya := 0;
 
   i := FindFirst('disk1:\progrmlr\*.*', 0, AramaKaydi);
-  while i = HATA_YOK do
+  while (i = HATA_YOK) do
   begin
 
     if not(AramaKaydi.DosyaAdi = '.') and not(AramaKaydi.DosyaAdi = '..') then
     begin
 
-      Sonuc := DosyaKopyala('disk1:\progrmlr\' + AramaKaydi.DosyaAdi, 'disk2:\' + AramaKaydi.DosyaAdi);
+      Sonuc := DosyaKopyala('disk1:\progrmlr\' + AramaKaydi.DosyaAdi, 'disk2:\progrmlr\' + AramaKaydi.DosyaAdi);
       if(Sonuc <> HATA_YOK) then
       begin
 
         SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Dosya Adý: %s', [AramaKaydi.DosyaAdi]);
         SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Hata Kodu: %d', [Sonuc]);
-        FindClose(AramaKaydi);
-        Exit;
+        Break;
       end;
 
-    //Inc(DosyaSayisi);
-    //if(DosyaSayisi = 2) then Break;   // -1 dosya kopyalanacak
-    //if(DosyaSayisi = 14) then Break;   // -1 dosya kopyalanacak
+      Inc(KopyalananDosya);
     end;
 
     i := FindNext(AramaKaydi);
   end;
 
   FindClose(AramaKaydi);
+
+  SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Kopyalanan Dosya Sayýsý: %d', [KopyalananDosya]);
 end;
 
 {==============================================================================
@@ -800,7 +796,7 @@ begin
 
     U := FileSize(DosyaKimlik);
 
-    Bellek := GetMem(U);
+    GetMem(Bellek, U);
 
     Read(DosyaKimlik, Bellek);
     CloseFile(DosyaKimlik);
@@ -854,7 +850,7 @@ begin
     // dosya uzunluðunu al
     Result.Uzunluk := FileSize(DosyaKimlik);
 
-    if(ABellekAdresi = nil) then ABellekAdresi := GetMem(Result.Uzunluk);
+    if(ABellekAdresi = nil) then GetMem(ABellekAdresi, Result.Uzunluk);
 
     if(ABellekAdresi = nil) then
     begin

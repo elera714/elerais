@@ -6,7 +6,7 @@
   Dosya Adý: srv_grafik.pas
   Dosya Ýþlevi: dahili servis: çekirdek içi grafiksel bilgilendirme
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -180,16 +180,16 @@ begin
   CizimAlani.Sag := CizimAlani.Sag + 5;
   CizimAlani.Ust := CizimAlani.Ust + P_BASLIK_YUKSEKLIK;
   CizimAlani.Alt := CizimAlani.Ust + 60;
-  SDPencere.DikdortgenDoldur(SDPencere, CizimAlani, RENK_SIYAH, RENK_BEYAZ);
+  SDPencere.DikdortgenDoldur(CizimAlani, RENK_SIYAH, RENK_BEYAZ);
 
-  SDPencere.YaziYaz(SDPencere, 12, P_BASLIK_YUKSEKLIK + 8, 'Çkrdk:', RENK_TURKUAZ);
-  SDPencere.SayiYaz16(SDPencere, 64, P_BASLIK_YUKSEKLIK + 8, False, 8,
+  SDPencere.YaziYaz(12, P_BASLIK_YUKSEKLIK + 8, 'Çkrdk:', RENK_TURKUAZ);
+  SDPencere.SayiYaz16(64, P_BASLIK_YUKSEKLIK + 8, False, 8,
     GSistem.FSistemSayaci, RENK_TURKUAZ);
-  SDPencere.YaziYaz(SDPencere, 12, P_BASLIK_YUKSEKLIK + 24, 'Zaman:', RENK_MOR);
-  SDPencere.SayiYaz10(SDPencere, 64, P_BASLIK_YUKSEKLIK + 24,
+  SDPencere.YaziYaz(12, P_BASLIK_YUKSEKLIK + 24, 'Zaman:', RENK_MOR);
+  SDPencere.SayiYaz10(64, P_BASLIK_YUKSEKLIK + 24,
     GZamanlayicilar.FZamanlayiciSayaci div CALISMA_FREKANSI, RENK_MOR);
-  SDPencere.YaziYaz(SDPencere, 12, P_BASLIK_YUKSEKLIK + 40, 'Nesne:', RENK_KIRMIZI);
-  SDPencere.SayiYaz10(SDPencere, 64, P_BASLIK_YUKSEKLIK + 40,
+  SDPencere.YaziYaz(12, P_BASLIK_YUKSEKLIK + 40, 'Nesne:', RENK_KIRMIZI);
+  SDPencere.SayiYaz10(64, P_BASLIK_YUKSEKLIK + 40,
     GGNesneler.FToplamGorselNesne, RENK_KIRMIZI);
 end;
 

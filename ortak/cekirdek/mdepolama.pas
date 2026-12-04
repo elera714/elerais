@@ -6,7 +6,7 @@
   Dosya Adý: mdepolama.pas
   Dosya Ýþlevi: mantýksal depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -235,8 +235,8 @@ begin
   if(GFizikselDepolama.AygitSayisi > 0) then
   begin
 
-    Bellek1 := GetMem(512);
-    Bellek2 := GetMem(512);
+    GetMem(Bellek1, 512);
+    GetMem(Bellek2, 512);
 
     // tüm aygýtlarý denetle. (toplam 6 fiziksel aygýt)
     for i := 0 to USTSINIR_FD - 1 do

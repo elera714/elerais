@@ -6,7 +6,7 @@
   Dosya Adı: gn_pencere.pas
   Dosya İşlevi: pencere (TForm) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
   Önemli Bilgiler:
 
@@ -418,7 +418,7 @@ begin
   FCizimBellekUzunlugu := (FAtananAlan.Genislik * FAtananAlan.Yukseklik * 4);
 
   // pencere çizimi için bellekte yer ayır
-  FCizimBellekAdresi := GetMem(FCizimBellekUzunlugu);
+  GetMem(FCizimBellekAdresi, FCizimBellekUzunlugu);
 
   // geri dönüş değeri
   Result := HATA_YOK;
@@ -458,7 +458,7 @@ end;
 procedure TPencere.Boyutlandir;
 var
   GN: TGorselNesne;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i: TSayi4;
 begin
 
@@ -481,14 +481,14 @@ begin
   if(AltNesneSayisi > 0) then
   begin
 
-    GNBellekAdresi := AltNesneBellekAdresi;
+    GNBellekAdresi := AltNesneler;
 
     // ilk oluşturulan alt nesneden son oluşturulan alt nesneye doğru
     // pencerenin alt nesnelerini yeniden boyutlandır
     for i := 0 to AltNesneSayisi - 1 do
     begin
 
-      GN := GNBellekAdresi[i];
+      GN := TGorselNesne(GNBellekAdresi[i]);
       if not(GN = nil) and (GN.Gorunum) then
       begin
 
@@ -538,7 +538,7 @@ procedure TPencere.Ciz;
 var
   GN: TGorselNesne;
   Olay: TOlay;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   AktifGiysi: TGiysi;
   GRSolUst, GRUst, GRSagUst,
   GRSol, GRSag,
@@ -549,6 +549,8 @@ var
   PencereAktif: Boolean;
   RenkBellek: PRenk;
 begin
+
+  if not(Gorunum) then Exit;
 
   Boyutlandir;
 
@@ -563,7 +565,7 @@ begin
   // pencere tipi başlıksız ise, artan renk ile (eğimli) doldur
   if(FPencereTipi = ptBasliksiz) then
 
-    EgimliDoldur3(Self, CizimAlani, $D0DBFB, $B9C9F9)
+    EgimliDoldur3(CizimAlani, $D0DBFB, $B9C9F9)
   else
   // başlıklı pencere nesnesinin çizimi
   begin
@@ -625,7 +627,7 @@ begin
       begin
 
         Renk := RenkBellek^;
-        if not(Renk = $FFFFFFFF) then PixelYaz(Self, Sol, Ust, Renk);
+        if not(Renk = $FFFFFFFF) then PixelYaz(Sol, Ust, Renk);
         Inc(RenkBellek);
       end;
     end;
@@ -645,7 +647,7 @@ begin
         begin
 
           Renk := RenkBellek^;
-          if not(Renk = $FFFFFFFF) then PixelYaz(Self, Sol + j, i, Renk);
+          if not(Renk = $FFFFFFFF) then PixelYaz(Sol + j, i, Renk);
           Inc(RenkBellek);
         end;
       end;
@@ -666,7 +668,7 @@ begin
       begin
 
         Renk := RenkBellek^;
-        if not(Renk = $FFFFFFFF) then PixelYaz(Self, i + Sol, Ust, Renk);
+        if not(Renk = $FFFFFFFF) then PixelYaz(i + Sol, Ust, Renk);
         Inc(RenkBellek);
       end;
     end;
@@ -686,7 +688,7 @@ begin
         begin
 
           Renk := RenkBellek^;
-          if not(Renk = $FFFFFFFF) then PixelYaz(Self, j, Ust + i, Renk);
+          if not(Renk = $FFFFFFFF) then PixelYaz(j, Ust + i, Renk);
           Inc(RenkBellek);
         end;
       end;
@@ -713,7 +715,7 @@ begin
         begin
 
           Renk := RenkBellek^;
-          if not(Renk = $FFFFFFFF) then PixelYaz(Self, Sol + j, Ust + i, Renk);
+          if not(Renk = $FFFFFFFF) then PixelYaz(Sol + j, Ust + i, Renk);
           Inc(RenkBellek);
         end;
       end;
@@ -734,7 +736,7 @@ begin
       begin
 
         Renk := RenkBellek^;
-        if not(Renk = $FFFFFFFF) then PixelYaz(Self, j, Ust + i, Renk);
+        if not(Renk = $FFFFFFFF) then PixelYaz(j, Ust + i, Renk);
         Inc(RenkBellek);
       end;
     end;
@@ -755,7 +757,7 @@ begin
         begin
 
           Renk := RenkBellek^;
-          if not(Renk = $FFFFFFFF) then PixelYaz(Self, Sol + j, Ust + i, Renk);
+          if not(Renk = $FFFFFFFF) then PixelYaz(Sol + j, Ust + i, Renk);
           Inc(RenkBellek);
         end;
       end;
@@ -777,7 +779,7 @@ begin
       begin
 
         Renk := RenkBellek^;
-        if not(Renk = $FFFFFFFF) then PixelYaz(Self, Sol + j, Ust + i, Renk);
+        if not(Renk = $FFFFFFFF) then PixelYaz(Sol + j, Ust + i, Renk);
         Inc(RenkBellek);
       end;
     end;
@@ -786,8 +788,8 @@ begin
     Renk := AktifGiysi.IcDolguRengi;
     if(Renk = $FFFFFFFF) then Renk := FGovdeRenk1;
 
-    DikdortgenDoldur(Self, AktifGiysi.ResimSolGenislik,
-      AktifGiysi.BaslikYukseklik, CizimAlani.Sag - AktifGiysi.ResimSagGenislik,
+    DikdortgenDoldur(AktifGiysi.ResimSolGenislik, AktifGiysi.BaslikYukseklik,
+      CizimAlani.Sag - AktifGiysi.ResimSagGenislik,
       CizimAlani.Alt - AktifGiysi.ResimAltYukseklik, Renk, Renk);
 
     // pencere başlığını yaz
@@ -799,7 +801,7 @@ begin
     if(j = -1) then
       j := (AktifGiysi.BaslikYukseklik div 2) - (16 div 2);
 
-    YaziYaz(Self, i, j, Baslik, BaslikRengi);
+    YaziYaz(i, j, Baslik, BaslikRengi);
 
     if not(FPencereTipi = ptBasliksiz) then
     begin
@@ -815,16 +817,17 @@ begin
     end;
   end;
 
-  GNBellekAdresi := AltNesneBellekAdresi;
   if(AltNesneSayisi > 0) then
   begin
+
+    GNBellekAdresi := AltNesneler;
 
     // ilk oluşturulan alt nesneden son oluşturulan alt nesneye doğru
     // pencerenin alt nesnelerini çiz
     for i := 0 to AltNesneSayisi - 1 do
     begin
 
-      GN := GNBellekAdresi[i];
+      GN := TGorselNesne(GNBellekAdresi[i]);
 
       if not(GN = nil) and (GN.Gorunum) and ((GN.Kimlik and 1) = 1) then
       begin
@@ -1442,7 +1445,7 @@ begin
           FreeMem(APencere.FCizimBellekAdresi, APencere.FCizimBellekUzunlugu);
 
           APencere.FCizimBellekUzunlugu := (APencere.FAtananAlan.Genislik * APencere.FAtananAlan.Yukseklik * 4);
-          APencere.FCizimBellekAdresi := GetMem(APencere.FCizimBellekUzunlugu);
+          GetMem(APencere.FCizimBellekAdresi, APencere.FCizimBellekUzunlugu);
 
           APencere.Ciz;
         end;
@@ -1482,7 +1485,7 @@ var
   GN: TGorselNesne;
   Masaustu: TMasaustu;
   BirOncekiPencere: TPencere;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i, j: TISayi4;
 begin
 
@@ -1503,7 +1506,7 @@ begin
   begin
 
     // masaüstünün alt nesne bellek değerini al
-    GNBellekAdresi := Masaustu.AltNesneBellekAdresi;
+    GNBellekAdresi := Masaustu.AltNesneler;
 
     BirOncekiPencere := TPencere(GNBellekAdresi[Masaustu.AltNesneSayisi - 1]);
 
@@ -1522,7 +1525,7 @@ begin
       for j := i to Masaustu.AltNesneSayisi - 2 do
       begin
 
-        GN := GNBellekAdresi[j + 0];
+        GN := TGorselNesne(GNBellekAdresi[j + 0]);
         GNBellekAdresi[j + 0] := GNBellekAdresi[j + 1];
         GNBellekAdresi[j + 1] := GN;
       end;
@@ -1660,7 +1663,7 @@ begin
       FreeMem(Pencere.FCizimBellekAdresi, Pencere.FCizimBellekUzunlugu);
 
       Pencere.FCizimBellekUzunlugu := (Pencere.FAtananAlan.Genislik * Pencere.FAtananAlan.Yukseklik * 4);
-      Pencere.FCizimBellekAdresi := GetMem(Pencere.FCizimBellekUzunlugu);
+      GetMem(Pencere.FCizimBellekAdresi, Pencere.FCizimBellekUzunlugu);
 
       Pencere.Guncelle;
     end

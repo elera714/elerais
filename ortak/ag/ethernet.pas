@@ -6,7 +6,7 @@
   Dosya Adı: ethernet.pas
   Dosya İşlevi: ethernet ağ (network) kartı yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 01/12/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -97,7 +97,7 @@ begin
   begin
 
     // veri paketi için bellekte yer ayır
-    EPaket := GetMem(AVeriU + ETHERNET_BASLIKU);
+    GetMem(EPaket, AVeriU + ETHERNET_BASLIKU);
 
     EPaket^.HedefMACAdres := AHedefMACAdres;
     EPaket^.KaynakMACAdres := MACAdresim;

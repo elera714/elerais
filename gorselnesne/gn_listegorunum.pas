@@ -6,7 +6,7 @@
   Dosya Adı: gn_listegorunum.pas
   Dosya İşlevi: liste görünüm (TListView) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -325,17 +325,17 @@ begin
     Sol := Sol + FKolonUzunluklari.Sayi[i];
 
     // dikey kılavuz çizgisi
-    Cizgi(Self, ctDuz, Sol, CizimAlani.Ust + 1, Sol, CizimAlani.Alt - 1, $F0F0F0);
+    Cizgi(ctDuz, Sol, CizimAlani.Ust + 1, Sol, CizimAlani.Alt - 1, $F0F0F0);
 
     // başlık dolgusu
     CizimAlani2.Sol := Sol - FKolonUzunluklari.Sayi[i];
     CizimAlani2.Ust := CizimAlani.Ust + 1;
     CizimAlani2.Sag := Sol - 1;
     CizimAlani2.Alt := CizimAlani.Ust + 1 + 22;
-    EgimliDoldur3(Self, CizimAlani2, $EAECEE, $ABB2B9);
+    EgimliDoldur3(CizimAlani2, $EAECEE, $ABB2B9);
 
     // başlık
-    AlanaYaziYaz(Self, CizimAlani2, 4, 3, KolonAdlari.Yazi[i], RENK_LACIVERT);
+    AlanaYaziYaz(CizimAlani2, 4, 3, KolonAdlari.Yazi[i], RENK_LACIVERT);
 
     Inc(Sol);    // 1 px çizgi kalınlığı
   end;
@@ -346,7 +346,7 @@ begin
   while Ust < CizimAlani.Alt do
   begin
 
-    Cizgi(Self, ctDuz, CizimAlani.Sol + 1, Ust, CizimAlani.Sag - 1, Ust, $F0F0F0);
+    Cizgi(ctDuz, CizimAlani.Sol + 1, Ust, CizimAlani.Sag - 1, Ust, $F0F0F0);
     Ust := Ust + 1 + 20;
   end;
 
@@ -390,19 +390,19 @@ begin
         begin
 
           if(Odaklanildi) then
-            DikdortgenDoldur(Self, CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
+            DikdortgenDoldur(CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
               CizimAlani2.Sag, CizimAlani2.Alt, $3EC5FF, $3EC5FF)
-          else DikdortgenDoldur(Self, CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
+          else DikdortgenDoldur(CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
             CizimAlani2.Sag, CizimAlani2.Alt, RENK_GRI, RENK_GRI);
         end
         else
         begin
 
-          DikdortgenDoldur(Self, CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
+          DikdortgenDoldur(CizimAlani2.Sol - 1, CizimAlani2.Ust - 1,
             CizimAlani2.Sag, CizimAlani2.Alt, RENK_BEYAZ, RENK_BEYAZ);
         end;
 
-        AlanaYaziYaz(Self, CizimAlani2, 2, 2, s, RY.Renk);
+        AlanaYaziYaz(CizimAlani2, 2, 2, s, RY.Renk);
 
         Sol := Sol + 1 + FKolonUzunluklari.Sayi[j];
       end;

@@ -6,7 +6,7 @@
   Dosya Adı: k_cizim.pas
   Dosya İşlevi: grafiksel ekrana çizim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/08/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -75,7 +75,7 @@ begin
     if(PBoolean(ADegiskenler + 24)^) then
     begin
 
-      GN.DikdortgenDoldur(GN, Sol, Ust, Sag, Alt, PRenk(ADegiskenler + 20)^,
+      GN.DikdortgenDoldur(Sol, Ust, Sag, Alt, PRenk(ADegiskenler + 20)^,
         PRenk(ADegiskenler + 20)^);
 
       Result := 1;
@@ -87,7 +87,7 @@ begin
       Alan.Ust := Ust;
       Alan.Sag := Sag;
       Alan.Alt := Alt;
-      GN.Dikdortgen(GN, ctDuz, Alan, PRenk(ADegiskenler + 20)^);
+      GN.Dikdortgen(ctDuz, Alan, PRenk(ADegiskenler + 20)^);
 
       Result := 1;
     end;
@@ -107,7 +107,7 @@ begin
     Sag := PISayi4(ADegiskenler + 12)^ + Alan.Sol;
     Alt := PISayi4(ADegiskenler + 16)^ + Alan.Ust;
 
-    GN.Cizgi(GN, PCizgiTipi(ADegiskenler + 20)^, Sol, Ust, Sag, Alt, PRenk(ADegiskenler + 24)^);
+    GN.Cizgi(PCizgiTipi(ADegiskenler + 20)^, Sol, Ust, Sag, Alt, PRenk(ADegiskenler + 24)^);
   end
 
   // daire çiz
@@ -126,7 +126,7 @@ begin
     if(PBoolean(ADegiskenler + 20)^) then
     begin
 
-      GN.DaireDoldur(GN, Sol, Ust, YariCap, PISayi4(ADegiskenler + 16)^);
+      GN.DaireDoldur(Sol, Ust, YariCap, PISayi4(ADegiskenler + 16)^);
     end
     else
     begin

@@ -7,7 +7,7 @@
   Dosya Ýþlevi: að baðlantýlarý ve ona baðlý baðlantý (soket) iletiþim
     yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -768,7 +768,7 @@ begin
   end;
 
   // tcp ve udp tutanaklarý için bellek ayýr
-  FBellek := GetMem(4 * 4096); //Bag^.FPencereU);
+  GetMem(FBellek, 4 * 4096); //Bag^.FPencereU);
   if(FBellek = nil) then SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'BAGLANTI.PAS: Bellek yok', []);
 
   // FBellek'te depolanan veri uzunluðu

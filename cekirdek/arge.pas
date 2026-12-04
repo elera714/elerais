@@ -6,7 +6,7 @@
   Dosya Adý: arge.pas
   Dosya Ýþlevi: sistem ar-ge çalýþmalarýný içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -206,7 +206,7 @@ begin
       Alan := Pencere.FKalinlik;
 
       for i := 0 to G div 10 do
-        Pencere.PixelYaz(Pencere, Alan.Sol + (i * 10) + 3, Alan.Ust + Ust, RENK_GRI);
+        Pencere.PixelYaz(Alan.Sol + (i * 10) + 3, Alan.Ust + Ust, RENK_GRI);
 
       Inc(Ust, 10);
     until Ust > Y;
@@ -467,7 +467,7 @@ begin
   begin
 
     U := FileSize(DosyaKimlik);
-    Bellek0 := GetMem(U);
+    GetMem(Bellek0, U);
 
     Read(DosyaKimlik, Bellek0);
 

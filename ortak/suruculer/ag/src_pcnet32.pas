@@ -6,7 +6,7 @@
   Dosya Adý: src_pcnet32.pas
   Dosya Ýþlevi: PCNET32 að (network) kartý sürücüsü
 
-  Güncelleme Tarihi: 19/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -399,7 +399,7 @@ begin
   BlokYukle.GidisHalka := @GidisHalka[0];
   BlokYukle.GelisHalka := @GelisHalka[0];
 
-  GidisHalkaBellekAdresi := GetMem(ETH_CERCEVE_U * GIDIS_HALKA_U);
+  GetMem(GidisHalkaBellekAdresi, ETH_CERCEVE_U * GIDIS_HALKA_U);
   p := GidisHalkaBellekAdresi;
   for i := 0 to GIDIS_HALKA_U - 1 do
   begin
@@ -411,7 +411,7 @@ begin
   end;
   BirSonrakiGidisSiraNo := 0;
 
-  GelisHalkaBellekAdresi := GetMem(ETH_CERCEVE_U * GELIS_HALKA_U);
+  GetMem(GelisHalkaBellekAdresi, ETH_CERCEVE_U * GELIS_HALKA_U);
   p := GelisHalkaBellekAdresi;
   for i := 0 to GELIS_HALKA_U - 1 do
   begin

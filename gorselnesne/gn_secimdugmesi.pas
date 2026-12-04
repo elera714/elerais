@@ -6,7 +6,7 @@
   Dosya Adı: gn_secimdugmesi.pas
   Dosya İşlevi: seçim düğmesi (TRadioButton) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -233,7 +233,7 @@ begin
       for Y := 1 to 12 do
       begin
 
-        if(p1^ = 1) then PixelYaz(Self, CizimAlani.Sol + 1 + Y, CizimAlani.Ust + 1 + D, $6485B5);
+        if(p1^ = 1) then PixelYaz(CizimAlani.Sol + 1 + Y, CizimAlani.Ust + 1 + D, $6485B5);
         Inc(p1);
       end;
     end;
@@ -248,15 +248,15 @@ begin
       for Y := 1 to 12 do
       begin
 
-        if(p1^ = 1) then PixelYaz(Self, CizimAlani.Sol + 1 + Y, CizimAlani.Ust + 1 + D, $6485B5);
+        if(p1^ = 1) then PixelYaz(CizimAlani.Sol + 1 + Y, CizimAlani.Ust + 1 + D, $6485B5);
         Inc(p1);
       end;
     end;
   end;
 
   // seçim düğmesi başlığı
-  if(Length(Baslik) > 0) then YaziYaz(Self, CizimAlani.Sol + 20,
-    CizimAlani.Ust + 2, Baslik, RENK_SIYAH);
+  if(Length(Baslik) > 0) then YaziYaz(CizimAlani.Sol + 20, CizimAlani.Ust + 2,
+    Baslik, RENK_SIYAH);
 end;
 
 {==============================================================================

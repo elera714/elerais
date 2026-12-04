@@ -6,7 +6,7 @@
   Dosya Adý: src_e1000.pas
   Dosya Ýþlevi: intel e1000 að (network) sürücüsü
 
-  Güncelleme Tarihi: 06/09/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -437,7 +437,7 @@ var
 
 begin
 
-  GelisHalkaBellekAdresi := GetMem(SizeOf(TE1000_rx_desc) * E1000_NUM_RX_DESC + 16);
+  GetMem(GelisHalkaBellekAdresi, SizeOf(TE1000_rx_desc) * E1000_NUM_RX_DESC + 16);
   p := GelisHalkaBellekAdresi;
 
   //SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'p2 Bellek Adresi: $%x', [TSayi4(GelisHalkaBellekAdresi)]);
@@ -493,7 +493,7 @@ var
 
 begin
 
-  GidisHalkaBellekAdresi := GetMem(SizeOf(TE1000_tx_desc) * E1000_NUM_TX_DESC + 16);
+  GetMem(GidisHalkaBellekAdresi, SizeOf(TE1000_tx_desc) * E1000_NUM_TX_DESC + 16);
   p := GidisHalkaBellekAdresi;
 
   SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'Bellek Adresi: $%x', [TSayi4(p)]);

@@ -6,7 +6,7 @@
   Dosya Adı: k_yazim.pas
   Dosya İşlevi: grafiksel ekrana yazım kesme işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -51,7 +51,7 @@ begin
     A1 := PISayi4(ADegiskenler + 04)^ + Alan.Sol;
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
 
-    Pencere.HarfYaz(Pencere, A1, B1, PChar(ADegiskenler + 16)^, RENK_YOK, PRenk(ADegiskenler + 12)^);
+    Pencere.HarfYaz(A1, B1, PChar(ADegiskenler + 16)^, RENK_YOK, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end
@@ -68,7 +68,7 @@ begin
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
     Bellek := Isaretci((PSayi4(ADegiskenler + 16)^ + GGorevler.FAktifGrvBelAdr));
 
-    Pencere.YaziYaz(Pencere, A1, B1, PKarakterKatari(Bellek)^, PRenk(ADegiskenler + 12)^);
+    Pencere.YaziYaz(A1, B1, PKarakterKatari(Bellek)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end
@@ -84,7 +84,7 @@ begin
     A1 := PISayi4(ADegiskenler + 04)^ + Alan.Sol;
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
 
-    Pencere.SayiYaz16(Pencere, A1, B1, PLongBool(ADegiskenler + 16)^, PISayi4(ADegiskenler + 20)^,
+    Pencere.SayiYaz16(A1, B1, PLongBool(ADegiskenler + 16)^, PISayi4(ADegiskenler + 20)^,
       PISayi4(ADegiskenler + 24)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
@@ -101,7 +101,7 @@ begin
     A1 := PISayi4(ADegiskenler + 04)^ + Alan.Sol;
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
 
-    Pencere.SaatYaz(Pencere, A1, B1, PSaat(ADegiskenler + 16)^, PRenk(ADegiskenler + 12)^);
+    Pencere.SaatYaz(A1, B1, PSaat(ADegiskenler + 16)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end
@@ -118,7 +118,7 @@ begin
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
     Bellek := PMACAdres(PSayi4(ADegiskenler + 16)^ + GGorevler.FAktifGrvBelAdr);
 
-    Pencere.MACAdresYaz(Pencere, A1, B1, PMACAdres(Bellek)^, PRenk(ADegiskenler + 12)^);
+    Pencere.MACAdresYaz(A1, B1, PMACAdres(Bellek)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end
@@ -135,7 +135,7 @@ begin
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
     Bellek := PIP4Adres(PSayi4(ADegiskenler + 16)^ + GGorevler.FAktifGrvBelAdr);
 
-    Pencere.IP4AdresiYaz(Pencere, A1, B1, PIP4Adres(Bellek)^, PRenk(ADegiskenler + 12)^);
+    Pencere.IP4AdresiYaz(A1, B1, PIP4Adres(Bellek)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end
@@ -151,7 +151,7 @@ begin
     A1 := PISayi4(ADegiskenler + 04)^ + Alan.Sol;
     B1 := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
 
-    Pencere.SayiYaz10(Pencere, A1, B1, PISayi4(ADegiskenler + 16)^, PRenk(ADegiskenler + 12)^);
+    Pencere.SayiYaz10(A1, B1, PISayi4(ADegiskenler + 16)^, PRenk(ADegiskenler + 12)^);
 
     Result := HATA_YOK;
   end;

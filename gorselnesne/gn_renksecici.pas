@@ -6,7 +6,7 @@
   Dosya Adı: gn_renksecici.pas
   Dosya İşlevi: renk seçim yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -205,11 +205,11 @@ begin
       CizimAlani.Ust := i * FRenkKutuY;
       CizimAlani.Sag := CizimAlani.Sol + FRenkKutuG - 1;
       CizimAlani.Alt := CizimAlani.Ust + FRenkKutuY - 1;
-      DikdortgenDoldur(Self, CizimAlani, SecimRenkleri[(i * 8) + j],
+      DikdortgenDoldur(CizimAlani, SecimRenkleri[(i * 8) + j],
         SecimRenkleri[(i * 8) + j]);
 
       if(k = FSeciliRenkSiraNo) then
-        Dikdortgen(Self, ctDuz, CizimAlani, KenarRenkleri[FSeciliRenkSiraNo]);
+        Dikdortgen(ctDuz, CizimAlani, KenarRenkleri[FSeciliRenkSiraNo]);
 
       Inc(k);
     end;
@@ -220,7 +220,7 @@ begin
   begin
 
     CizimAlani := FCizimAlani;
-    Dikdortgen(Self, ctNokta, CizimAlani, RENK_SIYAH);
+    Dikdortgen(ctNokta, CizimAlani, RENK_SIYAH);
   end;
 end;
 

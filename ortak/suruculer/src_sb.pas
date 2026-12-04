@@ -150,7 +150,7 @@ begin
       SISTEM_MESAJ(mtBilgi, RENK_SIYAH, 'Ses dosya uzunluðu: %d', [DosyaUzunluk]);
 
       // dosyanýn çalýþtýrýlmasý için bellekte yer ayýr
-      DosyaBellek := GetMem(DosyaUzunluk);
+      GetMem(DosyaBellek, DosyaUzunluk);
       if(DosyaBellek <> nil) then
       begin
 

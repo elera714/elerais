@@ -6,7 +6,7 @@
   Dosya Adı: gn_islemgostergesi.pas
   Dosya İşlevi: işlem göstergesi (TProgressBar) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -213,13 +213,13 @@ begin
   d2 := d1 * d2;
 
   // ön renk doldurma işlemi. dolgu öncesi çizim
-  DikdortgenDoldur(Self, CizimAlani.Sol, CizimAlani.Ust, CizimAlani.Sag,
+  DikdortgenDoldur(CizimAlani.Sol, CizimAlani.Ust, CizimAlani.Sag,
     CizimAlani.Alt, $F1F1F1, RENK_BEYAZ);
 
   // artan renk ile (eğimli) doldur
   CizimAlani2 := CizimAlani;
   CizimAlani2.Sag := CizimAlani2.Sol + Round(d2);
-  EgimliDoldur(Self, CizimAlani2, DUGME_NORMAL_ILKRENK, DUGME_NORMAL_SONRENK);
+  EgimliDoldur(CizimAlani2, DUGME_NORMAL_ILKRENK, DUGME_NORMAL_SONRENK);
 
   // 1 = mevcut değer
   // 2 = kalan değer
@@ -247,7 +247,7 @@ begin
 
     i := (CizimAlani2.Sag - (Length(s) * 8)) div 2;
     j := ((CizimAlani2.Alt - 16) div 2) + 1;
-    YaziYaz(Self, CizimAlani2.Sol + i, CizimAlani2.Ust + j, s, RENK_LACIVERT);
+    YaziYaz(CizimAlani2.Sol + i, CizimAlani2.Ust + j, s, RENK_LACIVERT);
   end;
 end;
 

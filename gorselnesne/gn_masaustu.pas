@@ -6,7 +6,7 @@
   Dosya Adı: gn_masaustu.pas
   Dosya İşlevi: masaüstü yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 21/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -237,7 +237,7 @@ begin
   MasaustuRenk := RENK_ZEYTINYESILI;
 
   // masaüstünün çizileceği bellek adresi
-  FCizimBellekAdresi := GetMem(FAtananAlan.Genislik * FAtananAlan.Yukseklik * 4);
+  GetMem(FCizimBellekAdresi, FAtananAlan.Genislik * FAtananAlan.Yukseklik * 4);
 
   // masaüstüne çizilecek resmin bellek bilgileri
   FGoruntuYapi.BellekAdresi := nil;
@@ -251,7 +251,7 @@ end;
 procedure TMasaustu.Goster;
 var
   Pencere: TPencere;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i: TSayi4;
 begin
 
@@ -268,7 +268,7 @@ begin
   if(AltNesneSayisi > 0) then
   begin
 
-    GNBellekAdresi := AltNesneBellekAdresi;
+    GNBellekAdresi := AltNesneler;
 
     // ilk oluşturulan pencereden son oluşturulan pencereye doğru nesneleri çiz
     for i := 0 to AltNesneSayisi - 1 do
@@ -319,10 +319,10 @@ begin
 
     if(MasaustuArkaPlan = 1) then
       MasaustunuRenkIleDoldur
-    else BMPGoruntusuCiz(gntMasaustu, Self, FGoruntuYapi);
+    else BMPGoruntusuCiz(gntMasaustu, FGoruntuYapi);
 
     i := Length(SistemAdi) * 8;
-    YaziYaz(Self, FCizimAlani.Genislik - i, 0, SistemAdi, RENK_BEYAZ);
+    YaziYaz(FCizimAlani.Genislik - i, 0, SistemAdi, RENK_BEYAZ);
 
     FYenidenCiz := False;
   end;

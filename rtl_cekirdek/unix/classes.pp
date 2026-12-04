@@ -33,7 +33,7 @@ uses
 {$endif}
   rtlconsts;
 
-{$i classesh.inc}
+{$i ..\objpas\classes\classesh.inc}
 
 implementation
 

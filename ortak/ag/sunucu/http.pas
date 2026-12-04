@@ -6,7 +6,7 @@
   Dosya Adý: http.pas
   Dosya Ýþlevi: http sunucu tutanak iþlevlerini yönetir
 
-  Güncelleme Tarihi: 11/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -112,7 +112,7 @@ var
   VeriU: TSayi4;
 begin
 
-  Veri := GetMem(4 * 4096);
+  GetMem(Veri, 4 * 4096);
 
   VeriU := TBaglanti(ABaglanti).Oku(Veri);
   if(VeriU = 0) then Exit;

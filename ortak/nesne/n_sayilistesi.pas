@@ -6,7 +6,7 @@
   Dosya Adı: n_sayilistesi.pas
   Dosya İşlevi: sayı liste nesne işlevlerini gerçekleştirir.
 
-  Güncelleme Tarihi: 13/08/2026
+  Güncelleme Tarihi: 04/12/2026
 
   Bilgi: sistem tasarlama yönünden FPC'nin sağladığı imkanlarından yararlanamama
   konusunda kısıtlamaları aşmak amacıyla (dinamik bellek yönetiminin kullanılamamasına
@@ -56,9 +56,11 @@ var
 begin
 
   // nesne ve nesnenin işleyeceği veriler için bellekte yer ayır
-  p := GetMem(SAYILISTESI_KAPASITE);
+  GetMem(p, SAYILISTESI_KAPASITE);
   if not(p = nil) then
   begin
+
+    FillByte(p^, SAYILISTESI_KAPASITE, 0);
 
     // nesne değişkenlerini ilk değerlerle yükle.
     BellekBaslangicAdresi := p;

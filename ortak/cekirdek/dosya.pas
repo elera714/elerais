@@ -6,7 +6,7 @@
   Dosya Adı: dosya.pas
   Dosya İşlevi: dosya sistemleri ana yapısını içerir
 
-  Güncelleme Tarihi: 13/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -124,11 +124,11 @@ begin
 
   FSHTSektorNo := $FFFFFFFF;    // = sektör yüklenmesi
   FSHTSektorSayisi := 1;
-  FSHTBellek := GetMem(FSHTSektorSayisi * 512);
+  GetMem(FSHTBellek, FSHTSektorSayisi * 512);
 
   FGorev := nil;
 
-  FTSI := GetMem(512);
+  GetMem(FTSI, 512);
 end;
 
 {==============================================================================

@@ -6,7 +6,7 @@
   Dosya Adı: gn_islevler.pas
   Dosya İşlevi: görsel nesne (visual object) işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -313,7 +313,7 @@ begin
     begin
 
       // görsel nesneyi al
-      PencereGN := PGorselNesne(SonBulunanGN.AltNesneBellekAdresi)[i];
+      PencereGN := TGorselNesne(SonBulunanGN.AltNesneler[i]);
 
       if(PencereGN.NesneTipi = gntPencere) then
       begin
@@ -408,7 +408,7 @@ begin
                 begin
 
                   // görsel nesneyi al
-                  SorgulananGN := PGorselNesne(SonBulunanGN.AltNesneBellekAdresi)[j];
+                  SorgulananGN := TGorselNesne(SonBulunanGN.AltNesneler[j]);
 
                   // görsel nesne görünür durumda mı ?
                   if(SorgulananGN.Gorunum) then
@@ -495,27 +495,12 @@ begin
 
   Result := False;
 
-  // ata nesnenin alt nesneleri için bellek oluşturulmuş mu ?
-  if(AAtaNesne.AltNesneBellekAdresi = nil) then
-  begin
-
-    // ata nesne için bellek oluştur
-    AAtaNesne.AltNesneBellekAdresi := GetMem(4096);
-  end;
-
-  if(AAtaNesne.AltNesneBellekAdresi = nil) then
-  begin
-
-    SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'GORSELNESNE.PAS: Hata: Nesne için ata nesnede bellek alanı ayrılamıyor!', []);
-    Exit;
-  end;
-
   // alt nesne toplam nesne sayısı aşılmamışsa ...
   if(AAtaNesne.AltNesneSayisi < 1024) then
   begin
 
     // nesneyi üst nesneye kaydet
-    PGorselNesne(AAtaNesne.AltNesneBellekAdresi)[AAtaNesne.AltNesneSayisi] := AGorselNesne;
+    AAtaNesne.AltNesneler[AAtaNesne.AltNesneSayisi] := AGorselNesne;
 
     // üst nesnenin nesne saysını 1 artır
     AAtaNesne.FAltNesneSayisi := AAtaNesne.FAltNesneSayisi + 1;
@@ -536,7 +521,7 @@ end;
 function TGorselNesneler.AtaNesnedenCikar(AGorselNesne: TGorselNesne): Boolean;
 var
   AGN, GN: TGorselNesne;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i, j: TSayi4;
 begin
 
@@ -545,20 +530,16 @@ begin
   AGN := GGNesneler.GorselNesne[AGorselNesne.AtaNesne.FSiraNo];
   if(AGN = nil) then Exit;
 
-  GNBellekAdresi := AGN.AltNesneBellekAdresi;
+  GNBellekAdresi := AGN.AltNesneler;
   if(AGN.AltNesneSayisi = 1) then
   begin
 
-    GN := GNBellekAdresi[0];
+    GN := TGorselNesne(GNBellekAdresi[0]);
     if not(GN = nil) and (GN = AGorselNesne) then
     begin
 
       GNBellekAdresi[0] := nil;
       AGN.AltNesneSayisi := 0;
-
-      // alt nesne bellek adresini serbest bırak
-      FreeMem(AGN.AltNesneBellekAdresi, 4096);
-      AGN.AltNesneBellekAdresi := nil;
 
       Exit(True);
     end;
@@ -569,7 +550,7 @@ begin
     for i := 0 to AGN.AltNesneSayisi - 1 do
     begin
 
-      GN := GNBellekAdresi[i];
+      GN := TGorselNesne(GNBellekAdresi[i]);
       if not(GN = nil) and (GN = AGorselNesne) then
       begin
 
@@ -598,14 +579,6 @@ begin
         j := AGN.FAltNesneSayisi;
         Dec(j);
         AGN.FAltNesneSayisi := j;
-
-        // alt nesne sayısının 0 olması durumunda bellek adresini serbest bırak
-        if(AGN.AltNesneSayisi = 0) then
-        begin
-
-          FreeMem(AGN.AltNesneBellekAdresi, 4096);
-          AGN.AltNesneBellekAdresi := nil;
-        end;
 
         Exit(True);
       end;
@@ -708,7 +681,7 @@ begin
       for i := 0 to Masaustu.AltNesneSayisi - 1 do
       begin
 
-        Pencere := PGorselNesne(Masaustu.AltNesneBellekAdresi)[i];
+        Pencere := TGorselNesne(Masaustu.AltNesneler[i]);
 
         // aranan pencerenin sahibi olan görev ile araştırılan görev kimliği eşit mi?
         // öyle ise pencere ve alt nesnelerini yok et
@@ -727,7 +700,7 @@ begin
             for j := Pencere.AltNesneSayisi - 1 downto Pencere.AltBilesenSayisi do
             begin
 
-              GN := PGorselNesne(Pencere.AltNesneBellekAdresi)[j];
+              GN := TGorselNesne(Pencere.AltNesneler[j]);
 
               // nesnenin panel olması durumunda panele ait alt nesneleri yok et
               if(GN.NesneTipi = gntPanel) and (GN.AltNesneSayisi > 0) then
@@ -736,7 +709,7 @@ begin
                 for k := GN.AltNesneSayisi - 1 downto 0 do
                 begin
 
-                  GN2 := PGorselNesne(GN.AltNesneBellekAdresi)[k];
+                  GN2 := TGorselNesne(GN.AltNesneler[k]);
                   NesneyiYokEt(GN2);
                 end;
               end;
@@ -765,7 +738,7 @@ procedure TGorselNesneler.PencereleriYenidenCiz;
 var
   Masaustu: TMasaustu;
   Pencere: TGorselNesne;
-  GNBellekAdresi: PGorselNesne;
+  GNBellekAdresi: PObject;
   i: TISayi4;
 begin
 
@@ -779,13 +752,13 @@ begin
     begin
 
       // masaüstünün alt nesnelerinin bellek adresini al
-      GNBellekAdresi := PGorselNesne(Masaustu.AltNesneBellekAdresi);
+      GNBellekAdresi := Masaustu.AltNesneler;
 
       // masaüstü alt nesnelerini teker teker ara
       for i := 0 to Masaustu.AltNesneSayisi - 1 do
       begin
 
-        Pencere := GNBellekAdresi[i];
+        Pencere := TGorselNesne(GNBellekAdresi[i]);
 
         if not(Pencere = nil) and (Pencere.NesneTipi = gntPencere) then
         begin

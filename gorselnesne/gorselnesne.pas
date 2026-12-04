@@ -6,7 +6,7 @@
   Dosya Adı: gorselnesne.pas
   Dosya İşlevi: tüm görsel nesnelerin türediği temel görsel ana yapı
 
-  Güncelleme Tarihi: 01/12/2026
+  Güncelleme Tarihi: 04/12/2026
 
   Bilgi: bu görsel yapı, tüm nesnelerin ihtiyaç duyabileceği ana yapıları içerir
 
@@ -74,64 +74,43 @@ type
     property AtaNesne: TGorselNesne read FAtaNesne write FAtaNesne;
 
     // kernel için çağrılar (for kernel)
-    procedure PixelYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; ARenk: TRenk);
-    procedure YaziYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; AYazi: string;
+    procedure PixelYaz(ASol, AUst: TISayi4; ARenk: TRenk);
+    procedure YaziYaz(ASol, AUst: TISayi4; AYazi: string; ARenk: TRenk);
+    procedure YaziYaz(AYaziHiza: TYaziHiza; AAlan: TAlan; AYazi: string;
       ARenk: TRenk);
-    procedure YaziYaz(AGorselNesne: TGorselNesne; AYaziHiza: TYaziHiza;
-      AAlan: TAlan; AYazi: string; ARenk: TRenk);
-    procedure AlanaYaziYaz(AGorselNesne: TGorselNesne; AAlan: TAlan;
-      ASol, AUst: TISayi4; AKarakterDizi: string; ARenk: TRenk);
-    procedure SayiYaz16(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; AOnEkYaz:
-      LongBool; AHaneSayisi, ADeger: TISayi4; ARenk: TRenk);
-    procedure SaatYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; ASaat: TSaat;
+    procedure AlanaYaziYaz(AAlan: TAlan; ASol, AUst: TISayi4; AKarakterDizi: string;
       ARenk: TRenk);
-    procedure HarfYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-      AKarakter: Char; AZeminRengi, AYaziRengi: TRenk);
-    procedure SayiYaz10(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-      ASayi: TISayi4; ARenk: TRenk);
-    procedure MACAdresYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-      AMACAdres: TMACAdres; ARenk: TRenk);
-    procedure IP4AdresiYaz(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-      AIP4Adres: TIP4Adres; ARenk: TRenk);
-    procedure Dikdortgen(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-      AAlan: TAlan; ACizgiRengi: TRenk);
-    procedure DikdortgenDoldur(AGorselNesne: TGorselNesne; ASol, AUst,
-      ASag, AAlt: TISayi4; ACizgiRengi, ADolguRengi: TRenk);
-    procedure DikdortgenDoldur(AGorselNesne: TGorselNesne; AAlan: TAlan;
+    procedure SayiYaz16(ASol, AUst: TISayi4; AOnEkYaz: LongBool; AHaneSayisi,
+      ADeger: TISayi4; ARenk: TRenk);
+    procedure SaatYaz(ASol, AUst: TISayi4; ASaat: TSaat; ARenk: TRenk);
+    procedure HarfYaz(ASol, AUst: TISayi4; AKarakter: Char; AZeminRengi,
+      AYaziRengi: TRenk);
+    procedure SayiYaz10(ASol, AUst: TISayi4; ASayi: TISayi4; ARenk: TRenk);
+    procedure MACAdresYaz(ASol, AUst: TISayi4; AMACAdres: TMACAdres; ARenk: TRenk);
+    procedure IP4AdresiYaz(ASol, AUst: TSayi4; AIP4Adres: TIP4Adres; ARenk: TRenk);
+    procedure Dikdortgen(ACizgiTipi: TCizgiTipi; AAlan: TAlan; ACizgiRengi: TRenk);
+    procedure DikdortgenDoldur(ASol, AUst, ASag, AAlt: TISayi4;
       ACizgiRengi, ADolguRengi: TRenk);
-    procedure Doldur4(AGorselNesne: PGorselNesne; AAlan: TAlan; ASol, AUst,
-      ASag, AAlt: TISayi4; ACizgiRengi, ADolguRengi: TRenk);
-    procedure BMPGoruntusuCiz(AGNTip: TGNTip; AGorselNesne: TGorselNesne;
-      AGoruntuYapi: TGoruntuYapi);
-    procedure Cizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-      ASol, AUst, ASag, AAlt: TISayi4; ACizgiRengi: TRenk);
+    procedure DikdortgenDoldur(AAlan: TAlan; ACizgiRengi, ADolguRengi: TRenk);
+    procedure Doldur4(AAlan: TAlan; ASol, AUst, ASag, AAlt: TISayi4;
+      ACizgiRengi, ADolguRengi: TRenk);
+    procedure BMPGoruntusuCiz(AGNTip: TGNTip; AGoruntuYapi: TGoruntuYapi);
+    procedure Cizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, ASag, AAlt: TISayi4;
+      ACizgiRengi: TRenk);
     procedure Daire(ASol, AUst, AYariCap: TISayi4; ARenk: TRenk);
-    procedure DaireDoldur(AGorselNesne: TGorselNesne; ASol, AUst,
-      AYariCap: TISayi4; ARenk: TRenk);
-    procedure YatayCizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-      ASol, AUst, ASag: TISayi4; ARenk: TRenk);
-    procedure DikeyCizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-      ASol, AUst, AAlt: TISayi4; ARenk: TRenk);
-    procedure EgimliDoldur(AGorselNesne: TGorselNesne; AAlan: TAlan;
-      ARenk1, ARenk2: TRenk);
-    procedure EgimliDoldur2(AGorselNesne: TGorselNesne; AAlan: TAlan;
-      ARenk1, ARenk2: TRenk);
-    procedure EgimliDoldur3(AGorselNesne: TGorselNesne; AAlan: TAlan; ARenk1, ARenk2: TRenk);
-    procedure KenarlikCiz(AGorselNesne: TGorselNesne; AAlan: TAlan;
-      AKalinlik: TSayi4);
-    procedure HamResimCiz(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-      AHamResimBellekAdresi: Isaretci);
-    procedure KaynaktanResimCiz(AGorselNesne: TGorselNesne; AAlan: TAlan; AResimSiraNo: TISayi4);
-    procedure KaynaktanResimCiz2(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-      AResimSiraNo: TISayi4);
-    procedure KaynaktanResimCiz21(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-      AResimSiraNo: TISayi4);
-
-    // program için çağrılar (for program)
-    procedure Kesme_YaziYaz(ASol, AUst: TISayi4; AKarakterDizi: string; ARenk: TRenk);
-    procedure Kesme_SayiYaz16(ASol, AUst: TISayi4; AOnEkYaz: LongBool;
-      AHaneSayisi, ADeger: TISayi4; ARenk: TRenk);
-    procedure Kesme_SaatYaz(ASol, AUst: TISayi4; ASaat: TSaat; ARenk: TRenk);
+    procedure DaireDoldur(ASol, AUst, AYariCap: TISayi4; ARenk: TRenk);
+    procedure YatayCizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, ASag: TISayi4;
+      ARenk: TRenk);
+    procedure DikeyCizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, AAlt: TISayi4;
+      ARenk: TRenk);
+    procedure EgimliDoldur(AAlan: TAlan; ARenk1, ARenk2: TRenk);
+    procedure EgimliDoldur2(AAlan: TAlan; ARenk1, ARenk2: TRenk);
+    procedure EgimliDoldur3(AAlan: TAlan; ARenk1, ARenk2: TRenk);
+    procedure KenarlikCiz(AAlan: TAlan; AKalinlik: TSayi4);
+    procedure HamResimCiz(ASol, AUst: TSayi4; AHamResimBellekAdresi: Isaretci);
+    procedure KaynaktanResimCiz(AAlan: TAlan; AResimSiraNo: TISayi4);
+    procedure KaynaktanResimCiz2(ASol, AUst: TSayi4; AResimSiraNo: TISayi4);
+    procedure KaynaktanResimCiz21(ASol, AUst: TSayi4; AResimSiraNo: TISayi4);
   end;
 
 implementation
@@ -254,12 +233,6 @@ begin
   // nesnenin alt bileşen sayısı
   AltBilesenSayisi := 0;
 
-  // alt nesnelerin bellek adresi (nil = bellek oluşturulmadı)
-  AltNesneBellekAdresi := nil;
-
-  // nesnenin alt nesne sayısı
-  AltNesneSayisi := 0;
-
   // nesnenin üzerine gelindiğinde görüntülenecek fare göstergesi
   FareImlec := fitOK;
 
@@ -355,22 +328,21 @@ begin
     // FCizimModel = 2 = kenarlığı çiz ve içeriği doldur
     if(FCizimModel = 2) then
 
-      DikdortgenDoldur(Self, CizimAlani, FGovdeRenk1, FGovdeRenk2)
+      DikdortgenDoldur(CizimAlani, FGovdeRenk1, FGovdeRenk2)
 
     // FCizimModel = 3 = kenarlığı çiz ve içeriği doldur
     else if(FCizimModel = 3) then
 
-      DikdortgenDoldur(Self, CizimAlani.Sol, CizimAlani.Ust, CizimAlani.Sag,
+      DikdortgenDoldur(CizimAlani.Sol, CizimAlani.Ust, CizimAlani.Sag,
         CizimAlani.Alt, FGovdeRenk1, FGovdeRenk2)
 
     // FCizimModel = 4 = artan renk ile (eğimli) doldur
     else if(FCizimModel = 4) then
-      EgimliDoldur3(Self, CizimAlani, FGovdeRenk1, FGovdeRenk2);
+      EgimliDoldur3(CizimAlani, FGovdeRenk1, FGovdeRenk2);
 
     // görsel ana yapı başlığını yaz
     if not(FCizimModel = 2) then
-      if(Length(Baslik) > 0) then YaziYaz(Self, FYaziHiza, CizimAlani,
-        Baslik, FYaziRenk);
+      if(Length(Baslik) > 0) then YaziYaz(FYaziHiza, CizimAlani, Baslik, FYaziRenk);
   end;
 end;
 
@@ -658,17 +630,17 @@ end;
 {==============================================================================
   grafiksel koordinattaki pixeli işaretler (boyar)
  ==============================================================================}
-procedure TGorselNesne.PixelYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.PixelYaz(ASol, AUst: TISayi4; ARenk: TRenk);
 begin
 
-  GEkranKartSurucusu.NoktaYaz(AGorselNesne, ASol, AUst, ARenk, True);
+  GEkranKartSurucusu.NoktaYaz(Self, ASol, AUst, ARenk, True);
 end;
 
 {==============================================================================
   grafiksel ekrana karakter yazar
  ==============================================================================}
-procedure TGorselNesne.HarfYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-  AKarakter: Char; AZeminRengi, AYaziRengi: TRenk);
+procedure TGorselNesne.HarfYaz(ASol, AUst: TISayi4; AKarakter: Char; AZeminRengi,
+  AYaziRengi: TRenk);
 var
   Karakter: TKarakter;
   KarakterAdres: PByte;
@@ -700,7 +672,7 @@ begin
       begin
 
         // ilgili pixeli belirtilen renkle işaretle (boya)
-			  GEkranKartSurucusu.NoktaYaz(AGorselNesne, X, Y, AZeminRengi, True);
+			  GEkranKartSurucusu.NoktaYaz(Self, X, Y, AZeminRengi, True);
       end;
     end;
   end;
@@ -723,7 +695,7 @@ begin
     begin
 
       // ilgili pixeli belirtilen renkle işaretle (boya)
-			if(KarakterAdres^ = 1) then GEkranKartSurucusu.NoktaYaz(AGorselNesne, X, Y,
+			if(KarakterAdres^ = 1) then GEkranKartSurucusu.NoktaYaz(Self, X, Y,
         AYaziRengi, True);
 
       // bir sonraki pixele konumlan
@@ -733,22 +705,9 @@ begin
 end;
 
 {==============================================================================
-  grafiksel ekrana karakter katarı yazar
- ==============================================================================}
-procedure TGorselNesne.Kesme_YaziYaz(ASol, AUst: TISayi4; AKarakterDizi: string; ARenk: TRenk);
-var
-  Alan: TAlan;
-begin
-
-  Alan := CizimAlaniniAl2;
-  YaziYaz(FAtaNesne, Alan.Sol + ASol, Alan.Ust + AUst, AKarakterDizi, ARenk);
-end;
-
-{==============================================================================
   grafiksel ekrana yazı yazar
  ==============================================================================}
-procedure TGorselNesne.YaziYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; AYazi: string;
-  ARenk: TRenk);
+procedure TGorselNesne.YaziYaz(ASol, AUst: TISayi4; AYazi: string; ARenk: TRenk);
 var
   Sol, Ust, YaziU: TISayi4;
 begin
@@ -762,7 +721,7 @@ begin
   begin
 
     // karakteri yaz
-    HarfYaz(AGorselNesne, Ust, AUst, AYazi[Sol], RENK_YOK, ARenk);
+    HarfYaz(Ust, AUst, AYazi[Sol], RENK_YOK, ARenk);
 
     // karakter genişliğini genişlik değerine ekle
     Ust := Ust + 8;
@@ -772,8 +731,8 @@ end;
 {==============================================================================
   grafiksel ekrana hizalayarak yazı yazar
  ==============================================================================}
-procedure TGorselNesne.YaziYaz(AGorselNesne: TGorselNesne; AYaziHiza: TYaziHiza;
-  AAlan: TAlan; AYazi: string; ARenk: TRenk);
+procedure TGorselNesne.YaziYaz(AYaziHiza: TYaziHiza; AAlan: TAlan; AYazi: string;
+  ARenk: TRenk);
 var
   i, j, Sol, Ust: TISayi4;
 begin
@@ -804,7 +763,7 @@ begin
     begin
 
       // karakteri yaz
-      HarfYaz(AGorselNesne, Sol, Ust, AYazi[i], RENK_YOK, ARenk);
+      HarfYaz(Sol, Ust, AYazi[i], RENK_YOK, ARenk);
 
       // karakter genişliğini genişlik değerine ekle
       Sol := Sol + 8;
@@ -824,7 +783,7 @@ begin
     begin
 
       // karakteri yaz
-      HarfYaz(AGorselNesne, Sol, Ust, AYazi[i], RENK_YOK, ARenk);
+      HarfYaz(Sol, Ust, AYazi[i], RENK_YOK, ARenk);
 
       // karakter genişliğini genişlik değerine ekle
       Sol := Sol + 8;
@@ -836,8 +795,8 @@ end;
   dikdörtgensel (4 nokta) grafiksel ekrana karakter katarı yazar
  ==============================================================================}
 // Önemli bilgi: şu aşamada çoklu satır işlevi olmadığı için Y1 -> Y2 kontrolü YAPILMAMAKTADIR
-procedure TGorselNesne.AlanaYaziYaz(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  ASol, AUst: TISayi4; AKarakterDizi: string; ARenk: TRenk);
+procedure TGorselNesne.AlanaYaziYaz(AAlan: TAlan; ASol, AUst: TISayi4; AKarakterDizi: string;
+  ARenk: TRenk);
 var
   KarakterDiziUz, i,
   Sol, Ust: TISayi4;
@@ -866,7 +825,7 @@ begin
     if((Sol + 8) >= AAlan.Sag) then Break;
 
     // karakteri yaz
-    HarfYaz(AGorselNesne, Sol, Ust, AKarakterDizi[i], RENK_YOK, ARenk);
+    HarfYaz(Sol, Ust, AKarakterDizi[i], RENK_YOK, ARenk);
 
     // karakter genişliğini x değerine ekle
     Sol := Sol + 8;
@@ -876,8 +835,7 @@ end;
 {==============================================================================
   grafiksel ekrana integer sayı yazar
  ==============================================================================}
-procedure TGorselNesne.SayiYaz10(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-  ASayi: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.SayiYaz10(ASol, AUst: TISayi4; ASayi: TISayi4; ARenk: TRenk);
 var
   Deger: array[0..11] of Char;
 begin
@@ -886,35 +844,14 @@ begin
   Deger := IntToStr(ASayi);
 
   // sayısal değeri ekrana yaz
-  YaziYaz(AGorselNesne, ASol, AUst, Deger, ARenk);
-end;
-
-{==============================================================================
-  grafiksel ekrana 16lı tabanda sayı yazar
- ==============================================================================}
-procedure TGorselNesne.Kesme_SayiYaz16(ASol, AUst: TISayi4; AOnEkYaz: LongBool;
-  AHaneSayisi, ADeger: TISayi4; ARenk: TRenk);
-var
-  Deger: string[10];
-  Alan: TAlan;
-begin
-
-  // hexadesimal değeri string değere çevir
-  if(AOnEkYaz) then
-    Deger := '0x' + hexStr(ADeger, AHaneSayisi)
-  else Deger := hexStr(ADeger, AHaneSayisi);
-
-  Alan := CizimAlaniniAl2;
-
-  // sayısal değeri ekrana yaz
-  YaziYaz(FAtaNesne, Alan.Sol + ASol, Alan.Ust + AUst, Deger, ARenk);
+  YaziYaz(ASol, AUst, Deger, ARenk);
 end;
 
 {==============================================================================
   grafiksel ekrana hexadesimal sayı yazar
  ==============================================================================}
-procedure TGorselNesne.SayiYaz16(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-  AOnEkYaz: LongBool; AHaneSayisi, ADeger: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.SayiYaz16(ASol, AUst: TISayi4; AOnEkYaz: LongBool; AHaneSayisi,
+  ADeger: TISayi4; ARenk: TRenk);
 var
   Deger: string[10];
 begin
@@ -925,32 +862,13 @@ begin
   else Deger := hexStr(ADeger, AHaneSayisi);
 
   // sayısal değeri ekrana yaz
-  YaziYaz(AGorselNesne, ASol, AUst, Deger, ARenk);
+  YaziYaz(ASol, AUst, Deger, ARenk);
 end;
 
 {==============================================================================
   grafiksel ekrana belirtilen saat değerini yazar
  ==============================================================================}
-procedure TGorselNesne.Kesme_SaatYaz(ASol, AUst: TISayi4; ASaat: TSaat; ARenk: TRenk);
-var
-  Saat: string[8];
-  Alan: TAlan;
-begin
-
-  // saat değerini karakter katarına çevir
-  Saat := TimeToStr(ASaat);
-
-  Alan := CizimAlaniniAl2;
-
-  // saat değerini belirtilen koordinatlara yaz
-  YaziYaz(FAtaNesne, Alan.Sol + ASol, Alan.Ust + AUst, Saat, ARenk);
-end;
-
-{==============================================================================
-  grafiksel ekrana belirtilen saat değerini yazar
- ==============================================================================}
-procedure TGorselNesne.SaatYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4; ASaat: TSaat;
-  ARenk: TRenk);
+procedure TGorselNesne.SaatYaz(ASol, AUst: TISayi4; ASaat: TSaat; ARenk: TRenk);
 var
   Saat: string[8];
 begin
@@ -959,14 +877,13 @@ begin
   Saat := TimeToStr(ASaat);
 
   // saat değerini belirtilen koordinatlara yaz
-  YaziYaz(AGorselNesne, ASol, AUst, Saat, ARenk);
+  YaziYaz(ASol, AUst, Saat, ARenk);
 end;
 
 {==============================================================================
   grafiksel ekrana mac adres değerini yazar
  ==============================================================================}
-procedure TGorselNesne.MACAdresYaz(AGorselNesne: TGorselNesne; ASol, AUst: TISayi4;
-  AMACAdres: TMACAdres; ARenk: TRenk);
+procedure TGorselNesne.MACAdresYaz(ASol, AUst: TISayi4; AMACAdres: TMACAdres; ARenk: TRenk);
 var
   MACAdres: string[17];
 begin
@@ -975,14 +892,13 @@ begin
   MACAdres := MAC_KarakterKatari(AMACAdres);
 
   // MAC adres değerini belirtilen koordinatlara yaz
-  YaziYaz(AGorselNesne, ASol, AUst, MACAdres, ARenk);
+  YaziYaz(ASol, AUst, MACAdres, ARenk);
 end;
 
 {==============================================================================
   grafiksel ekrana ip adres değerini yazar
  ==============================================================================}
-procedure TGorselNesne.IP4AdresiYaz(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-  AIP4Adres: TIP4Adres; ARenk: TRenk);
+procedure TGorselNesne.IP4AdresiYaz(ASol, AUst: TSayi4; AIP4Adres: TIP4Adres; ARenk: TRenk);
 var
   IP4Adres: string[15];
 begin
@@ -991,35 +907,34 @@ begin
   IP4Adres := IP_KarakterKatari4(AIP4Adres);
 
   // ip adres değerini belirtilen koordinatlara yaz
-  YaziYaz(AGorselNesne, ASol, AUst, IP4Adres, ARenk);
+  YaziYaz(ASol, AUst, IP4Adres, ARenk);
 end;
 
 {==============================================================================
   nesneye belirtilen renkte dikdörtgen çizer
  ==============================================================================}
-procedure TGorselNesne.Dikdortgen(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-  AAlan: TAlan; ACizgiRengi: TRenk);
+procedure TGorselNesne.Dikdortgen(ACizgiTipi: TCizgiTipi; AAlan: TAlan; ACizgiRengi: TRenk);
 begin
 
   // üst yatay çizgiyi çiz
-  YatayCizgi(AGorselNesne, ACizgiTipi, AAlan.Sol, AAlan.Ust, AAlan.Sag, ACizgiRengi);
+  YatayCizgi(ACizgiTipi, AAlan.Sol, AAlan.Ust, AAlan.Sag, ACizgiRengi);
 
   // sol dikey çizgiyi çiz
-  DikeyCizgi(AGorselNesne, ACizgiTipi, AAlan.Sol, AAlan.Ust, AAlan.Alt, ACizgiRengi);
+  DikeyCizgi(ACizgiTipi, AAlan.Sol, AAlan.Ust, AAlan.Alt, ACizgiRengi);
 
   // alt yatay çizgiyi çiz
-  YatayCizgi(AGorselNesne, ACizgiTipi, AAlan.Sag, AAlan.Alt, AAlan.Sol, ACizgiRengi);
+  YatayCizgi(ACizgiTipi, AAlan.Sag, AAlan.Alt, AAlan.Sol, ACizgiRengi);
 
   // sağ dikey çizgiyi çiz
-  DikeyCizgi(AGorselNesne, ACizgiTipi, AAlan.Sag, AAlan.Alt, AAlan.Ust, ACizgiRengi);
+  DikeyCizgi(ACizgiTipi, AAlan.Sag, AAlan.Alt, AAlan.Ust, ACizgiRengi);
 end;
 
 {==============================================================================
   nesnenin dikdörtgensel olarak sınırlandırılmış alanına belirtilen renkte içi
   doldurulmuş dikdörtgen çizer. (not: test edilecek)
  ==============================================================================}
-procedure TGorselNesne.Doldur4(AGorselNesne: PGorselNesne; AAlan: TAlan; ASol, AUst,
-  ASag, AAlt: TISayi4; ACizgiRengi, ADolguRengi: TRenk);
+procedure TGorselNesne.Doldur4(AAlan: TAlan; ASol, AUst, ASag, AAlt: TISayi4;
+  ACizgiRengi, ADolguRengi: TRenk);
 var
   Alan: TAlan;
   i, j, Sol, Ust, Sag, Alt: TISayi4;
@@ -1047,7 +962,7 @@ begin
   Alan.Ust := Ust;
   Alan.Sag := Sag;
   Alan.Alt := Alt;
-  Dikdortgen(AGorselNesne^, ctDuz, Alan, ACizgiRengi);
+  Dikdortgen(ctDuz, Alan, ACizgiRengi);
 
   // iç kenarlık
   Inc(Sol);
@@ -1069,8 +984,8 @@ end;
 {==============================================================================
   nesneye belirtilen renkte içi doldurulmuş dikdörtgen çizer
  ==============================================================================}
-procedure TGorselNesne.DikdortgenDoldur(AGorselNesne: TGorselNesne; ASol, AUst,
-  ASag, AAlt: TISayi4; ACizgiRengi, ADolguRengi: TRenk);
+procedure TGorselNesne.DikdortgenDoldur(ASol, AUst, ASag, AAlt: TISayi4;
+  ACizgiRengi, ADolguRengi: TRenk);
 var
   Alan: TAlan;
 begin
@@ -1079,20 +994,19 @@ begin
   Alan.Ust := AUst;
   Alan.Sag := ASag;
   Alan.Alt := AAlt;
-  DikdortgenDoldur(AGorselNesne, Alan, ACizgiRengi, ADolguRengi);
+  DikdortgenDoldur(Alan, ACizgiRengi, ADolguRengi);
 end;
 
 {==============================================================================
   görsel nesneye belirtilen renkte içi doldurulmuş dikdörtgen çizer
  ==============================================================================}
-procedure TGorselNesne.DikdortgenDoldur(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  ACizgiRengi, ADolguRengi: TRenk);
+procedure TGorselNesne.DikdortgenDoldur(AAlan: TAlan; ACizgiRengi, ADolguRengi: TRenk);
 var
   i, j: TISayi4;
 begin
 
   // dış kenarlık
-  Dikdortgen(AGorselNesne, ctDuz, AAlan, ACizgiRengi);
+  Dikdortgen(ctDuz, AAlan, ACizgiRengi);
 
   // iç kenarlık
   Inc(AAlan.Sol);
@@ -1106,7 +1020,7 @@ begin
     for i := AAlan.Sol to AAlan.Sag do
     begin
 
-      GEkranKartSurucusu.NoktaYaz(AGorselNesne, i, j, ADolguRengi, True);
+      GEkranKartSurucusu.NoktaYaz(Self, i, j, ADolguRengi, True);
     end;
   end;
 end;
@@ -1114,14 +1028,13 @@ end;
 {==============================================================================
   görsel nesneye bmp resim içeriğini çizer
 ==============================================================================}
-procedure TGorselNesne.BMPGoruntusuCiz(AGNTip: TGNTip; AGorselNesne: TGorselNesne;
-  AGoruntuYapi: TGoruntuYapi);
+procedure TGorselNesne.BMPGoruntusuCiz(AGNTip: TGNTip; AGoruntuYapi: TGoruntuYapi);
 var
   BMP: TBMP;
 begin
 
   BMP := TBMP.Create;
-  BMP.Ciz(AGNTip, AGorselNesne, AGoruntuYapi);
+  BMP.Ciz(AGNTip, Self, AGoruntuYapi);
   BMP.Destroy;
 end;
 
@@ -1130,8 +1043,8 @@ end;
  ==============================================================================}
 // https://rosettacode.org/wiki/Bitmap/Bresenham%27s_line_algorithm
 // procedure drawLine (bitmap : TBitmap; xStart, yStart, xEnd, yEnd : integer; color : TAlphaColor);
-procedure TGorselNesne.Cizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-  ASol, AUst, ASag, AAlt: TISayi4; ACizgiRengi: TRenk);
+procedure TGorselNesne.Cizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, ASag, AAlt: TISayi4;
+  ACizgiRengi: TRenk);
 // Bresenham's Line Algorithm.  Byte, March 1988, pp. 249-253.
 // Modified from http://www.efg2.com/Lab/Library/Delphi/Graphics/Bresenham.txt and tested.
 var
@@ -1200,8 +1113,7 @@ begin
   for i := 0 to a do
   begin                   // draw the a+1 pixels
 
-    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(AGorselNesne, x, y,
-      ACizgiRengi, True);
+    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(Self, x, y, ACizgiRengi, True);
 
     if(ACizgiTipi = ctNokta) then
     begin
@@ -1272,8 +1184,7 @@ end;
 {==============================================================================
   görsel nesneye içi boyalı daire şekli çizer
  ==============================================================================}
-procedure TGorselNesne.DaireDoldur(AGorselNesne: TGorselNesne; ASol, AUst,
-  AYariCap: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.DaireDoldur(ASol, AUst, AYariCap: TISayi4; ARenk: TRenk);
 var
   Sol, Ust, YariCap, DX: TISayi4;
 begin
@@ -1287,17 +1198,17 @@ begin
 
     Ust := round(sqrt(YariCap - Sol * Sol));
     DX := ASol - Sol;
-    Cizgi(AGorselNesne, ctDuz, DX - 1, AUst - Ust, DX - 1, AUst + Ust, ARenk);
+    Cizgi(ctDuz, DX - 1, AUst - Ust, DX - 1, AUst + Ust, ARenk);
     DX := ASol + Sol;
-    Cizgi(AGorselNesne, ctDuz, DX, AUst - Ust, DX, AUst + Ust, ARenk);
+    Cizgi(ctDuz, DX, AUst - Ust, DX, AUst + Ust, ARenk);
   end;
 end;
 
 {==============================================================================
   görsel nesneye belirtilen renkte yatay çizgi çizer
  ==============================================================================}
-procedure TGorselNesne.YatayCizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-  ASol, AUst, ASag: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.YatayCizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, ASag: TISayi4;
+  ARenk: TRenk);
 var
   AdimSayisi, i: TISayi4;
   Isaretle: Boolean;
@@ -1334,15 +1245,15 @@ begin
       end;
     end;
 
-    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(AGorselNesne, i, AUst, ARenk, True);
+    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(Self, i, AUst, ARenk, True);
   end;
 end;
 
 {==============================================================================
   görsel nesneye belirtilen renkte dikey çizgi çizer
  ==============================================================================}
-procedure TGorselNesne.DikeyCizgi(AGorselNesne: TGorselNesne; ACizgiTipi: TCizgiTipi;
-  ASol, AUst, AAlt: TISayi4; ARenk: TRenk);
+procedure TGorselNesne.DikeyCizgi(ACizgiTipi: TCizgiTipi; ASol, AUst, AAlt: TISayi4;
+  ARenk: TRenk);
 var
   AdimSayisi, i: TISayi4;
   Isaretle: Boolean;
@@ -1379,15 +1290,14 @@ begin
       end;
     end;
 
-    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(AGorselNesne, ASol, i, ARenk, True);
+    if(Isaretle) then GEkranKartSurucusu.NoktaYaz(Self, ASol, i, ARenk, True);
   end;
 end;
 
 {==============================================================================
   yukarıdan aşağıya eğimli doldurma işlemi
 ==============================================================================}
-procedure TGorselNesne.EgimliDoldur(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  ARenk1, ARenk2: TRenk);
+procedure TGorselNesne.EgimliDoldur(AAlan: TAlan; ARenk1, ARenk2: TRenk);
 var
   Renk: TRenk;
   Sol, Ust: TISayi4;
@@ -1416,7 +1326,7 @@ begin
 
       Renk := Gradient;
       //PixelYaz(AGorselNesne, AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
-      PixelYaz(AGorselNesne, AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
+      PixelYaz(AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
     end;
   end;
 end;
@@ -1424,8 +1334,7 @@ end;
 {==============================================================================
   soldan sağa eğimli doldurma işlemi
 ==============================================================================}
-procedure TGorselNesne.EgimliDoldur2(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  ARenk1, ARenk2: TRenk);
+procedure TGorselNesne.EgimliDoldur2(AAlan: TAlan; ARenk1, ARenk2: TRenk);
 var
   Renk: TRenk;
   Sol, Ust: TISayi4;
@@ -1461,7 +1370,7 @@ begin
     begin
 
       Renk := Gradient;
-      PixelYaz(AGorselNesne, AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
+      PixelYaz(AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
     end;
   end;
 end;
@@ -1469,8 +1378,7 @@ end;
 {==============================================================================
   dikey olarak; 1. renkten 2. renge üstten ortaya kadar; 2. renkten 1. renge ortadan alta kadar
 ==============================================================================}
-procedure TGorselNesne.EgimliDoldur3(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  ARenk1, ARenk2: TRenk);
+procedure TGorselNesne.EgimliDoldur3(AAlan: TAlan; ARenk1, ARenk2: TRenk);
 var
   Alan: TAlan;
   Renk: TRenk;
@@ -1508,7 +1416,7 @@ begin
 
       Renk := Gradient;
       //PixelYaz(AGorselNesne, AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
-      PixelYaz(AGorselNesne, Alan.Sol + Sol, Alan.Ust + Ust, Renk);
+      PixelYaz(Alan.Sol + Sol, Alan.Ust + Ust, Renk);
     end;
   end;
 
@@ -1527,13 +1435,12 @@ begin
 
       Renk := Gradient;
       //PixelYaz(AGorselNesne, AAlan.Sol + Sol, AAlan.Ust + Ust, Renk);
-      PixelYaz(AGorselNesne, Alan.Sol + Sol, Alan.Ust + Ust, Renk);
+      PixelYaz(Alan.Sol + Sol, Alan.Ust + Ust, Renk);
     end;
   end;
 end;
 
-procedure TGorselNesne.KenarlikCiz(AGorselNesne: TGorselNesne; AAlan: TAlan;
-  AKalinlik: TSayi4);
+procedure TGorselNesne.KenarlikCiz(AAlan: TAlan; AKalinlik: TSayi4);
 var
   i: TISayi4;
 begin
@@ -1542,12 +1449,12 @@ begin
   begin
 
     // ilk üst ve sol çizgiyi çiz
-    YatayCizgi(AGorselNesne, ctDuz, AAlan.Sol, AAlan.Ust, AAlan.Sag-1, $808080);
-    DikeyCizgi(AGorselNesne, ctDuz, AAlan.Sol, AAlan.Ust, AAlan.Alt-1, $808080);
+    YatayCizgi(ctDuz, AAlan.Sol, AAlan.Ust, AAlan.Sag-1, $808080);
+    DikeyCizgi(ctDuz, AAlan.Sol, AAlan.Ust, AAlan.Alt-1, $808080);
 
     // ilk alt ve sağ çizgiyi çiz
-    YatayCizgi(AGorselNesne, ctDuz, AAlan.Sag, AAlan.Alt, AAlan.Sol, $EFEFEF);
-    DikeyCizgi(AGorselNesne, ctDuz, AAlan.Sag, AAlan.Alt, AAlan.Ust, $EFEFEF);
+    YatayCizgi(ctDuz, AAlan.Sag, AAlan.Alt, AAlan.Sol, $EFEFEF);
+    DikeyCizgi(ctDuz, AAlan.Sag, AAlan.Alt, AAlan.Ust, $EFEFEF);
 
     if(AKalinlik > 1) then
     begin
@@ -1556,12 +1463,12 @@ begin
       begin
 
         // içe doğru diğer üst ve sol çizgiyi çiz
-        YatayCizgi(AGorselNesne, ctDuz, AAlan.Sol + i, AAlan.Ust + i, AAlan.Sag - i - 1, $404040);
-        DikeyCizgi(AGorselNesne, ctDuz, AAlan.Sol + i, AAlan.Ust + i, AAlan.Alt - i - 1, $404040);
+        YatayCizgi(ctDuz, AAlan.Sol + i, AAlan.Ust + i, AAlan.Sag - i - 1, $404040);
+        DikeyCizgi(ctDuz, AAlan.Sol + i, AAlan.Ust + i, AAlan.Alt - i - 1, $404040);
 
         // içe doğru diğer alt ve sağ çizgiyi çiz
-        YatayCizgi(AGorselNesne, ctDuz, AAlan.Sag - i, AAlan.Alt - i, AAlan.Sol + i, $D4D0C8);
-        DikeyCizgi(AGorselNesne, ctDuz, AAlan.Sag - i, AAlan.Alt - i, AAlan.Ust + i, $D4D0C8);
+        YatayCizgi(ctDuz, AAlan.Sag - i, AAlan.Alt - i, AAlan.Sol + i, $D4D0C8);
+        DikeyCizgi(ctDuz, AAlan.Sag - i, AAlan.Alt - i, AAlan.Ust + i, $D4D0C8);
       end;
     end;
   end;
@@ -1570,8 +1477,7 @@ end;
 {==============================================================================
   görsel nesneye ham resim çizer
 ==============================================================================}
-procedure TGorselNesne.HamResimCiz(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-  AHamResimBellekAdresi: Isaretci);
+procedure TGorselNesne.HamResimCiz(ASol, AUst: TSayi4; AHamResimBellekAdresi: Isaretci);
 var
   Sol, Ust, Renk: TSayi4;
   BaslatMenuResimAdresi: PSayi4;
@@ -1588,7 +1494,7 @@ begin
       // yeni çizilecek cursor'ün bitmap bölgesine konumlan
       Renk := BaslatMenuResimAdresi^;
 
-      PixelYaz(AGorselNesne, ASol + (Sol - 1), AUst + (Ust - 1), Renk);
+      PixelYaz(ASol + (Sol - 1), AUst + (Ust - 1), Renk);
 
       Inc(BaslatMenuResimAdresi);
     end;
@@ -1599,7 +1505,7 @@ end;
   görsel nesneye sistem kaynak resimlerinden resim çizer
   bilgi: hamresim.pas dosyasındaki resimleri çizer
 ==============================================================================}
-procedure TGorselNesne.KaynaktanResimCiz(AGorselNesne: TGorselNesne; AAlan: TAlan; AResimSiraNo: TISayi4);
+procedure TGorselNesne.KaynaktanResimCiz(AAlan: TAlan; AResimSiraNo: TISayi4);
 var
   Renk: TSayi4;
   ResimAdresi: PSayi4;
@@ -1636,8 +1542,7 @@ begin
       begin
 
         Renk := ResimAdresi^;
-        if not(Renk = $FFFFFFFF) then
-          PixelYaz(AGorselNesne, Sol + Sol2, Ust + Ust2, Renk);
+        if not(Renk = $FFFFFFFF) then PixelYaz(Sol + Sol2, Ust + Ust2, Renk);
 
         Inc(ResimAdresi);
       end;
@@ -1649,8 +1554,7 @@ end;
   görsel nesneye sistem kaynak resimlerinden resim çizer
   bilgi: sistem.bmp dosyasındaki resimleri çizer
 ==============================================================================}
-procedure TGorselNesne.KaynaktanResimCiz2(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-  AResimSiraNo: TISayi4);
+procedure TGorselNesne.KaynaktanResimCiz2(ASol, AUst: TSayi4; AResimSiraNo: TISayi4);
 const
   RESIM_SAYISI = 17;
 var
@@ -1672,7 +1576,7 @@ begin
         // çizilecek resmin bitmap bölgesine konumlan
         Renk := BaslatMenuResimAdresi^;
 
-        PixelYaz(AGorselNesne, ASol + Sol, AUst + Ust, Renk);
+        PixelYaz(ASol + Sol, AUst + Ust, Renk);
 
         Inc(BaslatMenuResimAdresi);
       end;
@@ -1684,8 +1588,7 @@ end;
   görsel nesneye sistem kaynak resimlerinden resim çizer
   bilgi: sistem.bmp dosyasındaki resimleri çizer
 ==============================================================================}
-procedure TGorselNesne.KaynaktanResimCiz21(AGorselNesne: TGorselNesne; ASol, AUst: TSayi4;
-  AResimSiraNo: TISayi4);
+procedure TGorselNesne.KaynaktanResimCiz21(ASol, AUst: TSayi4; AResimSiraNo: TISayi4);
 const
   RESIM_SAYISI = 12;
 var
@@ -1707,7 +1610,7 @@ begin
         // çizilecek resmin bitmap bölgesine konumlan
         Renk := BaslatMenuResimAdresi^;
 
-        PixelYaz(AGorselNesne, ASol + Sol, AUst + Ust, Renk);
+        PixelYaz(ASol + Sol, AUst + Ust, Renk);
 
         Inc(BaslatMenuResimAdresi);
       end;

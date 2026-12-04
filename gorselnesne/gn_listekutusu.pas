@@ -6,7 +6,7 @@
   Dosya Adı: gn_listekutusu.pas
   Dosya İşlevi: liste kutusu (TListBox) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -294,10 +294,10 @@ begin
   CizimAlani := FCizimAlani;
 
   // kenarlık çizgisini çiz
-  KenarlikCiz(Self, CizimAlani, 2);
+  KenarlikCiz(CizimAlani, 2);
 
   // iç dolgu rengi
-  DikdortgenDoldur(Self, CizimAlani.Sol + 2, CizimAlani.Ust + 2,
+  DikdortgenDoldur(CizimAlani.Sol + 2, CizimAlani.Ust + 2,
     CizimAlani.Sag - 2, CizimAlani.Alt - 2, RENK_BEYAZ, RENK_BEYAZ);
 
   // nesnenin elemanı var mı ?
@@ -327,11 +327,11 @@ begin
       if(SiraNo = SeciliSiraNo) then
       begin
 
-        DikdortgenDoldur(Self, Sol, Ust, Sol + FAtananAlan.Genislik - 4 - 4,
+        DikdortgenDoldur(Sol, Ust, Sol + FAtananAlan.Genislik - 4 - 4,
           Ust + 18, $3EC5FF, $3EC5FF);
       end;
 
-      YaziYaz(Self, Sol, Ust + 1, s, RENK_SIYAH);
+      YaziYaz(Sol, Ust + 1, s, RENK_SIYAH);
 
       Ust := Ust + 18;
     end;

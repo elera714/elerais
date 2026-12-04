@@ -75,7 +75,7 @@ const calculated_cmdline:Pchar=nil;
 
 {$endif defined(CPUARM) or defined(CPUM68K) or (defined(CPUSPARC) and defined(VER2_6))}
 
-{$I system.inc}
+{$I ..\inc\system.inc}
 
 {$ifdef android}
 {$I sysandroid.inc}
@@ -246,7 +246,7 @@ end;
 // signal handler is arch dependant due to processorexception to language
 // exception translation
 
-{$i sighnd.inc}
+{$i i386\sighnd.inc}
 
 procedure InstallDefaultSignalHandler(signum: longint; out oldact: SigActionRec); public name '_FPC_INSTALLDEFAULTSIGHANDLER';
 var

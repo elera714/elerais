@@ -6,7 +6,7 @@
   Dosya Adý: ip6.pas
   Dosya Ýþlevi: ip tutanak (protokol) v6 yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 12/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -151,7 +151,7 @@ var
 begin
 
   // paket için bellek bölgesi oluþtur
-  IPPaket := GetMem(AVeriUzunlugu + IP6_BASLIK_U);
+  GetMem(IPPaket, AVeriUzunlugu + IP6_BASLIK_U);
 
   // ip paketi hazýrlanýyor
 

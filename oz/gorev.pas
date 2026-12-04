@@ -6,7 +6,7 @@
   Dosya Adý: gorev.pas
   Dosya Ýþlevi: görev (program) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 01/12/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -172,25 +172,26 @@ const
     ('Hata No: 15 - Tanýmlanmamýþ'));
 
 const
-  ILISKILI_UYGULAMA_SAYISI = 14;
+  ILISKILI_UYGULAMA_SAYISI = 15;
   IliskiliUygulamaListesi: array[0..ILISKILI_UYGULAMA_SAYISI - 1] of TDosyaIliskisi = (
     (Uzanti: 'c';    Uygulama: '';             DosyaTip: dtCalistirilabilir),
 
     (Uzanti: 's';    Uygulama: '';             DosyaTip: dtSurucu),
 
-    (Uzanti: 'asm';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'bat';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'inc';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'ini';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'log';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'lpr';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'md';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'pas';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'sh';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'txt';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
-    (Uzanti: 'bmp';  Uygulama: 'resimgor.c';   DosyaTip: dtResim),
+    (Uzanti: 'asm';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'bat';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'inc';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'ini';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'log';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'lpr';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'kayýt'; Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'md';    Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'pas';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'sh';    Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'txt';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'bmp';   Uygulama: 'resimgor.c';   DosyaTip: dtResim),
 
-    (Uzanti: '';     Uygulama: 'dsybil.c';     DosyaTip: dtDiger));
+    (Uzanti: '';      Uygulama: 'dsybil.c';     DosyaTip: dtDiger));
 
 var
   DosyaYukleme: TDosyaYukleme;
@@ -581,7 +582,7 @@ begin
   end;
 
   // olay iþlemleri için bellekte yer ayýr
-  Olay := GetMem(4096);
+  GetMem(Olay, 4096);
   if(Olay = nil) then
   begin
 
@@ -674,7 +675,7 @@ begin
   TS := TarihSaatBilgisiAl;
 
   IzKayitDosyaAdi := DosyaAdiniAl(DosyaAdi);
-  IzKayitDosyaAdi := IzKayitDosyaAdi + '.log'; //izkayit';
+  IzKayitDosyaAdi := 'disk2:\kayýtlar\' + IzKayitDosyaAdi + '.kayýt';
   IzKaydiOlustur(IzKayitDosyaAdi, IzKayitDosyaAdi + ' uygulamasý ' + TS +
     ' itibariyle çalýþtýrýldý...');
 

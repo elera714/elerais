@@ -6,7 +6,7 @@
   Dosya Adı: gn_gucdugmesi.pas
   Dosya İşlevi: güç düğmesi yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -33,7 +33,7 @@ type
     procedure OlaylariIsle(AGonderici: TGorselNesne; AOlay: TOlay);
     procedure CizimModelDegistir(ADolguluCizim: Boolean; AGovdeRenk1, AGovdeRenk2,
       AYaziRenkNormal, AYaziRenkBasili: TRenk);
-    procedure DurumYaz(AKimlik: TKimlik; ADurum: TSayi4);
+    procedure DurumYaz(ADurum: TSayi4);
     // dolgulu çizim mi, normal çizim mi?
     property DolguluCizim: Boolean read FDurum1 write FDurum1;
     property YaziRenkNormal: TRenk read FDeger1 write FDeger1;
@@ -130,8 +130,7 @@ begin
     begin
 
       GucDugmesi := TGucDugmesi(GGNesneler.NesneAl(PKimlik(ADegiskenler + 00)^));
-      if(GucDugmesi <> nil) then
-        GucDugmesi.DurumYaz(PKimlik(ADegiskenler + 00)^, PISayi4(ADegiskenler + 04)^);
+      if(GucDugmesi <> nil) then GucDugmesi.DurumYaz(PISayi4(ADegiskenler + 04)^);
     end;
 
     // güç düğmesi nesnesine odaklan. (klavye girişlerini almasını sağla)
@@ -279,7 +278,7 @@ begin
   begin
 
     CizimAlani := FCizimAlani;
-    Dikdortgen(Self, ctNokta, CizimAlani, RENK_SIYAH);
+    Dikdortgen(ctNokta, CizimAlani, RENK_SIYAH);
   end;
 end;
 
@@ -369,7 +368,7 @@ end;
 {==============================================================================
   güç düğmesi nesnesinin durumunu değiştirir
  ==============================================================================}
-procedure TGucDugmesi.DurumYaz(AKimlik: TKimlik; ADurum: TSayi4);
+procedure TGucDugmesi.DurumYaz(ADurum: TSayi4);
 begin
 
   if(ADurum = 1) then

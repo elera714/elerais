@@ -6,7 +6,7 @@
   Dosya Adý: elr1.pas
   Dosya Ýþlevi: ELERA Ýþletim Sistemi'nin dosya sistemi
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
   Kaynaklar: https://wiki.freepascal.org/File_Handling_In_Pascal
 
@@ -151,6 +151,7 @@ end;
 procedure TELR1.Append;
 var
   AramaKaydi: TDosyaArama;
+  TamAramaYolu: string;
   DosyaBulundu: Boolean;
   i: TSayi4;
 begin
@@ -160,7 +161,10 @@ begin
 
   AramaKaydi.Kimlik := FKimlik;
 
-  i := FindFirst(FMD.FAygitAdi + ':\*.*', 0, AramaKaydi);
+  // tam dosya arama yolunu oluþtur
+  TamAramaYolu := FMD.FAygitAdi + ':' + FKlasor + '*.*';
+
+  i := FindFirst(TamAramaYolu, 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -213,6 +217,7 @@ function TELR1.CreateDir: Boolean;
 var
   DG: PDizinGirdisiELR;
   AramaKaydi: TDosyaArama;
+  TamAramaYolu: string;
   BosKume, Sonuc, KBS,
   SektorNo, i: TSayi4;
   Gun, Ay, Yil, HG: TSayi2;
@@ -224,7 +229,10 @@ begin
 
   AramaKaydi.Kimlik := FKimlik;
 
-  i := FindFirst(FMD.FAygitAdi + ':\*.*', 0, AramaKaydi);
+  // tam dosya arama yolunu oluþtur
+  TamAramaYolu := FMD.FAygitAdi + ':' + FKlasor + '*.*';
+
+  i := FindFirst(TamAramaYolu, 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -275,7 +283,7 @@ begin
       FGorev.FDosyaSonIslemDurum := HATA_TUMSEKTORLERDOLU;
       Exit;
     end;
-    SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'Küme1: %d', [BosKume]);
+    //SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'Küme1: %d', [BosKume]);
 
     // aktif tarih / saat bilgilerini al
     TarihAl(Gun, Ay, Yil, HG);
@@ -315,6 +323,7 @@ function TELR1.DeleteFile: Boolean;
 var
   DG: PDizinGirdisiELR;
   AramaKaydi: TDosyaArama;
+  TamAramaYolu: string;
   SektorNo, Sonuc,
   KBS, i: TSayi4;
 begin
@@ -324,7 +333,10 @@ begin
 
   AramaKaydi.Kimlik := FKimlik;
 
-  i := FindFirst(FMD.FAygitAdi + ':\*.*', 0, AramaKaydi);
+  // tam dosya arama yolunu oluþtur
+  TamAramaYolu := FMD.FAygitAdi + ':' + FKlasor + '*.*';
+
+  i := FindFirst(TamAramaYolu, 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -601,6 +613,7 @@ function TELR1.RemoveDir: Boolean;
 var
   DG: PDizinGirdisiELR;
   AramaKaydi: TDosyaArama;
+  TamAramaYolu: string;
   Sonuc, i, KBS: TSayi4;
   SektorNo: TISayi4;
 begin
@@ -610,7 +623,10 @@ begin
 
   AramaKaydi.Kimlik := FKimlik;
 
-  i := FindFirst(FMD.FAygitAdi + ':\*.*', 0, AramaKaydi);
+  // tam dosya arama yolunu oluþtur
+  TamAramaYolu := FMD.FAygitAdi + ':' + FKlasor + '*.*';
+
+  i := FindFirst(TamAramaYolu, 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -710,6 +726,7 @@ procedure TELR1.ReWrite;
 var
   DG: PDizinGirdisiELR;
   AramaKaydi: TDosyaArama;
+  TamAramaYolu: string;
   Sonuc, SektorNo,
   KBS: TSayi4;
   i: TISayi4;
@@ -723,7 +740,10 @@ begin
 
   AramaKaydi.Kimlik := FKimlik;
 
-  i := FindFirst(FMD.FAygitAdi + ':\*.*', 0, AramaKaydi);
+  // tam dosya arama yolunu oluþtur
+  TamAramaYolu := FMD.FAygitAdi + ':' + FKlasor + '*.*';
+
+  i := FindFirst(TamAramaYolu, 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -1720,7 +1740,7 @@ begin                                     Exit(0);  {geçici iptal}
 
   AKullanilanSektorSayisi := 0;
 
-  Bellek := GetMem(512);
+  GetMem(Bellek, 512);
   if(Bellek = nil) then Exit(HATA_BELLEKYOK);
 
   SHTIlkSektor := FMD.Acilis.DosyaAyirmaTablosu.IlkSektor;

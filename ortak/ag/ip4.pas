@@ -6,7 +6,7 @@
   Dosya Adı: ip4.pas
   Dosya İşlevi: ip tutanak (protokol) v4 yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 12/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -141,7 +141,7 @@ var
 begin
 
   // paket için bellek bölgesi oluştur
-  IPPaket := GetMem(AVeriUzunlugu + IP4_BASLIK_U);
+  GetMem(IPPaket, AVeriUzunlugu + IP4_BASLIK_U);
 
   // ip paketi hazırlanıyor
 

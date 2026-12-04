@@ -7,7 +7,7 @@
   Dosya İşlevi: çekirdek içerisinde ayrı olarak çalışarak işlem yapacak (process)
     iş birimini (thread) oluşturur
 
-  Güncelleme Tarihi: 26/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -48,7 +48,7 @@ begin
   FGorev := nil;
 
   // 4k miktarı yığın (stack) bellek ayır
-  FYiginAdresi := GetMem(YIGIN_MIKTARI);
+  GetMem(FYiginAdresi, YIGIN_MIKTARI);
 
   // işlevi özelleştir
   // çekirdek içerisinde çalışan tüm servisler 0 imtiyaz seviyesinde çalışırlar
@@ -95,7 +95,7 @@ begin
     GSistemTSS^.ESP0 := (G.FKimlik * GOREV3_ESP_U) + GOREV3_ESP;
 
     // işlemin olay bellek bölgesini ata
-    OBellekAdresi := GetMem(4096);
+    GetMem(OBellekAdresi, 4096);
     G.FOlayBellekAdresi := OBellekAdresi;
 
     // görev olay sayacını sıfırla

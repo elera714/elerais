@@ -6,7 +6,7 @@
   Dosya Adı: gn_defter.pas
   Dosya İşlevi: defter nesnesi (TMemo) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 01/12/2026
+  Güncelleme Tarihi: 04/12/2026
 
   Bilgi: bu görsel nesne 13.05.2020 tarih itibariyle nesnenin program bölümüne eklenen
     10K ve çekirdek bölümüne eklenen 10K bellek kullanmaktadır.
@@ -376,8 +376,7 @@ begin
       (ImlecY >= SinirSatirIlk) and (ImlecY <= SinirSatirSon) then
     begin
 
-      HarfYaz(Self, 3 + (ImlecX * 8), 3 + (ImlecY * 16), #255,
-        RENK_ACIKYESIL, RENK_ACIKYESIL);
+      HarfYaz(3 + (ImlecX * 8), 3 + (ImlecY * 16), #255, RENK_ACIKYESIL, RENK_ACIKYESIL);
     end;
 
     // bellek içeriği sıfır oluncaya kadar devam et
@@ -415,7 +414,7 @@ begin
           pxUst := AktifSatirNo * 20;
           pxUst := pxUst + CizimAlani.Ust + 4;
 
-          HarfYaz(Self, pxSol, pxUst, Char(Deger), RENK_YOK, FYaziRenk);
+          HarfYaz(pxSol, pxUst, Char(Deger), RENK_YOK, FYaziRenk);
         end;
 
         Inc(AktifSutunNo);

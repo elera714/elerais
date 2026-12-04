@@ -6,7 +6,7 @@
   Dosya Adı: gn_resimdugmesi.pas
   Dosya İşlevi: resim düğmesi yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -212,7 +212,7 @@ begin
 
     ResimSiraNo := Deger and $FFFFFF;
 
-    KaynaktanResimCiz(Self, CizimAlani, ResimSiraNo);
+    KaynaktanResimCiz(CizimAlani, ResimSiraNo);
   end
   // resim düğmesi içeriğinin çizilmesi - çekirdek içi çalışma için
   else if(CizimTipi = $30) then
@@ -220,7 +220,7 @@ begin
 
     ResimSiraNo := Deger and $FFFFFF;
 
-    KaynaktanResimCiz21(Self, CizimAlani.Sol, CizimAlani.Ust, ResimSiraNo);
+    KaynaktanResimCiz21(CizimAlani.Sol, CizimAlani.Ust, ResimSiraNo);
   end
   // resim düğmesi içeriğinin bitmap resim ile çizilmesi
   else if(CizimTipi = $80) then
@@ -228,11 +228,10 @@ begin
 
     ResimSiraNo := Deger and $FFFFFF;
 
-    KaynaktanResimCiz2(Self, CizimAlani.Sol + 1, CizimAlani.Ust + 1, ResimSiraNo);
+    KaynaktanResimCiz2(CizimAlani.Sol + 1, CizimAlani.Ust + 1, ResimSiraNo);
   end
   // resim düğmesi içeriğinin renk ile doldurulması
-  else DikdortgenDoldur(Self, CizimAlani.Sol + 1, CizimAlani.Ust + 1,
-
+  else DikdortgenDoldur(CizimAlani.Sol + 1, CizimAlani.Ust + 1,
     CizimAlani.Sag - 1, CizimAlani.Alt - 1, Deger, Deger);
 
   // kenarlık çizimi
@@ -240,8 +239,8 @@ begin
   begin
 
     if(FDurum = ddNormal) then
-      Dikdortgen(Self, ctDuz, CizimAlani, RENK_GUMUS)
-    else Dikdortgen(Self, ctDuz, CizimAlani, RENK_SIYAH);
+      Dikdortgen(ctDuz, CizimAlani, RENK_GUMUS)
+    else Dikdortgen(ctDuz, CizimAlani, RENK_SIYAH);
   end;
 end;
 
