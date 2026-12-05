@@ -36,7 +36,7 @@ implementation
 
 uses gdt, gorev, src_klavye, dhcpv4i, sistemmesaj, dosyalar, gn_masaustu, src_disket,
   mdepolama, baglantilar, olayyonetim, sistem, gn_islevler, src_ps2, aygityonetimi,
-  vbox, elr1, dhcpv4;
+  vbox, elr1, dhcpv4, src_sb16;
 
 {==============================================================================
   yönetim ilk yükleme iþlevlerini gerçekleþtirir
@@ -79,8 +79,8 @@ begin
 
   // sistem için görev seçicisi (TSS) - görev geçiþi için kullanýlacak
   // Eriþim  : 1 = mevcut, 00 = DPL0, 010 = 32 bit kullanýlabilir TSS, 0 = meþgul biti (meþgul deðil), 1
-  // Esneklik: 1 = gran = 1Byte çözünürlük, 00, 1 = bana tahsis edildi, 0000 = uzunluk 16..19 bit
-  GDTRGirdisiEkle(SECICI_SISTEM_TSS, TSayi4(GSistemTSS), 104, %10001001, %00010000);
+  // Esneklik: 0 = gran = 1Byte çözünürlük, 1 = 32 bit yazmaç, 0000 = uzunluk 16..19 bit
+  GDTRGirdisiEkle(SECICI_SISTEM_TSS, TSayi4(GSistemTSS), 104, %10001001, %01000000);
 
   // sistem görev deðerlerini belirle
   G := TGorev.Create(0);
@@ -88,11 +88,15 @@ begin
   G.FSeviyeNo := CALISMA_SEVIYE0;
   G.FGrvSayac := 0;
   G.FBellekBaslAdr := GSistem.FCekirdekBaslangicAdresi;
+
   G.FCalismaSureMS := DPL0_SUREMS;
   G.FCalismaSureSayac := DPL0_SUREMS;
 
   { TODO - CekirdekUzunlugu -> *4K olarak hesaplanacak }
   G.FBellekUz := GSistem.FCekirdekUzunlugu;
+  G.FYiginBellekUz := $100000;
+  G.FIhtiyacBellekUz := 0;
+  G.FToplamBellekUz := $FFFFFFFF;
 
   G.FRing0ESP := (G.FKimlik * GOREV3_ESP_U) + GOREV3_ESP;
   G.FCS := SECICI_SISTEM_KOD * 8;
@@ -251,12 +255,14 @@ begin
             //DosyaKopyala('disk1:\progrmlr\agbilgi.c', 'disk2:\progrmlr\agbilgi.c');
             //DosyalariKopyala;
 
-            i := Length(FDugme);
+            {i := Length(FDugme);
             SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);
             SetLength(FDugme, 1);
             i := Length(FDugme);
-            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);}
 
+            //GSB16.Yurut('disk1:\8bits.wav');
+            GSB16.Yurut('disk1:\8bitm.wav', False);
 
 
             {MD := GMantiksalDepolama.SurucuAl('disk2');

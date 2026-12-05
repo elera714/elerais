@@ -6,12 +6,12 @@
   Dosya Adý: yukleyici.pas
   Dosya Ýþlevi: sistem ilk açýlýþ yükleme iþlevleri gerçekleþtirir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 04/12/2026
 
  ==============================================================================}
 {$mode objfpc}
 {$asmmode intel}
-//{$DEFINE SRC_SB}
+{$DEFINE SRC_SB}
 //{$DEFINE SRC_COM}
 {$DEFINE AG_YUKLE}
 unit yukleyici;
@@ -33,7 +33,7 @@ implementation
 uses yonetim, gdt, idt, irq, pic, pci, src_klavye, gorev, fdepolama, aygityonetimi,
   dosyalar, sistemmesaj, mdepolama, islemci, paylasim, usb, zamanlayici, src_vesa20,
   bmp, acpi, olayyonetim, giysi, src_ps2, sistem, gn_islevler, ag, baglantilar,
-  srv_grafik, srv_kontrol, thread, srv_arp, srv_test;
+  srv_grafik, srv_kontrol, thread, srv_arp, srv_test, src_sb16;
 
 {==============================================================================
   çekirdek çevre donaným yükleme iþlevlerini gerçekleþtir
@@ -127,8 +127,8 @@ begin
 
   // sound blaster ses aygýtýný yükle
   {$IFDEF SRC_SB}
-  SISTEM_MESAJ(RENK_MAVI, '+ Ses kartý yükleniyor...', []);
-  src_sb.Yukle;
+  SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Ses kartý yükleniyor...', []);
+  GSB16 := TSB16.Create;;
   {$ENDIF}
 
   // að bileþenlerini yükle

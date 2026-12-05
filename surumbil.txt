@@ -1,10 +1,12 @@
 *******************************************************************************
   Sürüm: 0.4.4 (sunucu / istemci) - 00.00.0000 (R40) - Beta
 *******************************************************************************
+  + sound blaster 16 ses kartı çalışır hale getirildi
+  + her bir görev için toplam bellek kullanım yapısı oluşturuldu
+
   + elr1 dosya sistemi alt klasör ve dosya işlemleri tamamlandı
   + sayfakontrol nesnesi 32 sayfa dinamik olarak yeniden tasarlandı, 1024 etikete
     kadar sayfaya etiket yönetme kabiliyeti kazandırıldı
-
   + görev hata kesme işlevleri iyileştirildi
   + fiziksel aygıtların isimlendirilmesi güncellendi
   + sisteme cdrom desteği eklendi. (tanımlama ve sektör okuma işlevi)

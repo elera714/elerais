@@ -7,7 +7,6 @@
 - rtl_uygulama klasörü altýndaki dosyalar orjinalleþtirilecektir
 - usb uhci kod çalýþmalarý (usb / uhci)
 - çekirdek sürücü model çalýþmalarý (görev)
-- ses kartý ile ilgili iþlevler aktif ve çalýþýr hale getirilecek
 - program geliþtirmek için tasarlanan widget'in grafiksel arabirimi geliþtirilecek
 - sayfalama (paging) özelliði çekirdeðe eklenecek
 - tüm aygýt sürücülerinin (device driver) standartlaþmasý

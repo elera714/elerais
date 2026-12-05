@@ -6,7 +6,7 @@
   Dosya Adı: k_gorev.pas
   Dosya İşlevi: görev (program) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 05/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -105,7 +105,7 @@ begin
         GKayit3^.GorevKimlik := G.FKimlik;
         GKayit3^.GorevSayaci := G.FGrvSayac;
         GKayit3^.BellekBasAdresi := G.FBellekBaslAdr;
-        GKayit3^.BellekUz := G.FBellekUz + G.FYiginBellekUz;
+        GKayit3^.BellekUz := G.FToplamBellekUz;
 
         i := 0;
         if(G.FOlayBayraklari > 0) then i := 1;

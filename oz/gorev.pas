@@ -6,7 +6,7 @@
   Dosya Adý: gorev.pas
   Dosya Ýþlevi: görev (program) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 05/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -33,8 +33,8 @@ const
   USTSINIR_OLAY         = 64;
   // program yýðýný (stack) için ayrýlacak bellek (*4K)
   PROGRAM_YIGIN_BELLEK  = TSayi4(5 * 4096);
-  // defter programý için program belleðinde ayrýlacak alan (*4K)
-  DEFTER_BELLEK_U       = TSayi4(10 * 4096);
+  // defter programý için program belleðinde ayrýlacak alan (1MB)
+  DEFTER_BELLEK_U       = TSayi4(1 * 4096 * 4096);
 
 type
   TDosyaTip = (dtBilinmiyor, dtDiger, dtCalistirilabilir, dtSurucu, dtResim, dtBelge);
@@ -53,10 +53,12 @@ type
     FDurum: TGorevDurum;                // görev çalýþma durumu
 
     FBellekBaslAdr: TSayi4;             // görevin yüklendiði bellek baþlangýç adresi
+    FKodBaslAdr: TSayi4;                // görev kodlarýnýn ilk çalýþmaya baþlayacaðý bellek adresi
+
     FBellekUz: TSayi4;                  // görevin kullandýðý bellek uzunluðu (*4K)
     FYiginBellekUz: TSayi4;             // görev yýðýnýnýn bellek uzunluðu (*4K)
-    FKodBasAdresi: TSayi4;              // görev kodlarýnýn ilk çalýþmaya baþlayacaðý bellek adresi
-    FYiginBasAdresi: TSayi4;            // iþlemin yýðýn baþlangýç adresi
+    FIhtiyacBellekUz: TSayi4;           // görev için (defter vb.) ihtiyaç duyulan bellek miktarý (*4K)
+    FToplamBellekUz: TSayi4;            // görevin byte olarak kullandýðý tüm bellek kaynaklar toplamý
 
     FAktifMasaustu: TMasaustu;          // görevin çalýþtýðý aktif masaüstü
     FAktifPencere: TGorselNesne;        // görevin sahip olduðu pencere
@@ -77,8 +79,6 @@ type
 
     // hata ile ilgili deðerlerin yerleþtirileceði deðiþkenler
     FHataKodu: TISayi4;                 // hata kodu
-
-//  FKullanilanBellek: TSayi4;          // görevin byte olarak kullandýðý tüm kaynaklar toplamý (TODO - kodlanacak }
 
     FDosyaAdi,                          // görev dosya adý
     FProgramAdi: string;                // program adý
@@ -116,8 +116,8 @@ type
     property Gorev[ASiraNo: TISayi4]: TGorev read Al write Yaz;
     function GorevOlustur: TGorev;
     function GorevKimligiAl(AGorevAdi: string): TKimlik;
-    procedure SecicileriOlustur(AKimlik, AUzunluk, ABellekBas,
-      AKodBas, AYiginBas: TSayi4);
+    procedure SecicileriOlustur(AKimlik, ABellekBaslAdr, AUzunluk,
+      AKodBasAdresi, AYiginBasAdresi: TSayi4);
     procedure IlkCalismaYigininiOlustur(AKimlik: TSayi4);
     function Calistir(ATamDosyaYolu: string; ASeviyeNo: TSayi4): TGorev;
     procedure OlayEkle(AGorevKimlik: TKimlik; AOlay: TOlay);
@@ -210,10 +210,12 @@ begin
   FDurum := gdIptal;
 
   FBellekBaslAdr := 0;
+  FKodBaslAdr := 0;
+
   FBellekUz := 0;
   FYiginBellekUz := 0;
-  FKodBasAdresi := 0;
-  FYiginBasAdresi := 0;
+  FIhtiyacBellekUz := 0;
+  FToplamBellekUz := 0;
 
   FAktifMasaustu := nil;
   FAktifPencere := nil;
@@ -336,8 +338,8 @@ end;
 {==============================================================================
   3. seviye görev için (uygulama) TSS seçicilerini (selektör) oluþturur
  ==============================================================================}
-procedure TGorevler.SecicileriOlustur(AKimlik, AUzunluk, ABellekBas,
-  AKodBas, AYiginBas: TSayi4);
+procedure TGorevler.SecicileriOlustur(AKimlik, ABellekBaslAdr, AUzunluk,
+  AKodBasAdresi, AYiginBasAdresi: TSayi4);
 var
   G: TGorev;
   SeciciCSSiraNo,
@@ -350,26 +352,26 @@ begin
   Uzunluk := AUzunluk shr 12;
 
   // uygulamanýn TSS, CS, DS seçicilerini belirle, her bir program 3 seçici içerir
-  SeciciCSSiraNo := (G.FKimlik * 3) + 1;
+  SeciciCSSiraNo := (G.FKimlik + 1) * 2;
   SeciciDSSiraNo := SeciciCSSiraNo + 1;
 
   // uygulama için CS selektörünü oluþtur
   // kod seçicisi (CS)
   // Eriþim  : 1 = mevcut, 11 = DPL3, 11 = kod segment, 0 = dallanýlamaz, 1 = okunabilir, 0 = eriþilmedi
   // Esneklik: 1 = gran = 4K çözünürlük, 1 = 32 bit, 0, 1 = bana tahsis edildi, 1111 = uzunluk 16..19 bit
-  GDTRGirdisiEkle(SeciciCSSiraNo, ABellekBas, Uzunluk, %11111010, %11010000);
+  GDTRGirdisiEkle(SeciciCSSiraNo, ABellekBaslAdr, Uzunluk, %11111010, %11010000);
   // uygulama için DS selektörünü oluþtur
   // veri seçicisi (DS)
   // Eriþim  : 1 = mevcut, 11 = DPL3, 10 = veri yazmaç, 0 = artarak büyüyen, 1 = yazýlabilir, 0 = eriþilmedi
   // Esneklik: 1 = gran = 4K çözünürlük, 1 = 32 bit, 0, 1 = bana tahsis edildi, 1111 = uzunluk 16..19 bit
-  GDTRGirdisiEkle(SeciciDSSiraNo, ABellekBas, Uzunluk, %11110010, %11010000);
+  GDTRGirdisiEkle(SeciciDSSiraNo, ABellekBaslAdr, Uzunluk, %11110010, %11010000);
 
   G.FCS := (SeciciCSSiraNo * 8) + 3;
   G.FDS := (SeciciDSSiraNo * 8) + 3;
   G.FSS := (SeciciDSSiraNo * 8) + 3;
-  G.FESP := AYiginBas;
+  G.FEIP := AKodBasAdresi;
+  G.FESP := AYiginBasAdresi;
   G.FEFLAGS := $202;
-  G.FEIP := AKodBas;
 end;
 
 {==============================================================================
@@ -450,7 +452,9 @@ var
   GeciciDosyaBellek,
   DosyaBellek: Isaretci;
   Olay: POlay;
-  i, j, ProgramBellekU: TSayi4;
+  BellekUz, YiginBellekUz,
+  IhtiyacBellekUz, ToplamBellekUz,
+  YiginBaslAdresi, i, j: TSayi4;
   Surucu, Klasor,
   DosyaAdi, IzKayitDosyaAdi,
   TamDosyaYolu, Degiskenler,
@@ -463,15 +467,12 @@ begin
   // dosyayý, sürücü + Klasor + dosya adý parçalarýna ayýr
   DosyaYolunuParcala2(ATamDosyaYolu, Surucu, Klasor, DosyaAdi);
 
-  // dosya adýnýn uzunluðunu al
-  j := Length(DosyaAdi);
-
   { TODO : .c dosyalarý ileride .ç (çalýþtýrýlabilir) olarak deðiþtirilecek. }
 
   // dosya uzantýsýný al
+  j := Length(DosyaAdi);
   i := Pos('.', DosyaAdi);
   if(i > 0) then
-
     DosyaUzanti := Copy(DosyaAdi, i + 1, j - i)
   else DosyaUzanti := '';
 
@@ -516,23 +517,23 @@ begin
       'belleðe yüklenemiyor: (%d)', [DosyaYukleme.Durum]));
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
-
-    //GeciciDosyaBellek := SistemUyariBellekAdresi;
   end;
 
   // program için gereken bellek miktarýnýn *4K olarak hesaplanmasý
-  ProgramBellekU := DosyaYukleme.Uzunluk;
-  ProgramBellekU := ProgramBellekU - 1;
-  ProgramBellekU := ((ProgramBellekU shr 12) + 1) shl 12;
+  BellekUz := DosyaYukleme.Uzunluk - 1;
+  BellekUz := ((BellekUz shr 12) + 1) shl 12;
 
-  { TODO - fazladan 2K bellek ekleniyor. eklenmediðinde SADECE defter.c yazýlýmý hata veriyor }
-  ProgramBellekU := ProgramBellekU + (2 * 4096);
+  // her bir program için gereken yýðýn bellek uzunluðu (*4K)
+  YiginBellekUz := PROGRAM_YIGIN_BELLEK;
 
-  // dosyanýn çalýþtýrýlmasý için bellekte yer rezerv et
-  // defter.c programýna verileri iþlemesi için fazladan 10K yer tahsis et
-  if(DosyaAdi = 'defter.c') then ProgramBellekU := ProgramBellekU + DEFTER_BELLEK_U;
+  // uygulamalarýn verilerini iþleyebilmesi için gerekli bellek uzunluðu
+  IhtiyacBellekUz := 0;
+  if(DosyaAdi = 'defter.c') then IhtiyacBellekUz := DEFTER_BELLEK_U;
 
-  GetMem(DosyaBellek, ProgramBellekU + PROGRAM_YIGIN_BELLEK);
+  // görev için gerekli toplam bellek miktarý
+  ToplamBellekUz := BellekUz + YiginBellekUz + IhtiyacBellekUz;
+
+  GetMem(DosyaBellek, ToplamBellekUz);
   if(DosyaBellek = nil) then
   begin
 
@@ -557,7 +558,7 @@ begin
   begin
 
     BilgiMesajiGoster(bmtBilgi, 'Görev Hatasý', ATamDosyaYolu + ' için görev oluþturulamýyor!');
-    FreeMem(DosyaBellek, ProgramBellekU + PROGRAM_YIGIN_BELLEK);
+    FreeMem(DosyaBellek, ToplamBellekUz);
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
   end;
@@ -587,7 +588,7 @@ begin
   begin
 
     BilgiMesajiGoster(bmtBilgi, 'Bellek Hatasý', 'Olay girdisi için bellek ayrýlamýyor!');
-    FreeMem(DosyaBellek, ProgramBellekU + PROGRAM_YIGIN_BELLEK);
+    FreeMem(DosyaBellek, ToplamBellekUz);
     KritikBolgedenCik(GorevKilit);
     Exit(nil);
   end;
@@ -612,20 +613,20 @@ begin
   G.FCalismaSureSayac := DPL3_SUREMS;
 
   // bellek miktarý
-  G.FBellekUz := ProgramBellekU;
-  G.FYiginBellekUz := PROGRAM_YIGIN_BELLEK;
+  G.FBellekUz := BellekUz;
+  G.FYiginBellekUz := YiginBellekUz;
+  G.FIhtiyacBellekUz := IhtiyacBellekUz;
+  G.FToplamBellekUz := ToplamBellekUz;
 
   // iþlem baþlangýç adresi
-  G.FKodBasAdresi := ELFBaslik^.KodBaslangicAdresi;
+  G.FKodBaslAdr := ELFBaslik^.KodBaslangicAdresi;
 
-  //SISTEM_MESAJ(mtHata, RENK_KIRMIZI, 'A: %x', [G^.KodBaslangicAdresi]);
-
-  // iþlemin yýðýn adresi
-  G.FYiginBasAdresi := (G.FBellekUz + G.FYiginBellekUz) - 64;
+  // görev yýðýn baþlama adresi
+  YiginBaslAdresi := (BellekUz + YiginBellekUz) - 32;
 
   // dosyanýn çalýþtýrýlmasý için seçicileri oluþtur
-  SecicileriOlustur(G.FKimlik, G.FBellekUz + G.FYiginBellekUz, G.FBellekBaslAdr,
-    G.FKodBasAdresi, G.FYiginBasAdresi);
+  SecicileriOlustur(G.FKimlik, G.FBellekBaslAdr, ToplamBellekUz,
+    G.FKodBaslAdr, YiginBaslAdresi);
 
   G.FRing0ESP := (G.FKimlik * GOREV3_ESP_U) + GOREV3_ESP;
 
@@ -643,7 +644,7 @@ begin
   // program bellek baþlangýcýnýn ilk 32 byte'ý çekirdeðin programa
   // bilgi vermesi amacýyla ayrýlmýþtýr.
   PSayi4(DosyaBellek + 00)^ := TSayi4(DosyaBellek);
-  PSayi4(DosyaBellek + 04)^ := G.FBellekUz - DEFTER_BELLEK_U;
+  PSayi4(DosyaBellek + 04)^ := BellekUz + YiginBellekUz;
 
   PSayi4(DosyaBellek + 32)^ := 0;
   p1 := PChar(DosyaBellek + 32 + 4);
@@ -958,7 +959,7 @@ begin
   FreeMem(G.FOlayBellekAdresi, 4096);
 
   // görev için ayrýlan bellek bölgesini serbest býrak
-  FreeMem(Isaretci(G.FBellekBaslAdr), G.FBellekUz + G.FYiginBellekUz);
+  FreeMem(Isaretci(G.FBellekBaslAdr), G.FToplamBellekUz);
 
   // görevi iþlem listesinden çýkart
   Gorev[G.FKimlik] := nil;

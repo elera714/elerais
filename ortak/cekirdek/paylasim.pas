@@ -670,7 +670,7 @@ type
     GorevDurum: TGorevDurum;            // görev durumu
     GorevKimlik: TKimlik;               // görev kimliði - sýra numarasý
     GorevSayaci: TSayi4;                // görevin kaç kez çalýþtýðý
-    BellekBasAdresi: TSayi4;            // görevin yerleþtirildiði bellek adresi
+    BellekBasAdresi: TSayi4;            // görevin yükleneceði bellek adresi
     BellekUz: TSayi4;                   // görev bellek uzunluðu + yýðýn bellek uzunluðu
     OlaySayisi: TSayi4;                 // görev için iþlenmeyi bekleyen olay sayýsý
     DosyaAdi: string;                   // programýn yüklendiði dosya adý

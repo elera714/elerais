@@ -7,7 +7,7 @@
   Dosya İşlevi: çekirdek içerisinde ayrı olarak çalışarak işlem yapacak (process)
     iş birimini (thread) oluşturur
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 05/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -65,8 +65,8 @@ var
   G: TGorev;
   OBellekAdresi: POlay;
   // yazmaçların girdi içerisindeki sıra numaraları
-  SNYazmacCS,
-  SNYazmacDS: TSayi4;
+  SeciciCSSiraNo,
+  SeciciDSSiraNo: TSayi4;
 begin
 
   Result := nil;
@@ -77,20 +77,18 @@ begin
   if not(G = nil) then
   begin
 
-    // uygulamanın TSS, CS, DS seçicilerini belirle, her bir program 3 seçici içerir
-    SNYazmacCS := (G.FKimlik * 3) + 1;
-    SNYazmacDS := SNYazmacCS + 1;
+    // uygulamanın cs, ds seçicilerini belirle, her bir görev için 2 seçici oluşturulur
+    SeciciCSSiraNo := (G.FKimlik + 1) * 2;
+    SeciciDSSiraNo := SeciciCSSiraNo + 1;
 
     // kod seçicisi (CS)
     // Erişim  : 1 = mevcut, 00 = DPL0, 11 = kod yazmaç, 0 = dallanılamaz, 1 = okunabilir, 0 = erişilmedi
     // Esneklik: 1 = gran = 4K çözünürlük, 1 = 32 bit, 0, 1 = bana tahsis edildi, 1111 = uzunluk 16..19 bit
-    //GDTRGirdisiEkle(SNYazmacCS, 0, $FFFFFFFF, %10011010, %11011111);
-    GDTRGirdisiEkle(SNYazmacCS, 0, $FFFFFFFF, %10011010, %11011111);
+    GDTRGirdisiEkle(SeciciCSSiraNo, 0, $FFFFFFFF, %10011010, %11011111);
     // veri seçicisi (DS)
     // Erişim  : 1 = mevcut, 00 = DPL0, 10 = veri yazmaç, 0 = artarak büyüyen, 1 = yazılabilir, 0 = erişilmedi
     // Esneklik: 1 = gran = 4K çözünürlük, 1 = 32 bit, 0, 1 = bana tahsis edildi, 1111 = uzunluk 16..19 bit
-    //GDTRGirdisiEkle(SNYazmacDS, 0, $FFFFFFFF, %10010010, %11011111);
-    GDTRGirdisiEkle(SNYazmacDS, 0, $FFFFFFFF, %10010010, %11011111);
+    GDTRGirdisiEkle(SeciciDSSiraNo, 0, $FFFFFFFF, %10010010, %11011111);
 
     GSistemTSS^.ESP0 := (G.FKimlik * GOREV3_ESP_U) + GOREV3_ESP;
 
@@ -117,17 +115,16 @@ begin
     // bellek miktarı
     G.FBellekUz := $FFFFFFFF;
     G.FYiginBellekUz := YIGIN_MIKTARI;
+    G.FIhtiyacBellekUz := 0;
+    G.FToplamBellekUz := $FFFFFFFF;
 
     // işlem başlangıç adresi
-    G.FKodBasAdresi := TSayi4(@AIslev);
-
-    // işlemin yığın adresi
-    G.FYiginBasAdresi := TSayi4(FYiginAdresi);
+    G.FKodBaslAdr := TSayi4(@AIslev);
 
     G.FRing0ESP := (G.FKimlik * GOREV3_ESP_U) + GOREV3_ESP;
-    G.FCS := SNYazmacCS * 8;
-    G.FDS := SNYazmacDS * 8;
-    G.FSS := SNYazmacDS * 8;
+    G.FCS := SeciciCSSiraNo * 8;
+    G.FDS := SeciciDSSiraNo * 8;
+    G.FSS := SeciciDSSiraNo * 8;
     G.FESP := AYiginDegeri;
     G.FEFLAGS := $202;
     G.FEIP := TSayi4(AIslev);

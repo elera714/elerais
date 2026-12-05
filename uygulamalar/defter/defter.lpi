@@ -37,7 +37,6 @@
       <Unit0>
         <Filename Value="defter.lpr"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <CursorPos X="30" Y="14"/>
         <UsageCount Value="328"/>
         <Loaded Value="True"/>
@@ -262,9 +261,10 @@
       <Unit36>
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="72"/>
-        <CursorPos X="46" Y="14"/>
+        <TopLine Value="141"/>
+        <CursorPos X="19" Y="172"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit36>
@@ -293,7 +293,7 @@
         <UsageCount Value="10"/>
       </Unit40>
     </Units>
-    <JumpHistory Count="15" HistoryIndex="14">
+    <JumpHistory Count="18" HistoryIndex="17">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="152" Column="38" TopLine="135"/>
@@ -352,8 +352,19 @@
       </Position14>
       <Position15>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="14" Column="46" TopLine="72"/>
+        <Caret Line="172" Column="19" TopLine="156"/>
       </Position15>
+      <Position16>
+        <Filename Value="anasayfafrm.pas"/>
+      </Position16>
+      <Position17>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="44" Column="14" TopLine="13"/>
+      </Position17>
+      <Position18>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="92" Column="37" TopLine="76"/>
+      </Position18>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>
