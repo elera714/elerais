@@ -6,7 +6,7 @@
   Dosya Adý: k_depolama.pas
   Dosya Ýþlevi: depolama aygýt kesme çaðrýlarýný yönetir
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}

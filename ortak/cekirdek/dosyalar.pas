@@ -706,7 +706,7 @@ var
   DosyaKimlik: TKimlik;
   HataKodu: TISayi4;
 begin
-
+                                                          Exit;
   AssignFile(DosyaKimlik, ADosyaAdi);
 
   if(AYeniDosyaOlustur) then

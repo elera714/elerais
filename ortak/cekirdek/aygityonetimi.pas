@@ -6,7 +6,7 @@
   Dosya Adý: aygityonetimi.pas
   Dosya Ýþlevi: aygýt (device) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 31/10/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -42,8 +42,6 @@ type
   TAygitlar = class
   private
     FAktifEthernet: TEthernet;
-
-
     FToplamAygit: TSayi4;
     FToplamAgAygitSayisi: TSayi4;
     FAgAygitListesi: array[0..USTSINIR_AYGIT - 1] of TAgAygiti;
@@ -69,9 +67,7 @@ var
 
 implementation
 
-uses vbox;
-
-{ TTemelDonanim }
+uses src_sata, vbox, sistemmesaj;
 
 constructor TAygitlar.Create;
 var
@@ -135,16 +131,26 @@ begin
 
     AygitTipi := (P.FSinifKod shr 16) and $FFFF;
 
-    // sistem tarafýndan tanýmlanan aygýtlarý yükle
+    // sistem tarafýndan tanýmlanan ethernet aygýtlarýný yükle
     if(AygitTipi = PCIAYGIT_AG_ETHERNET) then
+    begin
 
-      EthernetAygitiEkle(P)
-
+      EthernetAygitiEkle(P);
+    end
     // virtualbox sanal sürücüyü yükle
     else if(AygitTipi = PCIAYGIT_CEVREBIRIM_DIGER) then
+    begin
 
       if(P.FSaticiKimlik = $80EE) and (P.FAygitKimlik = $CAFE) then
-        GVirtualBox := TVirtualBox.Create(P);
+        GVirtualBox := TVirtualBox.Create(P)
+    end
+    // ahci sata süeücüsünü yükle
+    else if(AygitTipi = PCIAYGIT_DEPOLAMA) then
+    begin
+
+      if(P.FSaticiKimlik = $8086) and (P.FAygitKimlik = $2829) then
+        GAHCI := TAHCI.Create(P);
+    end;
   end;
 end;
 

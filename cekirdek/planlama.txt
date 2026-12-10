@@ -12,7 +12,6 @@
 - tüm aygýt sürücülerinin (device driver) standartlaþmasý
 - ELF biçimindeki dosyalar hakkýnda bilgi veren bir program yazýlacak
 - dosya biçim bilgileri alýnarak program için gereken bellek belirlenecek
-- cdrom desteði eklenecek
 - sistem imajýnýn iso formatýnda oluþturulmasý saðlanacak
 - kum saati fare iþlevi dýþarý taþma problemi giderilecek
 - deðiþik geniþliðe sahip font tip(ler)i tanýmlanacak

@@ -110,7 +110,7 @@ begin
         i := 0;
         if(G.FOlayBayraklari > 0) then i := 1;
 
-        GKayit3^.OlaySayisi := G.FOlaySayisi + i;
+        GKayit3^.OlaySayisi := (G.FOlayYazmaImlec - G.FOlayOkumaImlec) and (USTSINIR_OLAY - 1) + i;
         GKayit3^.DosyaAdi := G.FDosyaAdi;
 
         Result := HATA_YOK;

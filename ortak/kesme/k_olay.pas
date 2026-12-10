@@ -6,7 +6,7 @@
   Dosya Adý: k_olay.pas
   Dosya Ýþlevi: olay (event) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 05/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -49,7 +49,7 @@ begin
 
       // FOlayBayraklari'nda kaç olay olursa olsun tek bir olay olarak deðerlendiriliyor
       if(G.FOlayBayraklari > 0) then Result := 1;
-      Result := Result + G.FOlaySayisi;
+      Result := Result + (G.FOlayYazmaImlec - G.FOlayOkumaImlec) and (USTSINIR_OLAY - 1);
     end;
   end
 
@@ -83,7 +83,7 @@ begin
           // FOlayBayraklari'nda kaç olay olursa olsun tek bir olay olarak deðerlendiriliyor
           if(G.FOlayBayraklari > 0) then Result := 1;
 
-          Result := Result + G.FOlaySayisi;
+          Result := Result + (G.FOlayYazmaImlec - G.FOlayOkumaImlec) and (USTSINIR_OLAY - 1);
         end;
       end
       else if(GGorevler.OlayAl(G.FKimlik, O)) then
@@ -96,7 +96,7 @@ begin
         O2^.Deger1 := O.Deger1;
         O2^.Deger2 := O.Deger2;
 
-        Result := G.FOlaySayisi;
+        Result := (G.FOlayYazmaImlec - G.FOlayOkumaImlec) and (USTSINIR_OLAY - 1);
       end;
     end
     else

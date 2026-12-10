@@ -6,7 +6,7 @@
   Dosya Adý: src_ide.pas
   Dosya Ýþlevi: ide aygýt sürücüsü
 
-  Güncelleme Tarihi: 01/12/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -821,10 +821,10 @@ begin
           FD.FYaz := @TIDEAygiti(FD).ATAPIYaz;
 
           { TODO - aþaðýdaki deðerler iþlevin çalýþabilmesi için geçicidir }
-          FD.FSilindirSayisi := $FFFFFFFF; //Bellek.SilindirSayisi;
-          FD.FKafaSayisi := $FFFFFFFF; //Bellek.KafaSayisi;
-          FD.FIzBasinaSektorSayisi := $FFFFFFFF; //Bellek.IzBasinaSektor;
-          FD.FToplamSektorSayisi := $FFFFFFFF; //Bellek.SilindirSayisi * Bellek.KafaSayisi * Bellek.IzBasinaSektor;
+          FD.FSilindirSayisi := $1000; //Bellek.SilindirSayisi;
+          FD.FKafaSayisi := $1000; //Bellek.KafaSayisi;
+          FD.FIzBasinaSektorSayisi := $1000; //Bellek.IzBasinaSektor;
+          FD.FToplamSektorSayisi := $1000; //Bellek.SilindirSayisi * Bellek.KafaSayisi * Bellek.IzBasinaSektor;
         end;
 
         // kesmeyi aktifleþtir

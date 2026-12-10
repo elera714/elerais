@@ -6,7 +6,7 @@
   Dosya Adı: pci.pas
   Dosya İşlevi: pci yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 21/08/2026
+  Güncelleme Tarihi: 09/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -18,6 +18,7 @@ uses paylasim;
 
 const
   // aygıt tipleri
+  PCIAYGIT_DEPOLAMA               = $0106;    // ahci + sata için eklendi
   PCIAYGIT_AG_ETHERNET            = $0200;
   PCIAYGIT_CEVREBIRIM_DIGER       = $0880;
 

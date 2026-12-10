@@ -34,10 +34,15 @@ English:
   - 16, 24, 32 bit VESA 2.0 grafik yönetimi
   - 27 Adet Hiyerarşik Yapıya Sahip Görsel Nesne Desteği
   - 3 Adet Pencere Giysi (skin) Desteği
-- **Donanım:**
+- **Depolama:**
   - Floppy
   - IDE Disk
+  - AHCI SATA Disk
+  - CDROM
+- **Donanım:**
   - PCNet32 Ağ Aygıtı
+- **Ses:**  
+  - Sound Blaster 16
 - **Ağ Protokolleri:**
   - TCP-IP6/4
   - UDP
@@ -93,9 +98,8 @@ English:
 
 ![Defter](defter.png)
 
-![Takvim](takvim.png)
+![Depolama](depolama.png)
 
-![Kopyala](kopyala.png)
 
 ## Tanıtım Videosu
 

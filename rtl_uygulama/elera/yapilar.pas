@@ -203,24 +203,24 @@ type
     IOMap: TSayi2;
   end;    // 104 byte
 
-const
-  SURUCUTIP_DISKET  = Byte(1);
-  SURUCUTIP_DISK    = Byte(2);
+type
+  TFDAygitTipi = (fdaBelirsiz, fdaDisket, fdaDisk, fdaCDROM, fdaSATA);
 
 const   // DST = dosya sistem tipi (FAT)
-  DST_BELIRSIZ      = Byte($00);
-  DST_FAT12         = Byte($01);
-  DST_FAT16         = Byte($04);
-  DST_FAT32         = Byte($0B);
-  DST_FAT32LBA      = Byte($0C);
-  DST_ELR1          = Byte($40);
+  DST_BELIRSIZ      = TSayi1($00);
+  DST_FAT12         = TSayi1($01);
+  DST_FAT16_1       = TSayi1($04);    // < 16MB
+  DST_FAT16_2       = TSayi1($06);    // > 16MB
+  DST_FAT32         = TSayi1($0B);
+  DST_FAT32LBA      = TSayi1($0C);
+  DST_ELR1          = TSayi1($40);
 
-// fiziksel depolama aygıt yapısı - program için
+// fiziksel depolama nesnesi - program için
 type
   PFDNesne3 = ^TFDNesne3;
   TFDNesne3 = packed record
     Kimlik: TKimlik;
-    SurucuTipi: TSayi4;
+    AygitTipi: TFDAygitTipi;
     AygitAdi: string[16];
     KafaSayisi: TSayi4;
     SilindirSayisi: TSayi4;
@@ -228,17 +228,17 @@ type
     ToplamSektorSayisi: TSayi4;
   end;
   
-// mantıksal depolama aygıt yapısı - program için
+// mantıksal depolama nesnesi - program için
 type
   PMDNesne3 = ^TMDNesne3;
   TMDNesne3 = packed record
     Kimlik: TKimlik;
-    SurucuTipi: TSayi4;         
+    AygitTipi: TFDAygitTipi;
     AygitAdi: string[16];
-    DST: TSayi4;              
+    DST: TSayi4;                      // dosya sistem tipi
     BolumIlkSektor: TSayi4;
     BolumToplamSektor: TSayi4
-  end;  
+  end;
 
 type
   PMACAdres = ^TMACAdres;

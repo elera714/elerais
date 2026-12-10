@@ -19,6 +19,8 @@ type
     procedure BellekAdresiniYaz(ABellekAdresi: TSayi4);
     procedure BellekIcerigini16TabanliYaz;
     procedure BellekIceriginiKarakterOlarakYaz;
+    procedure AyarDosyasiniKaydet;
+    procedure AyarDosyasiniOku;
   public
     procedure Olustur;
     procedure Goster;
@@ -32,29 +34,30 @@ implementation
 
 const
   PencereAdi: string = 'Bellek Ýçerik Görüntüleyici';
-  ONDEGERBELLEKADRESI = $10000;
 
 var
   ToplamRAMBlok, AyrilmisRAMBlok,
   KullanilanRAMBlok, BosRAMBlok,
   BlokUzunlugu, ToplamRAMUzunlugu,
-  MevcutBellekAdresi: TSayi4;
+  GoruntulenenBA: TSayi4;           // görüntülenen bellek adresi
   Veriler: array[0..1023] of TSayi1;
   s: string;
 
 procedure TfrmAnaSayfa.Olustur;
 begin
 
+  AyarDosyasiniOku;
+
   FPencere.Olustur(-1, 5, 5, 615, 400, ptBoyutlanabilir, PencereAdi, RENK_BEYAZ);
   if(FPencere.Kimlik < 0) then FGorev.Sonlandir(-1);
 
   FDurumCubugu.Olustur(FPencere.Kimlik, 0, 0, 100, 20, 'Bellek Adresi: ' +
-    HexToStr(ONDEGERBELLEKADRESI, True, 8));
+    HexToStr(GoruntulenenBA, True, 8));
   FDurumCubugu.Goster;
 
   FPencere.Tuval.YaziYaz(0, 8, 'Adres[16lý]:');
 
-  FAdres.Olustur(FPencere.Kimlik, 110, 4, 120, 22, HexToStr(ONDEGERBELLEKADRESI,
+  FAdres.Olustur(FPencere.Kimlik, 110, 4, 120, 22, HexToStr(GoruntulenenBA,
     False, 8));
   FAdres.SadeceRakam := True;
   FAdres.Goster;
@@ -72,8 +75,6 @@ begin
     @BosRAMBlok, @BlokUzunlugu);
 
   ToplamRAMUzunlugu := ToplamRAMBlok * BlokUzunlugu;
-
-  MevcutBellekAdresi := ONDEGERBELLEKADRESI;
 end;
 
 procedure TfrmAnaSayfa.Goster;
@@ -81,7 +82,7 @@ begin
 
   FPencere.Gorunum := True;
 
-  FGenel.BellekIcerikOku(Isaretci(MevcutBellekAdresi), @Veriler[0], 512);
+  FGenel.BellekIcerikOku(Isaretci(GoruntulenenBA), @Veriler[0], 512);
 end;
 
 function TfrmAnaSayfa.OlaylariIsle(AOlay: TOlay): TISayi4;
@@ -90,6 +91,8 @@ begin
   // çekirdek tarafýndan gönderilen programýn kendisini sonlandýrma talimatý
   if(AOlay.Olay = CO_SONLANDIR) then
   begin
+
+    AyarDosyasiniKaydet;
 
     FGorev.Sonlandir(-1);
   end
@@ -100,12 +103,12 @@ begin
     begin
 
       s := FAdres.IcerikAl;
-      MevcutBellekAdresi := StrToHex(s);
+      GoruntulenenBA := StrToHex(s);
 
       FDurumCubugu.DurumYazisiDegistir('Bellek Adresi: ' +
-        HexToStr(MevcutBellekAdresi, True, 8));
+        HexToStr(GoruntulenenBA, True, 8));
 
-      FGenel.BellekIcerikOku(Isaretci(MevcutBellekAdresi), @Veriler[0], 512);
+      FGenel.BellekIcerikOku(Isaretci(GoruntulenenBA), @Veriler[0], 512);
 
       FPencere.Ciz;
     end;
@@ -116,22 +119,22 @@ begin
     if(AOlay.Kimlik = FArtir.Kimlik) then
     begin
 
-      if(MevcutBellekAdresi + 512 > ToplamRAMUzunlugu) then
-        MevcutBellekAdresi := ToplamRAMUzunlugu - 512
-      else MevcutBellekAdresi := MevcutBellekAdresi + 512;
+      if(GoruntulenenBA + 512 > ToplamRAMUzunlugu) then
+        GoruntulenenBA := ToplamRAMUzunlugu - 512
+      else GoruntulenenBA := GoruntulenenBA + 512;
     end
     else if(AOlay.Kimlik = dugAzalt.Kimlik) then
     begin
 
-      if(MevcutBellekAdresi - 512 < 0) then
-        MevcutBellekAdresi := 0
-      else MevcutBellekAdresi := MevcutBellekAdresi - 512;
+      if(GoruntulenenBA - 512 < 0) then
+        GoruntulenenBA := 0
+      else GoruntulenenBA := GoruntulenenBA - 512;
     end;
 
     FDurumCubugu.DurumYazisiDegistir('Bellek Adresi: ' +
-      HexToStr(MevcutBellekAdresi, True, 8));
+      HexToStr(GoruntulenenBA, True, 8));
 
-    FGenel.BellekIcerikOku(Isaretci(MevcutBellekAdresi), @Veriler[0], 512);
+    FGenel.BellekIcerikOku(Isaretci(GoruntulenenBA), @Veriler[0], 512);
 
     FPencere.Ciz;
   end
@@ -141,7 +144,7 @@ begin
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
     FPencere.Tuval.YaziYaz(0, 7, 'Adres[16lý]:');
 
-    BellekAdresiniYaz(MevcutBellekAdresi);
+    BellekAdresiniYaz(GoruntulenenBA);
     BellekIcerigini16TabanliYaz;
     BellekIceriginiKarakterOlarakYaz;
   end;
@@ -215,6 +218,91 @@ begin
       FPencere.Tuval.HarfYaz((Sol + 59) * 8, (Ust * 16) + 32, Deger);
     end;
   end;
+end;
+
+// program ayarlarýný dosyaya kaydeder
+procedure TfrmAnaSayfa.AyarDosyasiniKaydet;
+var
+  DosyaKimlik: TKimlik;
+begin
+
+  // FGenel._AssignFile(DosyaKimlik, 'disk2:\ayarlar\bellkgor.ayar'); olarak deðiþecek
+  FGenel._AssignFile(DosyaKimlik, 'disk2:\bellkgor.ayar');
+  FGenel._ReWrite(DosyaKimlik);
+  if(FGenel._IOResult = 0) then
+  begin
+
+    FGenel._Write(DosyaKimlik, 'bellekadres=' + IntToStr(GoruntulenenBA));
+  end;
+
+  FGenel._CloseFile(DosyaKimlik);
+end;
+
+// program ayarlarýný dosyadan okur
+procedure TfrmAnaSayfa.AyarDosyasiniOku;
+var
+  DosyaKimlik: TKimlik;
+  DosyaBellek: array[0..511] of Char;
+  DosyaIcerik, s,
+  Ozellik, Deger: string;
+  i: TSayi4;
+  Devam: Boolean;
+begin
+
+  // FGenel._AssignFile(DosyaKimlik, 'disk2:\ayarlar\bellkgor.ayar'); olarak deðiþecek
+  FGenel._AssignFile(DosyaKimlik, 'disk2:\bellkgor.ayar');
+  FGenel._Reset(DosyaKimlik);
+
+  if(FGenel._IOResult = 0) then
+  begin
+
+    FGenel._Read(DosyaKimlik, @DosyaBellek);
+
+    DosyaIcerik := PChar(@DosyaBellek[0]);
+
+    Devam := True;
+    while Devam do
+    begin
+
+      i := Pos(#10, DosyaIcerik);
+      if(i > 0) then
+      begin
+
+        s := Copy(DosyaIcerik, 1, i - 2);
+        Delete(DosyaIcerik, 1, i);
+      end
+      else
+      begin
+
+        s := DosyaIcerik;
+        Devam := False;
+      end;
+
+      if(Length(s) > 0) then
+      begin
+
+        i := Pos('=', s);
+        if(i > 0) then
+        begin
+
+          Ozellik := Copy(s, 1, i - 1);
+          Deger := Copy(s, i + 1, Length(s) - i);
+
+          case Ozellik of
+            'bellekadres': GoruntulenenBA := StrToInt(Deger);
+          end;
+        end;
+      end;
+    end;
+  end
+  else
+  begin
+
+    // öndeðer atamalarý
+    GoruntulenenBA := $10000;
+  end;
+
+  FGenel._CloseFile(DosyaKimlik);
 end;
 
 end.

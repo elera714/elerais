@@ -97,7 +97,6 @@ begin
 
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Að aygýtlarý yükleniyor...', []);
   GAygitlar := TAygitlar.Create;
-  GAygitlar.Yukle;
   GAygitlar.AgAygitlariniYukle;
 
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ ACPI donanýmý yükleniyor...', []);
@@ -115,6 +114,9 @@ begin
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Fiziksel depolama aygýtlarý yükleniyor...', []);
   GFizikselDepolama := TFizikselDepolama.Create;
   GFizikselDepolama.Yukle;
+
+  //
+  GAygitlar.Yukle;
 
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Mantýksal depolama aygýtlarý oluþturuluyor...', []);
   GMantiksalDepolama := TMantiksalDepolama.Create;

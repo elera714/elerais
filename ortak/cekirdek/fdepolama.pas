@@ -6,7 +6,7 @@
   Dosya Adý: fdepolama.pas
   Dosya Ýþlevi: fiziksel depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 20/11/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -65,7 +65,7 @@ var
 
 implementation
 
-uses src_disket, src_ide, sysutils;
+uses src_disket, src_ide, sysutils, src_sata, sistemmesaj;
 
 {==============================================================================
   fiziksel depolama nesne yükleme iþlevlerini gerçekleþtirir
@@ -85,7 +85,7 @@ begin
   for i := 0 to USTSINIR_FD - 1 do Aygit[i] := nil;
 
   // fiziksel sürücü sýra no deðiþkenlerini sýfýrla
-  for AygitTipi := fdaDisket to fdaCDROM do
+  for AygitTipi := fdaDisket to fdaSATA do
   begin
 
     for i := 1 to 12 do GSurucuListeleri[AygitTipi][i] := 0;
@@ -127,6 +127,7 @@ end;
 function TFizikselDepolama.AygitOlustur(AAygitTipi: TFDAygitTipi): TFDAygiti;
 var
   FD: TFDAygiti;
+  SATAAygiti: TSATAAygiti;
   IDEAygiti: TIDEAygiti;
   Disket: TDisket;
   AygitNo, i: TSayi4;
@@ -177,6 +178,13 @@ begin
         Aygit[i] := IDEAygiti;
         FD := IDEAygiti;
       end
+      else if(AAygitTipi = fdaSATA) then
+      begin
+
+        SATAAygiti := TSATAAygiti.Create;
+        Aygit[i] := SATAAygiti;
+        FD := SATAAygiti;
+      end
       else
       begin
 
@@ -189,10 +197,11 @@ begin
       FD.AygitTipi := AAygitTipi;
 
       // fda = fiziksel depolama aygýt adý
-      case AAygitTipi of
+      case FD.AygitTipi of
         fdaDisket : FD.FAygitAdi := 'disket' + IntToStr(AygitNo);
         fdaDisk   : FD.FAygitAdi := 'disk' + IntToStr(AygitNo);
         fdaCDROM  : FD.FAygitAdi := 'cdrom' + IntToStr(AygitNo);
+        fdaSATA   : FD.FAygitAdi := 'sata' + IntToStr(AygitNo);
       end;
 
       // fiziksel sürücü sayýsýný artýr

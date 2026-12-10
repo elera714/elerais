@@ -6,7 +6,7 @@
   Dosya Adý: gorev.pas
   Dosya Ýþlevi: görev (program) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 05/12/2026
+  Güncelleme Tarihi: 07/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -68,8 +68,10 @@ type
     FCalismaSureMS,                     // görevin çalýþacaðý süre (irq0 tick sayýsý)
     FCalismaSureSayac: TSayi4;          // görevin çalýþacaðý sürenin sayaç deðeri
 
+    // bilgi: olaylar hýzlýlýk amacýyla döngüsel okuma / yazma yapmaktadýr
     FOlayBellekAdresi: POlay;           // göreve ait olaylarýn yerleþtirileceði bellek bölgesi
-    FOlaySayisi: TSayi4;                // görev olay sayýsý
+    FOlayYazmaImlec,                    // olay okuma imleci
+    FOlayOkumaImlec: TSayi4;            // görev yazma imleci
 
     // göreve baðlý pencere için toplam 32 olay için bayrak deðerleri
     // 0. bit CO_CIZIM bayraðý -> göreve baðlý pencere çizildiðinde aktifleþtirilen bayrak
@@ -121,7 +123,6 @@ type
     procedure IlkCalismaYigininiOlustur(AKimlik: TSayi4);
     function Calistir(ATamDosyaYolu: string; ASeviyeNo: TSayi4): TGorev;
     procedure OlayEkle(AGorevKimlik: TKimlik; AOlay: TOlay);
-    procedure OlaySayisiYaz(AGorevKimlik: TKimlik; AOlaySayisi: TSayi4);
     function OlayAl(AKimlik: TSayi4; var AOlay: TOlay): Boolean;
     function GorevBul(AGorevKimlik: TKimlik): TGorev;
     function GorevAl(AGorevKimlik: TKimlik = -1): TGorev;
@@ -172,13 +173,14 @@ const
     ('Hata No: 15 - Tanýmlanmamýþ'));
 
 const
-  ILISKILI_UYGULAMA_SAYISI = 15;
+  ILISKILI_UYGULAMA_SAYISI = 16;
   IliskiliUygulamaListesi: array[0..ILISKILI_UYGULAMA_SAYISI - 1] of TDosyaIliskisi = (
     (Uzanti: 'c';    Uygulama: '';             DosyaTip: dtCalistirilabilir),
 
     (Uzanti: 's';    Uygulama: '';             DosyaTip: dtSurucu),
 
     (Uzanti: 'asm';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+    (Uzanti: 'ayar';  Uygulama: 'defter.c';     DosyaTip: dtBelge),
     (Uzanti: 'bat';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
     (Uzanti: 'inc';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
     (Uzanti: 'ini';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
@@ -226,7 +228,9 @@ begin
   FCalismaSureSayac := 0;
 
   FOlayBellekAdresi := nil;
-  FOlaySayisi := 0;
+  FOlayYazmaImlec := 0;
+  FOlayOkumaImlec := 0;
+
   FOlayBayraklari := 0;
 
   FDosyaSonIslemDurum := HATA_YOK;
@@ -595,9 +599,8 @@ begin
 
   // iþlemin olay bellek bölgesini ata
   G.FOlayBellekAdresi := Olay;
-
-  // görev olay sayacýný sýfýrla
-  G.FOlaySayisi := 0;
+  G.FOlayYazmaImlec := 0;
+  G.FOlayOkumaImlec := 0;
 
   // görev çalýþma seviye numarasý - öncelik derecesi
   G.FSeviyeNo := ASeviyeNo;
@@ -693,6 +696,7 @@ procedure TGorevler.OlayEkle(AGorevKimlik: TKimlik; AOlay: TOlay);
 var
   G: TGorev;
   Olay: POlay;
+  YeniOYI: TSayi4;
 begin
 
   //while KritikBolgeyeGir(OlayKilit) = False do;
@@ -717,39 +721,30 @@ begin
     end
 
     // olay belleði dolu deðilse olayý kaydet
-    else if(G.FOlaySayisi < USTSINIR_OLAY) then
+    else
     begin
 
-      // iþlemin olay belleðine konumlan
-      Olay := G.FOlayBellekAdresi;
-      Inc(Olay, G.FOlaySayisi);
+      // bilgi: döngüsel kayýt iþleminde yazma iþlemi okuma iþlemine yetiþmemelidir
+      YeniOYI := (G.FOlayYazmaImlec + 1) and (USTSINIR_OLAY - 1);
+      if(YeniOYI <> G.FOlayOkumaImlec) then
+      begin
 
-      // olayý iþlem belleðine kaydet
-      Olay^.Kimlik := AOlay.Kimlik;
-      Olay^.Olay := AOlay.Olay;
-      Olay^.Deger1 := AOlay.Deger1;
-      Olay^.Deger2 := AOlay.Deger2;
+          // iþlemin olay belleðine konumlan
+        Olay := G.FOlayBellekAdresi;
+        Inc(Olay, G.FOlayYazmaImlec);
 
-      // görevin olay sayacýný artýr
-      G.FOlaySayisi := G.FOlaySayisi + 1;
+        // olayý iþlem belleðine kaydet
+        Olay^.Kimlik := AOlay.Kimlik;
+        Olay^.Olay := AOlay.Olay;
+        Olay^.Deger1 := AOlay.Deger1;
+        Olay^.Deger2 := AOlay.Deger2;
+
+        G.FOlayYazmaImlec := YeniOYI;
+      end;
     end;
   end;
 
   //KritikBolgedenCik(OlayKilit);
-end;
-
-{==============================================================================
-  görevin olay sayýsýný belirler
- ==============================================================================}
-procedure TGorevler.OlaySayisiYaz(AGorevKimlik: TKimlik; AOlaySayisi: TSayi4);
-var
-  G: TGorev;
-begin
-
-  G := Gorev[AGorevKimlik];
-  if(G = nil) then Exit;
-
-  if(G.FOlaySayisi <> AOlaySayisi) then G.FOlaySayisi := AOlaySayisi;
 end;
 
 {==============================================================================
@@ -759,8 +754,8 @@ end;
 function TGorevler.OlayAl(AKimlik: TSayi4; var AOlay: TOlay): Boolean;
 var
   G: TGorev;
-  Olay1, Olay2: POlay;
-  i: TSayi4;
+  Olay: POlay;
+  OlaySayisi: TSayi4;
 begin
 
 //  while KritikBolgeyeGir(OlayKilit) = False do;
@@ -776,10 +771,10 @@ begin
     Exit;
   end;
 
-  i := G.FOlaySayisi;
+  OlaySayisi := (G.FOlayYazmaImlec - G.FOlayOkumaImlec) and (USTSINIR_OLAY - 1);
 
   // görev için oluþturulan olay yoksa çýk
-  if(i = 0) then
+  if(OlaySayisi = 0) then
   begin
 
 //    KritikBolgedenCik(OlayKilit);
@@ -790,35 +785,17 @@ begin
   Result := True;
 
   // görevin olay belleðine konumlan
-  Olay1 := G.FOlayBellekAdresi;
+  Olay := G.FOlayBellekAdresi;
+  Inc(Olay, G.FOlayOkumaImlec);
 
   // olaylarý hedef alana kopyala
-  AOlay.Olay := Olay1^.Olay;
-  AOlay.Kimlik := Olay1^.Kimlik;
-  AOlay.Deger1 := Olay1^.Deger1;
-  AOlay.Deger2 := Olay1^.Deger2;
+  AOlay.Olay := Olay^.Olay;
+  AOlay.Kimlik := Olay^.Kimlik;
+  AOlay.Deger1 := Olay^.Deger1;
+  AOlay.Deger2 := Olay^.Deger2;
 
-  Dec(i);
-
-  // tek bir olay var ise olay belleðini güncellemeye gerek yok
-  if(i = 0) then
-  begin
-
-    // olay sayacýný azalt
-    G.FOlaySayisi := i;
-
-//    KritikBolgedenCik(OlayKilit);
-    Exit;
-  end;
-
-  // olayý görevin olay belleðinden sil
-  Olay2 := Olay1;
-  Inc(Olay2);
-
-  Move(Olay2^, Olay1^, SizeOf(TOlay) * i);
-
-  // olay sayacýný azalt
-  G.FOlaySayisi := i;
+  // okuma imlecini 1 artýr
+  G.FOlayOkumaImlec := (G.FOlayOkumaImlec + 1) and (USTSINIR_OLAY - 1);
 
 //  KritikBolgedenCik(OlayKilit);
 end;

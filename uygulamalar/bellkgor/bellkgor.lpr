@@ -6,7 +6,7 @@
   Program Adý: bellkgor.lpr
   Program Ýþlevi: bellek içerik görüntüleme programý
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 07/12/2026
 
  ==============================================================================}
 {$mode objfpc}

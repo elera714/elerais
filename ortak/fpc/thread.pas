@@ -96,8 +96,9 @@ begin
     GetMem(OBellekAdresi, 4096);
     G.FOlayBellekAdresi := OBellekAdresi;
 
-    // görev olay sayacını sıfırla
-    G.FOlaySayisi := 0;
+    // görev olay imleçlerini sıfırla
+    G.FOlayYazmaImlec := 0;
+    G.FOlayOkumaImlec := 0;
 
     // görev çalışma seviye numarası - öncelik derecesi
     G.FSeviyeNo := ASeviyeNo;

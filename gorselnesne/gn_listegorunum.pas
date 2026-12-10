@@ -6,7 +6,7 @@
   Dosya Adı: gn_listegorunum.pas
   Dosya İşlevi: liste görünüm (TListView) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 05/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -352,6 +352,10 @@ begin
 
   // liste görünüm nesnesinde görüntülenecek eleman sayısı
   FGorunenElemanSayisi := ((FCizimAlani.Alt - FCizimAlani.Ust) - 24) div 21;
+
+  // yukarıdaki bölme işleminde kalan varsa eleman sayısını 1 artır
+  if((((FCizimAlani.Alt - FCizimAlani.Ust) - 24) mod 21) > 0) then
+    Inc(FGorunenElemanSayisi);
 
   // liste görünüm kutusunda görüntülenecek eleman sayısının belirlenmesi
   if(FDegerler.ElemanSayisi > FGorunenElemanSayisi) then

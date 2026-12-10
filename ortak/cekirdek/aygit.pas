@@ -6,7 +6,7 @@
   Dosya Adı: aygit.pas
   Dosya İşlevi: sistemde mevcut tüm aygıtların temel sınıflarını içerir
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -17,7 +17,7 @@ interface
 uses pci, paylasim;
 
 type
-  TFDAygitTipi = (fdaBelirsiz, fdaDisket, fdaDisk, fdaCDROM);
+  TFDAygitTipi = (fdaBelirsiz, fdaDisket, fdaDisk, fdaCDROM, fdaSATA);
 
 type
   { bilgi: sistemde mevcut tüm aygıtların türeyeceği temel sınıf }

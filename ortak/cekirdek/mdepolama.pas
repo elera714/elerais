@@ -6,7 +6,7 @@
   Dosya Adý: mdepolama.pas
   Dosya Ýþlevi: mantýksal depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 10/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -306,7 +306,7 @@ begin
         end
 
         // aygýt disk sürücüsü ise ...
-        else if(FD.AygitTipi = fdaDisk) then
+        else if(FD.AygitTipi = fdaDisk) or (FD.AygitTipi = fdaSATA) then
         begin
 
           // diskin ilk sektörünü (MBR) oku

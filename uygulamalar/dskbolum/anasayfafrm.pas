@@ -138,10 +138,14 @@ begin
   // sürücü tipi
   FPencere.Tuval.KalemRengi := RENK_KIRMIZI;
   FPencere.Tuval.YaziYaz(0, 3 * 16, 'Sürücü Tipi   :');
-  if(MD^.SurucuTipi = SURUCUTIP_DISKET) then
+  if(MD^.AygitTipi = fdaDisket) then
     FPencere.Tuval.YaziYaz(16 * 8, 3 * 16, 'Disket Sürücüsü')
-  else if(MD^.SurucuTipi = SURUCUTIP_DISK) then
+  else if(MD^.AygitTipi = fdaDisk) then
     FPencere.Tuval.YaziYaz(16 * 8, 3 * 16, 'Disk Sürücüsü')
+  else if(MD^.AygitTipi = fdaSATA) then
+    FPencere.Tuval.YaziYaz(16 * 8, 3 * 16, 'SATA Sürücüsü')
+  else if(MD^.AygitTipi = fdaCDROM) then
+    FPencere.Tuval.YaziYaz(16 * 8, 3 * 16, 'CDROM')
   else FPencere.Tuval.YaziYaz(16 * 8, 3 * 16, 'Bilinmeyen Sürücü Tipi');
 
   // sürücü dosya sistemi
@@ -151,12 +155,14 @@ begin
     FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'ELR-1')
   else if(MD^.DST = DST_FAT12) then
     FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT12')
-  else if(MD^.DST = DST_FAT16) then
-    FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT16')
+  else if(MD^.DST = DST_FAT16_1) then
+    FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT16_1')
+  else if(MD^.DST = DST_FAT16_2) then
+    FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT16_2')
   else if(MD^.DST = DST_FAT32) then
     FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT32')
   else if(MD^.DST = DST_FAT32LBA) then
-    FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT32+LBA')
+    FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'FAT32 LBA')
   else FPencere.Tuval.YaziYaz(16 * 8, 4 * 16, 'Bilinmeyen Dosya Sistemi');
 
   // ilk sektör

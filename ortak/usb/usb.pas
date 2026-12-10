@@ -14,7 +14,7 @@ unit usb;
 
 interface
 
-uses paylasim;
+uses paylasim, ohci;
 
 const
   // usb aygýt taným kodlarý
@@ -59,6 +59,7 @@ type
 type
   TUSB = class
   public
+    FUsbOHCI: TUSBOHCI;
     constructor Create;
   end;
 
@@ -67,17 +68,18 @@ var
 
 implementation
 
-uses pci, ohci, uhci, ehci;
+uses pci, uhci, ehci;
 
 {==============================================================================
   tüm usb aygýtlarýnýn ana yüklme iþlevlerinin içerir
  ==============================================================================}
 constructor TUSB.Create;
 var
-  USBOHCI: TUSBOHCI;
   PCIAygit: TPCI;
   SinifKod, i: TSayi4;
 begin
+
+  FUsbOHCI := nil;
 
   for i := 0 to GPCIAygitlar.ToplamAygit - 1 do
   begin
@@ -87,7 +89,7 @@ begin
     case SinifKod of
 
       USB_KONTROLCU_UHCI: uhci.Yukle(PCIAygit);
-      USB_KONTROLCU_OHCI: USBOHCI := TUSBOHCI.Create(PCIAygit);
+      USB_KONTROLCU_OHCI: FUsbOHCI := TUSBOHCI.Create(PCIAygit);
       USB_KONTROLCU_EHCI: GEHCI := TEHCI.Create(PCIAygit);
     end;
   end;

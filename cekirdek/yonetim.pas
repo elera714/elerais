@@ -18,6 +18,9 @@ interface
 uses paylasim, gn_pencere, zamanlayici, gorselnesne, arge, gn_dugme;
 
 type
+
+  { TYonetim }
+
   TYonetim = object
   public
     procedure Yukle;
@@ -26,6 +29,7 @@ type
     procedure KaydedilenProgramlariYenidenYukle;
     procedure AssertIslevi(const FMesaj, FAd: shortstring; FSiraNo: TISayi4;
       FHataAdresi: Isaretci);
+    procedure USBPortKontrol;
   end;
 
 var
@@ -36,7 +40,7 @@ implementation
 
 uses gdt, gorev, src_klavye, dhcpv4i, sistemmesaj, dosyalar, gn_masaustu, src_disket,
   mdepolama, baglantilar, olayyonetim, sistem, gn_islevler, src_ps2, aygityonetimi,
-  vbox, elr1, dhcpv4, src_sb16;
+  vbox, elr1, dhcpv4, src_sb16, usb, ohci, sysutils, fdepolama;
 
 {==============================================================================
   yönetim ilk yükleme iþlevlerini gerçekleþtirir
@@ -112,8 +116,9 @@ begin
   GGorevler.IlkCalismaYigininiOlustur(G.FKimlik);
 
   // çekirdek için olay iþlemleri gerçekleþmeyecek
-  G.FOlaySayisi := 0;
   G.FOlayBellekAdresi := nil;
+  G.FOlayYazmaImlec := 0;
+  G.FOlayOkumaImlec := 0;
 
   G.FAktifMasaustu := nil;
   G.FAktifPencere := nil;
@@ -153,7 +158,7 @@ var
   TusKontrolDegeri: TSayi2;
   TusKarakterDegeri: Char;
   TusDurum: TTusDurum;
-  i: TSayi4;
+  i, j, k: TSayi4;
   Masaustu: TMasaustu;
   GN: PGorselNesne;
   Olay: TOlay;
@@ -162,6 +167,9 @@ var
   DSELR: TELR1;
   DosyaKimlik: TKimlik;
   FDugme: array of TDugme;
+  Bellek: array[0..31] of TSayi1;
+  s: string;
+  p: Isaretci;
 begin
 
   // masaüstü aktif olana kadar bekle
@@ -245,7 +253,7 @@ begin
           else if(TusKarakterDegeri = '3') then
           begin
 
-            //CreateDir('disk2:\kayýtlar');
+            //CreateDir('disk2:\ayarlar');
             //CreateDir('disk2:\kedi1\kedi2');
 
             {AssignFile(DosyaKimlik, 'disk2:\kayýtlar\kayýt-1.kayýt');
@@ -262,8 +270,35 @@ begin
             SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);}
 
             //GSB16.Yurut('disk1:\8bits.wav');
-            GSB16.Yurut('disk1:\8bitm.wav', False);
+            //GSB16.Yurut('disk1:\8bitm.wav', False);
 
+//            i := GUSB.FUsbOHCI.PortSayisi;
+            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Port sayýsý: %d', [i]);
+            if(i > 0) then
+            begin
+
+              for j := 0 to i - 1 do
+              begin}
+
+                //SISTEM_MESAJ(mtBilgi, RENK_MAVI, '%d. aygýt durumu %.8x', [j, k]);
+                k := GUSB.FUsbOHCI.PortDurum(0);
+                SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %.8x', [k]);
+                if((k and OHCI_PORT_CSC) <> 0) then GUSB.FUsbOHCI.PortuHazirla(0);
+
+                GUSB.FUsbOHCI.Calistir(0, $80, $06, $0100, 18, @Bellek);
+
+                s := '';
+                for i := 0 to 18 - 1 do
+                begin
+
+                  s := s + Format('%.2x,', [Bellek[i]]);
+                end;
+                SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);
+
+                //k := GUSB.FUsbOHCI.PortDurum(j);
+                //SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %.8x', [k]);
+//              end;
+//            end;
 
             {MD := GMantiksalDepolama.SurucuAl('disk2');
             DSELR := TELR1(GDosyalar.Yeni(MD));
@@ -279,9 +314,23 @@ begin
           else if(TusKarakterDegeri = '4') then
           begin
 
+            p := GUSB.FUsbOHCI.Calistir(0, $00, $05, 1, 0, nil);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %.8x', [POHCITD(p)^.Control]);
+
+
+{            k := GUSB.FUsbOHCI.PortDurum(0);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'aygýt durumu %.8x', [k]);
+            k := GUSB.FUsbOHCI.FOHCI^.FizikselAdres; // Kontrol;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D1 %.8x', [k]);
+            k := GUSB.FUsbOHCI.FOHCI^.CerceveAralik; //KomutDurumu;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D2 %.8x', [k]);
+            k := GUSB.FUsbOHCI.FOHCI^.DevirBaslangic; //KomutDurumu;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D3 %.8x', [k]);}
+
+
             //dosyalar.DeleteFile('disk2:\haklar.txt');
 
-            GVirtualBox.FareDurumDegistir(True);
+            //GVirtualBox.FareDurumDegistir(True);
             //GAgBaglantilari.AB.FARP.PaketleVeGonder(arpIstek, nil, @IP4Adres);
 
             // icmp v6 ping mesajý - tutanaðý test etme amacýyla eklendi
@@ -296,14 +345,103 @@ begin
           else if(TusKarakterDegeri = '5') then
           begin
 
-            MD := GMantiksalDepolama.SurucuAl('disk2');
+            // -> fare için
+            // descriptor bilgisini alma
+            p := GUSB.FUsbOHCI.Calistir(1, $80, $06, $0200, 34, @Bellek);
+            s := '';
+            for i := 0 to 16 do
+            begin
+
+              s := s + Format('%.2x,', [Bellek[i]]);
+            end;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);
+
+            s := '';
+            for i := 17 to 33 do
+            begin
+
+              s := s + Format('%.2x,', [Bellek[i]]);
+            end;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);
+
+            // set configuration - config 1
+            p := GUSB.FUsbOHCI.Calistir(1, $00, $09, 1, 0, nil);
+
+            {bmRequestType := $21;
+            bRequest      := $0B;
+            wValue        := $0000;  // Boot Protocol
+            wIndex        := $0000;  // Interface 0
+            wLength       := $0000;}
+            p := GUSB.FUsbOHCI.Calistir(1, $21, $0B, 0, 0, nil);
+
+            {bmRequestType := $21;
+            bRequest      := $0A;
+            wValue        := $0000;  // Duration = 0, Report ID = 0
+            wIndex        := $0000;  // Interface 0
+            wLength       := $0000;}
+            p := GUSB.FUsbOHCI.Calistir(1, $21, $0A, 0, 0, nil);
+
+            GFare := TUsbFare.Create(
+              GUsbOHCI,
+              {FAdres} 1,
+              0,
+              $81,
+              10,
+              8,
+              False
+            );
+            GFare.Baslat;
+
+            { sektör okuma
+            p := GUSB.FUsbOHCI.Calistir(1, $80, $06, $0200, 32, @Bellek);}
+
+            {s := '';
+            for i := 0 to 15 do
+            begin
+
+              s := s + Format('%.2x,', [Bellek[i]]);
+            end;
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);}
+
+            { sektör okuma
+            p := GUSB.FUsbOHCI.Calistir(1, $00, $09, $0001, 0, nil);
+
+            GUSB.FUsbOHCI.SektorOku;
+
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'A1: %.8x', [GUSB.FUsbOHCI.FOHCI^.Kontrol]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'A2: %.8x', [GUSB.FUsbOHCI.FOHCI^.PortDurum[0]]);}
+
+
+            //i := GUSB.FUsbOHCI.Oku($10);
+            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D1 %.8x', [GUSB.FUsbOHCI.FOHCIHCCA^.FrameNumber]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D2 %.8x', [GUSB.FUsbOHCI.FOHCIHCCA^.DoneHead]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D3 %.8x', [GUSB.FUsbOHCI.FOHCI^.AnaKontrolED]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D4 %.8x', [GUSB.FUsbOHCI.FOHCI^.AktifKontrolED]);}
+            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D5 %.8x', [GUSB.FUsbOHCI.FOHCI^.Kontrol]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D6 %.8x', [GUSB.FUsbOHCI.FOHCI^.KomutDurumu]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D7 %.8x', [GUSB.FUsbOHCI.FOHCIED^.HeadP]);}
+
+            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D5 %.8x', [POHCITD($530200)^.Control]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D6 %.8x', [POHCITD($530300)^.Control]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D7 %.8x', [POHCITD($530400)^.Control]);}
+
+            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D1 %.8x', [GUSB.FUsbOHCI.FOHCI^.Kontrol]);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D2 %.8x', [GUSB.FUsbOHCI.FOHCI^.KomutDurumu]);}
+
+
+            {i := GUSB.FUsbOHCI.PortDurum(0);
+            SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'D0 %.8x', [i]);}
+
+
+            {MD := GMantiksalDepolama.SurucuAl('disk2');
             if not(MD = nil) then
             begin
 
               DSELR := TELR1(GDosyalar.Yeni(MD));
               DSELR.DiskiBicimle;
-            end;
+            end;}
           end
+
           // program çalýþtýrma programýný çalýþtýr
           else if(TusKarakterDegeri = 'c') then
 
@@ -445,6 +583,11 @@ begin
     // sonlandýrýlmýþ olarak iþaretlenen görevleri sonlandýr
     GGorevler.IsaretlenenGorevleriSonlandir;
 
+    if not(GFare = nil) and GFare.FBasladi then GFare.RaporuIsle;
+
+    GUSB.FUsbOHCI.PortDegisimleriniIsle;
+    //USBPortKontrol;
+
     //if not(GAgBaglantilari.AB = nil) then GAgBaglantilari.AB.OnayMesajlariniGonder;
   end;
 end;
@@ -459,7 +602,7 @@ var
   j: TSayi2;
 begin
 
-  i := FindFirst('disket1:\*.*', 0, AramaKaydi);
+  i := dosyalar.FindFirst('disket1:\*.*', 0, AramaKaydi);
   while (i = HATA_YOK) do
   begin
 
@@ -479,10 +622,10 @@ begin
       Break;
     end;
 
-    i := FindNext(AramaKaydi);
+    i := dosyalar.FindNext(AramaKaydi);
   end;
 
-  FindClose(AramaKaydi);
+  dosyalar.FindClose(AramaKaydi);
 end;
 
 {==============================================================================
@@ -593,6 +736,25 @@ procedure TYonetim.AssertIslevi(const FMesaj, FAd: shortstring; FSiraNo: TISayi4
 begin
 
   SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'Assert: %s', [FMesaj]);
+end;
+
+procedure TYonetim.USBPortKontrol;
+var
+  Portlar: TSayi4;
+  i: TSayi4;
+begin
+  Portlar := GUsbOHCI.PortDegisimleriniAl;
+
+  for i := 0 to GUSB.FUsbOHCI.PortSayisi - 1 do
+  begin
+    if (Portlar and (TSayi4(1) shl i)) <> 0 then
+    begin
+      if (GUSB.FUsbOHCI.PortDurum(i) and 1) <> 0 then
+        SISTEM_MESAJ(mtBilgi, RENK_BORDO, 'USB aygiti baglandi', [])
+      else
+        SISTEM_MESAJ(mtBilgi, RENK_BORDO, 'USB aygiti cikarildi', []);
+    end;
+  end;
 end;
 
 end.
