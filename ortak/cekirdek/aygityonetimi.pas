@@ -6,7 +6,7 @@
   Dosya Adý: aygityonetimi.pas
   Dosya Ýþlevi: aygýt (device) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 10/12/2026
+  Güncelleme Tarihi: 11/12/2026
 
  ==============================================================================}
 {$mode objfpc}

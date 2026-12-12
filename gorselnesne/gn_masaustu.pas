@@ -6,7 +6,7 @@
   Dosya Adı: gn_masaustu.pas
   Dosya İşlevi: masaüstü yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -257,8 +257,6 @@ begin
 
   inherited Goster;
 
-  FYenidenCiz := True;
-
   // masaüstünü aktifleştir
   Aktiflestir;
 
@@ -314,7 +312,7 @@ var
 begin
 
   // masaüstü arka plan resmini çiz
-  if(Gorunum) and (FYenidenCiz) then
+  if(Gorunum) then
   begin
 
     if(MasaustuArkaPlan = 1) then
@@ -323,8 +321,6 @@ begin
 
     i := Length(SistemAdi) * 8;
     YaziYaz(FCizimAlani.Genislik - i, 0, SistemAdi, RENK_BEYAZ);
-
-    FYenidenCiz := False;
   end;
 
   // tüm pencereleri yeniden çiz
@@ -398,8 +394,6 @@ begin
 
     // aktif masaüstü olarak belirle
     GGNesneler.AktifMasaustu := Self;
-
-    FYenidenCiz := True;
   end;
 end;
 
@@ -433,8 +427,6 @@ begin
   // masaüstünün renk değerini değiştir
   MasaustuArkaPlan := 1;
   MasaustuRenk := ARenk;
-
-  FYenidenCiz := True;
 
   if(Gorunum) then Ciz;
 end;
@@ -473,8 +465,6 @@ begin
     MasaustuArkaPlan := 1;
     MasaustuRenk := RENK_ZEYTINYESILI;
   end;
-
-  FYenidenCiz := True;
 
   if(Gorunum) then Ciz;
 

@@ -158,8 +158,8 @@ begin
   FGiysi.Aktiflestir(AktifGiysi);
 
   // görev yönetim ana paneli
-  FGorevPenceresi.Olustur(FMasaustu.Kimlik, FEkran.A0, FEkran.Yukseklik0 - 40, FEkran.Genislik0,
-    40, ptBasliksiz, '', $FFFFFF);
+  FGorevPenceresi.Olustur(FMasaustu.Kimlik, FEkran.A0, FEkran.Yukseklik0 - 40,
+    FEkran.Genislik0, 40, ptBasliksiz, '', $FFFFFF);
 
   FSolPanel.Olustur(FGorevPenceresi.Kimlik, 0, 0, 65, 18, 4, $C0CFFA, $DCE4FC, 0, '');
   FSolPanel.Hizala(hzSol);
@@ -505,7 +505,7 @@ begin
   if(GCdeMevcutDugmeSayisi = 0) then
   begin
 
-    FMasaustu.Guncelle;
+    FGorevPenceresi.Ciz;
     Exit;
   end;
 
@@ -588,7 +588,7 @@ begin
     Inc(i);
   end;
 
-  FMasaustu.Guncelle;
+  FGorevPenceresi.Ciz;
 end;
 
 // sistemin ip alýp almamasýna baðlý olarak að durumunu günceller
@@ -601,7 +601,7 @@ begin
     FAgBilgisi.RenkDegistir(RENK_KIRMIZI)
   else FAgBilgisi.RenkDegistir(RENK_YESIL);
 
-  FMasaustu.Guncelle;
+  FGorevPenceresi.Ciz;
 end;
 
 // görev düðmesinin temsil ettiði pencere nesne kimliðini alýr

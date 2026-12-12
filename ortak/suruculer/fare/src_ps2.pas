@@ -6,7 +6,7 @@
   Dosya Adı: src_ps2.pas
   Dosya İşlevi: ps/2 fare sürücüsü
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 11/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -197,10 +197,12 @@ begin
     FKaydirmaDegeri := 0;
     FFareDugmeleri := 0;
 
-    B1 := FareVeriBellegi[FareOkumaImleci + 0];
-    B2 := FareVeriBellegi[FareOkumaImleci + 1];
-    B3 := FareVeriBellegi[FareOkumaImleci + 2];
-    if(FAygitPaketUzunlugu = 4) then B4 := FareVeriBellegi[FareOkumaImleci + 3];
+    B1 := FareVeriBellegi[(FareOkumaImleci + 0) and (FARE_BELLEK_UZUNLUGU - 1)];
+    B2 := FareVeriBellegi[(FareOkumaImleci + 1) and (FARE_BELLEK_UZUNLUGU - 1)];
+    B3 := FareVeriBellegi[(FareOkumaImleci + 2) and (FARE_BELLEK_UZUNLUGU - 1)];
+
+    if(FAygitPaketUzunlugu = 4) then
+      B4 := FareVeriBellegi[(FareOkumaImleci + 3) and (FARE_BELLEK_UZUNLUGU - 1)];
 
     FareOkumaImleci := (FareOkumaImleci + FAygitPaketUzunlugu) and (FARE_BELLEK_UZUNLUGU - 1);
 

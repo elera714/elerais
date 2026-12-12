@@ -6,7 +6,7 @@
   Dosya Adı: k_sistemmesaj.pas
   Dosya İşlevi: hata ayıklama (debug) amaçlı mesaj yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 23/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -72,6 +72,13 @@ begin
   begin
 
     GSistemMesaj.Temizle;
+  end
+
+  // sistem mesaj imzasını al
+  else if(IslevNo = 6) then
+  begin
+
+    Result := GSistemMesaj.SMImza;
   end;
 end;
 

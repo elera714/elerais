@@ -6,7 +6,7 @@
   Dosya Adý: anagorselnesne.pas
   Dosya Ýþlevi: görsel nesne yapýsýnýn ortak / temel deðiþkenlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -72,9 +72,6 @@ type
     FHiza: THiza;
     // nesneye yazýlacak yazýnýn yatay + dikey hizalanmasý
     FYaziHiza: TYaziHiza;
-    // nesnenin yeniden çizilip çizilmeyeceðini belirten deðiþken.
-    // bilgi: pencere çiziminin kontrolü için eklendi
-    FYenidenCiz: Boolean;
 
     // aþaðýdaki deðiþkenler görsel nesnelerin genel kullaným deðiþkenleridir
     FDeger1, FDeger2, FDeger3: TSayi4;
@@ -147,8 +144,6 @@ begin
   FAltNesneSayisi := 0;
 
   Baslik := '';
-
-  FYenidenCiz := False;
 end;
 
 {==============================================================================

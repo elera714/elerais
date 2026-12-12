@@ -170,7 +170,8 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="10" Y="7"/>
+        <TopLine Value="40"/>
+        <CursorPos X="38" Y="57"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit22>

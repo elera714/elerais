@@ -6,7 +6,7 @@
   Dosya Adı: k_cizim.pas
   Dosya İşlevi: grafiksel ekrana çizim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -67,10 +67,10 @@ begin
     if(GN = nil) then Exit;
 
     Alan := GN.CizimAlaniniAl2;
-    Sol := PISayi4(ADegiskenler + 04)^ + Alan.Sol;
-    Ust := PISayi4(ADegiskenler + 08)^ + Alan.Ust;
-    Sag := PISayi4(ADegiskenler + 12)^ + Sol;
-    Alt := PISayi4(ADegiskenler + 16)^ + Ust;
+    Sol := Alan.Sol + PISayi4(ADegiskenler + 04)^;
+    Ust := Alan.Ust + PISayi4(ADegiskenler + 08)^;
+    Sag := PISayi4(ADegiskenler + 12)^;
+    Alt := PISayi4(ADegiskenler + 16)^;
 
     if(PBoolean(ADegiskenler + 24)^) then
     begin

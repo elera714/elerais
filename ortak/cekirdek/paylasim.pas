@@ -6,7 +6,7 @@
   Dosya Adý: paylasim.pas
   Dosya Ýþlevi: tüm birimler için ortak paylaþýlan iþlevleri içerir
 
-  Güncelleme Tarihi: 24/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -538,6 +538,7 @@ const
   CO_MENUKAPATILDI        = CO_ILKDEGER + 9;        // menünün kapatýlmasý
   CO_SECIMDEGISTI         = CO_ILKDEGER + 10;       // karma liste nesnesinde seçimin deðiþmesi olayý
   CO_SONLANDIR            = CO_ILKDEGER + 11;       // çekirdek tarafýndan programa gönderilen sonlandýrma talimatý
+  CO_BOYUTLANDIRMA        = CO_ILKDEGER + 12;
 
   // fare aygýtýnýn ürettiði olaylar - fare olaylarý (FO)
   FO_ILKDEGER             = $200;

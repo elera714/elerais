@@ -50,8 +50,11 @@ begin
   FPencere.Olustur(-1, 50, 50, 290, 172, ptIletisim, PencereAdi, RENK_BEYAZ);
   if(FPencere.Kimlik < 0) then FGorev.Sonlandir(-1);
 
+  FGenel.GenelBellekBilgisiAl(@ToplamRAMBlok, @AyrilmisRAMBlok, @KullanilmisRAMBlok,
+    @BosRAMBlok, @BlokUzunlugu);
+
   FIslemGostergesi.Olustur(FPencere.Kimlik, 0, 86, 280, 22);
-  FIslemGostergesi.DegerleriBelirle(1, 8095);
+  FIslemGostergesi.DegerleriBelirle(0, ToplamRAMBlok);
   FIslemGostergesi.Goster;
 end;
 
@@ -102,6 +105,7 @@ begin
 
     FGenel.CekirdekBellekBilgisiAl(@CekirdekBaslangicAdresi, @CekirdekBitisAdresi,
       @CekirdekUzunlugu);
+
     FGenel.GenelBellekBilgisiAl(@ToplamRAMBlok, @AyrilmisRAMBlok, @KullanilmisRAMBlok,
       @BosRAMBlok, @BlokUzunlugu);
 

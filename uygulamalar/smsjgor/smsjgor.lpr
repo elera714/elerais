@@ -6,7 +6,7 @@
   Program Adý: smsjgor.lpr
   Program Ýþlevi: sistem tarafýndan üretilen mesajlarý görüntüleme programý
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}

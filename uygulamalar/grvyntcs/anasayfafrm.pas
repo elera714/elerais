@@ -76,7 +76,7 @@ begin
 
   SeciliGorevNo := 0;
 
-  FZamanlayici.Olustur(3 * 1000);
+  FZamanlayici.Olustur(1000);
   FZamanlayici.Baslat;
 end;
 
@@ -122,24 +122,27 @@ begin
 
     AktifSN := FlgGorevListesi.SeciliSiraAl;
 
-    // her tetiklemede iþlem sayýsýný denetle ve
-    // pencereye yeniden çizilme mesajý gönder
     FlgGorevListesi.Temizle;
+
     FGorev.GorevSayilariniAl(UstSinirGorevSayisi, CalisanGorevSayisi);
 
-    for i := 0 to CalisanGorevSayisi - 1 do
+    if(CalisanGorevSayisi > 0) then
     begin
 
-      if(FGorev.GorevBilgisiAl(i, @GorevKayit) = 0) then
+      for i := 0 to CalisanGorevSayisi - 1 do
       begin
 
-        FlgGorevListesi.ElemanEkle(IntToStr(GorevKayit.GorevKimlik) + '|' +
-          GorevKayit.ProgramAdi + '|' +
-          HexToStr(GorevKayit.BellekBaslangicAdresi, True, 8) + '|' +
-          HexToStr(GorevKayit.BellekUzunlugu, True, 8) + '|' +
-          IntToStr(Ord(GorevKayit.GorevDurum)) + '|' +
-          IntToStr(GorevKayit.OlaySayisi) + '|' +
-          IntToStr(GorevKayit.GorevSayaci), RENK_SIYAH);
+        if(FGorev.GorevBilgisiAl(i, @GorevKayit) = 0) then
+        begin
+
+          FlgGorevListesi.ElemanEkle(IntToStr(GorevKayit.GorevKimlik) + '|' +
+            GorevKayit.ProgramAdi + '|' +
+            HexToStr(GorevKayit.BellekBaslangicAdresi, True, 8) + '|' +
+            HexToStr(GorevKayit.BellekUzunlugu, True, 8) + '|' +
+            IntToStr(Ord(GorevKayit.GorevDurum)) + '|' +
+            IntToStr(GorevKayit.OlaySayisi) + '|' +
+            IntToStr(GorevKayit.GorevSayaci), RENK_SIYAH);
+        end;
       end;
     end;
 
@@ -150,6 +153,8 @@ begin
     s := 'Çalýþabilir Program: ' + IntToStr(UstSinirGorevSayisi) +
       ' - Çalýþan Program: ' + IntToStr(CalisanGorevSayisi);
     FDurumCubugu.DurumYazisiDegistir(s);
+
+    FPencere.Ciz;
   end;
 
   Result := 1;

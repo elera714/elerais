@@ -277,7 +277,7 @@ const
     (SaticiKimlik: $80ee; AygitKimlik: $beef; AygitAdi: 'VirtualBox Graphics Adapter'));
 
 var
-  ToplamPCIAygitSayisi, TemelAdres,
+  ToplamPCIAygitSayisi,
   Deger32, i, k: TSayi4;
   AygitSiraNo: TISayi4;
   PCIAygitBilgisi: TPCIAygitBilgisi;
@@ -407,11 +407,11 @@ begin
 
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
     FPencere.Tuval.YaziYaz(0, 5 * 16, 'Sýnýf :');
-    FPencere.Tuval.KalemRengi := RENK_MAVI;
+    FPencere.Tuval.KalemRengi := RENK_YESIL;
     FPencere.Tuval.SayiYaz16(8 * 8, 5 * 16, True, 6, (PCIAygitBilgisi.SinifKod shr 8) and $FFFFFF);
-    FPencere.Tuval.HarfYaz(16 * 8, 5 * 16, '-');
+    FPencere.Tuval.HarfYaz(17 * 8, 5 * 16, '-');
     SinifKod := PCISinifAdiAl(PCIAygitBilgisi.SinifKod);
-    FPencere.Tuval.YaziYaz(18 * 8, 5 * 16, SinifKod);
+    FPencere.Tuval.YaziYaz(19 * 8, 5 * 16, SinifKod);
 
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
     FPencere.Tuval.YaziYaz(0, 6 * 16, 'Satýcý:');
@@ -472,21 +472,21 @@ begin
     PCIAygitBilgisi.AzamiGecikme := ((Deger32 shr 24) and $FF);
 
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
-    FPencere.Tuval.YaziYaz(0, 13 * 16, 'Kesme No:');
+    FPencere.Tuval.YaziYaz(0, 13 * 16, 'Kesme No :');
     FPencere.Tuval.KalemRengi := RENK_MAVI;
-    FPencere.Tuval.SayiYaz16(10 * 8, 13 * 16, True, 2, PCIAygitBilgisi.KesmeNo);
+    FPencere.Tuval.SayiYaz16(11 * 8, 13 * 16, True, 2, PCIAygitBilgisi.KesmeNo);
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
-    FPencere.Tuval.YaziYaz(28 * 8, 13 * 16, 'Kesm.Pin');
+    FPencere.Tuval.YaziYaz(28 * 8, 13 * 16, 'Kesm.Pin:');
     FPencere.Tuval.KalemRengi := RENK_MAVI;
-    FPencere.Tuval.SayiYaz16(37 * 8, 13 * 16, True, 2, PCIAygitBilgisi.KesmePin);
+    FPencere.Tuval.SayiYaz16(38 * 8, 13 * 16, True, 2, PCIAygitBilgisi.KesmePin);
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
-    FPencere.Tuval.YaziYaz(0, 14 * 16, 'EnDüþ.Ýmt');
+    FPencere.Tuval.YaziYaz(0, 14 * 16, 'EnDüþ.Ýmt:');
     FPencere.Tuval.KalemRengi := RENK_MAVI;
-    FPencere.Tuval.SayiYaz16(10 * 8, 14 * 16, True, 2, PCIAygitBilgisi.EnDusukImtiyaz);
+    FPencere.Tuval.SayiYaz16(11 * 8, 14 * 16, True, 2, PCIAygitBilgisi.EnDusukImtiyaz);
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
-    FPencere.Tuval.YaziYaz(28 * 8, 14 * 16, 'Azam.Gec');
+    FPencere.Tuval.YaziYaz(28 * 8, 14 * 16, 'Azam.Gec:');
     FPencere.Tuval.KalemRengi := RENK_MAVI;
-    FPencere.Tuval.SayiYaz16(37 * 8, 14 * 16, True, 2, PCIAygitBilgisi.AzamiGecikme);
+    FPencere.Tuval.SayiYaz16(38 * 8, 14 * 16, True, 2, PCIAygitBilgisi.AzamiGecikme);
 
     Deger32 := FGenel.PCIOku4(PCIAygitBilgisi.Yol, PCIAygitBilgisi.Aygit, PCIAygitBilgisi.Islev, $28);
     PCIAygitBilgisi.KartYolCISIsaretci := Deger32;
@@ -498,9 +498,9 @@ begin
     FPencere.Tuval.KalemRengi := RENK_MAVI;
     FPencere.Tuval.SayiYaz16(22 * 8, 16 * 16, True, 8, PCIAygitBilgisi.KartYolCISIsaretci);
     FPencere.Tuval.KalemRengi := RENK_SIYAH;
-    FPencere.Tuval.YaziYaz(0, 17 * 16, 'Genþl.ROM Tml.Adres:');
+    FPencere.Tuval.YaziYaz(0, 17 * 16, 'Genþl.ROM Tml.Adres :');
     FPencere.Tuval.KalemRengi := RENK_MAVI;
-    FPencere.Tuval.SayiYaz16(21 * 8, 17 * 16, True, 8, PCIAygitBilgisi.GenisletilmisROMTemelAdres);
+    FPencere.Tuval.SayiYaz16(22 * 8, 17 * 16, True, 8, PCIAygitBilgisi.GenisletilmisROMTemelAdres);
 
     Deger32 := FGenel.PCIOku4(PCIAygitBilgisi.Yol, PCIAygitBilgisi.Aygit, PCIAygitBilgisi.Islev, $10);
     PCIAygitBilgisi.TemelAdres[0] := Deger32;
@@ -522,28 +522,23 @@ begin
     for i := 0 to 5 do
     begin
 
-      FPencere.Tuval.KalemRengi := RENK_MAVI;
-      if((PCIAygitBilgisi.TemelAdres[i] and 1) = 1) then
+      if(PCIAygitBilgisi.TemelAdres[i] > 0) then
       begin
 
-        TemelAdres := (PCIAygitBilgisi.TemelAdres[i] and (not 3));
-        if(TemelAdres > 0) then
+        FPencere.Tuval.KalemRengi := RENK_MAVI;
+
+        if((PCIAygitBilgisi.TemelAdres[i] and 1) = 1) then
         begin
 
-          FPencere.Tuval.SayiYaz16(5 * 8, k * 16, True, 8, TemelAdres);
-          FPencere.Tuval.YaziYaz(16 * 8, k * 16, '- IO');
+          FPencere.Tuval.SayiYaz16(5 * 8, k * 16, True, 8, PCIAygitBilgisi.TemelAdres[i]);
+          FPencere.Tuval.YaziYaz(16 * 8, k * 16, '- Port');
           Inc(k);
-        end;
-      end
-      else
-      begin
-
-        TemelAdres := (PCIAygitBilgisi.TemelAdres[i] and (not 15));
-        if(TemelAdres > 0) then
+        end
+        else
         begin
 
-          FPencere.Tuval.SayiYaz16(5 * 8, k * 16, True, 8, TemelAdres);
-          FPencere.Tuval.YaziYaz(16 * 8, k * 16, '- MEM');
+          FPencere.Tuval.SayiYaz16(5 * 8, k * 16, True, 8, PCIAygitBilgisi.TemelAdres[i]);
+          FPencere.Tuval.YaziYaz(16 * 8, k * 16, '- Bellek');
           Inc(k);
         end;
       end;

@@ -6,7 +6,7 @@
   Dosya Adı: paylasim.pas
   Dosya İşlevi: program arabiriminde kullanılacak sabit değerleri içerir
 
-  Güncelleme Tarihi: 03/05/2025
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -337,6 +337,7 @@ const
   SISTEMMESAJ_YAZIEKLE        = $00000300 + SAC_MESAJ;
   SISTEMMESAJ_SAYI16EKLE		  = $00000400 + SAC_MESAJ;
   SISTEMMESAJ_TEMIZLE		      = $00000500 + SAC_MESAJ;
+  SISTEMMESAJ_IMZAAL          = $00000600 + SAC_MESAJ;
 
   BELLEK_CEKIRDEKBILGISI	    = $00000100 + SAC_BELLEK;
   BELLEK_GENELBILGI	          = $00000200 + SAC_BELLEK;
@@ -414,6 +415,7 @@ const
   CO_MENUKAPATILDI        = CO_ILKDEGER + 9;        // menünün kapatılması
   CO_SECIMDEGISTI         = CO_ILKDEGER + 10;       // karma liste nesnesinde seçimin değişmesi olayı
   CO_SONLANDIR            = CO_ILKDEGER + 11;       // çekirdek tarafından programa gönderilen sonlandırma talimatı
+  CO_BOYUTLANDIRMA        = CO_ILKDEGER + 12;
 
   // fare aygıtının ürettiği olaylar - fare olayları (FO)
   FO_ILKDEGER             = $200;

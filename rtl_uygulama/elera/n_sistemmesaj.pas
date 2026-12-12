@@ -6,7 +6,7 @@
   Dosya Adı: n_sistemmesaj.pas
   Dosya İşlevi: hata ayıklama (debug) amaçlı mesaj yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -30,6 +30,7 @@ type
       ADegerler: array of const);
     function DegerBislestir(AMesaj: string; ADegerler: array of const): string;
     procedure Temizle;
+    function ImzaAl: TSayi4;
   end;
 
 function _SistemMesajToplam: TISayi4; assembler;
@@ -38,6 +39,7 @@ procedure _SistemMesajYaziEkle(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: str
 procedure _SistemMesajSayi16Ekle(AMesajTipi: TMesajTipi; ARenk: TRenk; AMesaj: string;
   ADegerler, ASonDeger: TSayi4); assembler;
 procedure _Temizle; assembler;
+function _ImzaAl: TSayi4; assembler;
 function UzunlukAl16(ADeger: TSayi4): TSayi4; assembler;
 
 implementation
@@ -211,6 +213,12 @@ begin
   _Temizle;
 end;
 
+function TSistemMesaj.ImzaAl: TSayi4;
+begin
+
+  Result := _ImzaAl;
+end;
+
 function _SistemMesajToplam: TISayi4;
 asm
   mov   eax,SISTEMMESAJ_TOPLAM
@@ -252,6 +260,12 @@ end;
 procedure _Temizle; assembler;
 asm
   mov   eax,SISTEMMESAJ_TEMIZLE
+  int   $34
+end;
+
+function _ImzaAl: TSayi4; assembler;
+asm
+  mov   eax,SISTEMMESAJ_IMZAAL
   int   $34
 end;
 

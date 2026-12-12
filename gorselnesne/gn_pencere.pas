@@ -6,7 +6,7 @@
   Dosya Adı: gn_pencere.pas
   Dosya İşlevi: pencere (TForm) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
   Önemli Bilgiler:
 
@@ -66,7 +66,7 @@ uses gorev, gn_islevler, gn_masaustu, gn_gucdugmesi, gn_listekutusu, gn_defter,
   gn_islemgostergesi, gn_onaykutusu, gn_giriskutusu, gn_degerdugmesi, gn_renksecici,
   gn_etiket, gn_durumcubugu, gn_secimdugmesi, gn_baglanti, gn_resim, gn_listegorunum,
   gn_kaydirmacubugu, gn_karmaliste, gn_degerlistesi, gn_izgara, gn_araccubugu,
-  gn_sayfakontrol, giysi, src_ps2;
+  gn_sayfakontrol, giysi, src_ps2, sistemmesaj;
 
 const
   PENCERE_ALTLIMIT_GENISLIK = 110;
@@ -430,8 +430,6 @@ end;
 procedure TPencere.Goster;
 begin
 
-  FYenidenCiz := True;
-
   inherited Goster;
 end;
 
@@ -459,6 +457,7 @@ procedure TPencere.Boyutlandir;
 var
   GN: TGorselNesne;
   GNBellekAdresi: PObject;
+  Olay: TOlay;
   i: TSayi4;
 begin
 
@@ -524,6 +523,19 @@ begin
         end;
       end;
     end;
+  end;
+
+  if not(FPencereTipi = ptBasliksiz) then
+  begin
+
+    // uygulamaya veya efendi nesneye mesaj gönder
+    Olay.Kimlik := Self.Kimlik;
+    Olay.Olay := CO_BOYUTLANDIRMA;
+    Olay.Deger1 := FAtananAlan.Sag;
+    Olay.Deger2 := FAtananAlan.Alt;
+    if not(OlayYonlAdr = nil) then
+      OlayYonlAdr(Self, Olay)
+    else GGorevler.OlayEkle(GrvKimlik, Olay);
   end;
 end;
 
@@ -865,8 +877,6 @@ begin
       end;
     end;
   end;
-
-  FYenidenCiz := True;
 
   // uygulamaya veya efendi nesneye mesaj gönder
   Olay.Kimlik := Self.Kimlik;
@@ -1469,8 +1479,6 @@ end;
  ==============================================================================}
 procedure TPencere.Guncelle;
 begin
-
-  FYenidenCiz := True;
 
   Boyutlandir;
 

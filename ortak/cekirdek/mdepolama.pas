@@ -6,7 +6,7 @@
   Dosya Adý: mdepolama.pas
   Dosya Ýþlevi: mantýksal depolama aygýt iþlevlerini yönetir
 
-  Güncelleme Tarihi: 10/12/2026
+  Güncelleme Tarihi: 11/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -415,8 +415,8 @@ begin
 
                         // dosya ayýrma tablosu (fat) bilgilerini ata
                         DosyaAyirmaTablosu := @MD.Acilis.DosyaAyirmaTablosu;
-                        DosyaAyirmaTablosu^.IlkSektor := {AcilisKayit1x^.BolumOncesiSektorSayisi +}
-                          AcilisKayit1x^.AyrilmisSektor1;
+                        DosyaAyirmaTablosu^.IlkSektor := AcilisKayit1x^.AyrilmisSektor1 +
+                          AcilisKayit1x^.BolumOncesiSektorSayisi;
                         DosyaAyirmaTablosu^.ToplamSektor := AcilisKayit1x^.DATBasinaSektor;
                         DosyaAyirmaTablosu^.KBS := AcilisKayit1x^.KBS;
 

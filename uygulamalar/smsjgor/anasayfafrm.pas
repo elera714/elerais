@@ -31,23 +31,28 @@ implementation
 const
   PencereAdi: string = 'Sistem Mesaj Görüntüleyici';
 
-  USTSINIR_MESAJSAYISI = 18;
-  FONT_YUKSEKLIGI = 16;
-  PENCERE_BASLIK = 2 + 18 + 2;
-  USTPANEL_YUKSEKLIK = 28;
-  DURUMCUBUGU_YUKSEKLIK = 20;
-  PENCERE_YUKSEKLIK = PENCERE_BASLIK + (USTSINIR_MESAJSAYISI * FONT_YUKSEKLIGI) +
-    USTPANEL_YUKSEKLIK + DURUMCUBUGU_YUKSEKLIK;
+  PENCERE_BASLIK        = TSayi4(22);
+  USTPANEL_YUKSEKLIK    = TSayi4(28);
+  DURUMCUBUGU_YUKSEKLIK = TSayi4(20);
+  ANABASLIK             = TSayi4(16);     // mesaj baþlýðý
+  FONT_YUKSEKLIGI       = TSayi4(16);
+
+  // pencere içerisinde kullanýlan alan
+  KULLANILAN_ALAN       = PENCERE_BASLIK + USTPANEL_YUKSEKLIK +
+    DURUMCUBUGU_YUKSEKLIK + (2 * ANABASLIK);
 
 var
-  IlkMesajNo, SatirNo, UstBosluk: TSayi4;
-  SistemdekiToplamMesaj,
-  ToplamMesaj, i: TISayi4;
+  IlkMesajNo, SatirNo, UstBosluk,
+  GMesajSayisi, PencereY,
+  ToplamMesaj, Imza, i: TSayi4;
 
 procedure TfrmAnaSayfa.Olustur;
 begin
 
-  FPencere.Olustur(-1, 0, 0, 600, PENCERE_YUKSEKLIK, ptBoyutlanabilir, PencereAdi, RENK_BEYAZ);
+  // pencere yüksekliði
+  PencereY := 450;
+
+  FPencere.Olustur(-1, 0, 0, 600, PencereY, ptBoyutlanabilir, PencereAdi, RENK_BEYAZ);
   if(FPencere.Kimlik < 0) then FGorev.Sonlandir(-1);
 
   FPanel.Olustur(FPencere.Kimlik, 0, 0, 180, USTPANEL_YUKSEKLIK, 2, RENK_GRI, $E0EEFA, 0, '');
@@ -66,13 +71,18 @@ begin
 
   FPencere.Gorunum := True;
 
-  FZamanlayici.Olustur(1000);
+  FZamanlayici.Olustur(CALISMA_FREKANSI);
   FZamanlayici.Baslat;
 
+  // görüntülenecek mesaj sayýsý
+  GMesajSayisi := (PencereY - KULLANILAN_ALAN) div FONT_YUKSEKLIGI;
   ToplamMesaj := 0;
+  Imza := 0;
 end;
 
 function TfrmAnaSayfa.OlaylariIsle(AOlay: TOlay): TISayi4;
+var
+  YeniImza: TSayi4;
 begin
 
   // çekirdek tarafýndan gönderilen programýn kendisini sonlandýrma talimatý
@@ -84,21 +94,31 @@ begin
   else if(AOlay.Olay = CO_ZAMANLAYICI) then
   begin
 
-    SistemdekiToplamMesaj := FSistemMesaj.Toplam;
-    if(SistemdekiToplamMesaj <> ToplamMesaj) then
+    YeniImza := FSistemMesaj.ImzaAl;
+    if(YeniImza <> Imza) then
     begin
 
-      ToplamMesaj := SistemdekiToplamMesaj;
+      Imza := YeniImza;
+
+      ToplamMesaj := FSistemMesaj.Toplam;
 
       FDurumCubugu.DurumYazisiDegistir('Toplam Mesaj Sayýsý: ' + IntToStr(FSistemMesaj.Toplam));
 
       FPencere.Ciz;
     end;
   end
+  else if(AOlay.Olay = CO_BOYUTLANDIRMA) then
+  begin
+
+    PencereY := AOlay.Deger2;
+    GMesajSayisi := (PencereY - KULLANILAN_ALAN) div FONT_YUKSEKLIGI;
+  end
   else if(AOlay.Olay = FO_SOLTUS_BASILDI) and (AOlay.Kimlik = FdugTemizle.Kimlik) then
   begin
 
     FSistemMesaj.Temizle;
+
+    FPencere.Ciz;
   end
   else if(AOlay.Olay = CO_CIZIM) then
   begin
@@ -109,9 +129,9 @@ begin
     if(ToplamMesaj > 0) then
     begin
 
-      if(ToplamMesaj <=  USTSINIR_MESAJSAYISI) then
+      if(ToplamMesaj <=  GMesajSayisi) then
         IlkMesajNo := 0
-      else IlkMesajNo := ToplamMesaj - USTSINIR_MESAJSAYISI;
+      else IlkMesajNo := ToplamMesaj - GMesajSayisi;
 
       UstBosluk := 46;
       SatirNo := 0;

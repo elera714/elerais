@@ -6,7 +6,7 @@
   Program Adý: pcibil.lpr
   Program Ýþlevi: pci aygýtlarý hakkýnda bilgi verir
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}

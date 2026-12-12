@@ -6,7 +6,7 @@
   Dosya Adı: gn_islevler.pas
   Dosya İşlevi: görsel nesne (visual object) işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -761,15 +761,7 @@ begin
         Pencere := TGorselNesne(GNBellekAdresi[i]);
 
         if not(Pencere = nil) and (Pencere.NesneTipi = gntPencere) then
-        begin
-
-          //if(Pencere.FYenidenCiz) then
-          begin
-
-            TPencere(Pencere).Ciz;
-            Pencere.FYenidenCiz := False;
-          end;
-        end;
+          TPencere(Pencere).Ciz;
       end;
     end;
   end;

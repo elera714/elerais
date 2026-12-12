@@ -125,6 +125,31 @@ call derle.bat
 IF %ERRORLEVEL% NEQ 0 GOTO CIK
 cd..
 
+cd kirilim1
+call derle.bat
+IF %ERRORLEVEL% NEQ 0 GOTO CIK
+cd..
+
+cd kirilim2
+call derle.bat
+IF %ERRORLEVEL% NEQ 0 GOTO CIK
+cd..
+
+cd kirilim3
+call derle.bat
+IF %ERRORLEVEL% NEQ 0 GOTO CIK
+cd..
+
+cd kirilim4
+call derle.bat
+IF %ERRORLEVEL% NEQ 0 GOTO CIK
+cd..
+
+cd kirilim5
+call derle.bat
+IF %ERRORLEVEL% NEQ 0 GOTO CIK
+cd..
+
 cd kmodtest
 call derle.bat
 IF %ERRORLEVEL% NEQ 0 GOTO CIK

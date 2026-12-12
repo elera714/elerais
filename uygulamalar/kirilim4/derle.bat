@@ -1,0 +1,1 @@
+fpc -Tlinux -Pi386 -FU..\_\_ -Fu..\..\rtl_uygulama\linux\units\i386-linux -Sc -Sg -Si -Sh -CX -Os -Xs -XX -k-Tkirilim4.ld -o..\_\kirilim4.c kirilim4.lpr

@@ -9,7 +9,7 @@
   Bilgi: USTSINIR_MESAJ adedince sistem mesajı çekirdekte yukarıdan aşağıya doğru sıralı olarak depolanır,
     tüm mesaj alanları dolduğunda kayıtlı mesajlar bir yukarı kaydırılarak yeni mesaj en alta eklenir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 12/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -21,7 +21,7 @@ interface
 uses paylasim;
 
 const
-  USTSINIR_MESAJ = 16;
+  USTSINIR_MESAJ = 64;
 
 type
   PMesajTipi = ^TMesajTipi;
@@ -55,6 +55,9 @@ type
   TSistemMesaj = class
   private
     FServisCalisiyor: Boolean;
+    // sistem mesaj imzası. her kayıt eklenişinde 1 artar
+    // uygulamalar yeni mesaj olduğunu bu değerden anlar
+    FSMImza: TSayi4;
     FMesajSN, FToplamMesaj: TSayi4;
     FMesajKayitListesi: array[0..USTSINIR_MESAJ - 1] of TMesajKayit;
     function Al(ASiraNo: TISayi4): TMesajKayit;
@@ -65,6 +68,7 @@ type
     procedure Temizle;
     procedure MesajAl(ASiraNo: TISayi4; var AMesajKayit: PMesajKayit3);
     property ServisCalisiyor: Boolean read FServisCalisiyor write FServisCalisiyor;
+    property SMImza: TSayi4 read FSMImza;
     property ToplamMesaj: TSayi4 read FToplamMesaj;
     property Mesaj[ASiraNo: TISayi4]: TMesajKayit read Al write Yaz;
   end;
@@ -108,6 +112,8 @@ begin
 
   // toplam mesaj sayısını sıfırla
   FToplamMesaj := 0;
+
+  FSMImza := 0;
 
   // mesaj servisini başlat
   ServisCalisiyor := True;
@@ -187,6 +193,8 @@ begin
 
   Inc(i);
   FToplamMesaj := i;
+
+  Inc(FSMImza);
 
 //  KritikBolgedenCik(SistemMesajKilit);
 end;

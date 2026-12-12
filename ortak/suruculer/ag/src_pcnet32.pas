@@ -6,7 +6,7 @@
   Dosya Adý: src_pcnet32.pas
   Dosya Ýþlevi: PCNET32 að (network) kartý sürücüsü
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 11/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -20,7 +20,7 @@ uses paylasim, pci, port, aygit, ethernet;
 function Yukle(var AEthernet: TEthernet): TISayi4;
 procedure IslevVeriGonder(AEthernetPaket: PEthernetPaket; AVeriUzunlugu: TSayi4);
 function IslevVeriAl(ABellek: Isaretci): TSayi4;
-procedure PCNET32YukleniciIslev;
+procedure PCNet32KesmeIslevi;
 procedure IOVeriYoluYonetiminiEtkinlestir(APCI: TPCI);
 procedure MACAdresiAl;
 
@@ -424,7 +424,7 @@ begin
   BirSonrakiGelisSiraNo := 0;
 
   // IRQ kanalýný aktifleþtir
-  IRQIsleviAta(KartBilgileri.IRQNo, @PCNET32YukleniciIslev);
+  //IRQIsleviAta(KartBilgileri.IRQNo, @PCNet32KesmeIslevi);
 
   // aygýt sýfýrlama iþlemleri
 
@@ -554,7 +554,7 @@ end;
 {==============================================================================
   PCNET32 IRQ iþlevi
  ==============================================================================}
-procedure PCNET32YukleniciIslev;
+procedure PCNet32KesmeIslevi;
 var
   i: TSayi4;
 begin

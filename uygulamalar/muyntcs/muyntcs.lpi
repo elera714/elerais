@@ -39,7 +39,6 @@
         <Filename Value="muyntcs.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="29" Y="15"/>
         <UsageCount Value="109"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -687,7 +686,6 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="16" Y="7"/>
         <UsageCount Value="31"/>
         <Loaded Value="True"/>
       </Unit120>
@@ -716,123 +714,122 @@
     <JumpHistory Count="30" HistoryIndex="29">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="148" Column="35" TopLine="131"/>
+        <Caret Line="294" Column="32" TopLine="264"/>
       </Position1>
       <Position2>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="39" Column="15" TopLine="19"/>
+        <Caret Line="470" Column="68" TopLine="440"/>
       </Position2>
       <Position3>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="687" Column="30" TopLine="653"/>
+        <Caret Line="481" Column="50" TopLine="451"/>
       </Position3>
       <Position4>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="39" TopLine="39"/>
+        <Caret Line="508" Column="14" TopLine="478"/>
       </Position4>
       <Position5>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="681" TopLine="656"/>
+        <Caret Line="437" Column="25" TopLine="437"/>
       </Position5>
       <Position6>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="152" Column="52" TopLine="128"/>
+        <Caret Line="470" Column="68" TopLine="440"/>
       </Position6>
       <Position7>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="153" Column="61" TopLine="139"/>
+        <Caret Line="481" Column="50" TopLine="451"/>
       </Position7>
       <Position8>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="121" Column="56" TopLine="101"/>
+        <Caret Line="508" Column="14" TopLine="490"/>
       </Position8>
       <Position9>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="154" Column="59" TopLine="129"/>
+        <Caret Line="591" Column="18" TopLine="570"/>
       </Position9>
       <Position10>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="39" Column="15" TopLine="19"/>
+        <Caret Line="54" Column="18" TopLine="31"/>
       </Position10>
       <Position11>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="670" Column="3" TopLine="662"/>
+        <Caret Line="162" Column="23" TopLine="131"/>
       </Position11>
       <Position12>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="39" Column="27" TopLine="20"/>
+        <Caret Line="158" Column="33" TopLine="134"/>
       </Position12>
       <Position13>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="670" Column="3" TopLine="662"/>
+        <Caret Line="53" Column="12" TopLine="35"/>
       </Position13>
       <Position14>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="690" Column="13" TopLine="660"/>
+        <Caret Line="145" Column="15" TopLine="114"/>
       </Position14>
       <Position15>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="687" TopLine="669"/>
+        <Caret Line="148" Column="12" TopLine="117"/>
       </Position15>
       <Position16>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="696" Column="27" TopLine="672"/>
+        <Caret Line="154" Column="14" TopLine="123"/>
       </Position16>
       <Position17>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="701" Column="25" TopLine="682"/>
+        <Caret Line="155" Column="17" TopLine="124"/>
       </Position17>
       <Position18>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="668" Column="3" TopLine="654"/>
+        <Caret Line="161" Column="36" TopLine="131"/>
       </Position18>
       <Position19>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="717" Column="45" TopLine="683"/>
+        <Caret Line="193" Column="12" TopLine="163"/>
       </Position19>
       <Position20>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="720" Column="41" TopLine="701"/>
+        <Caret Line="294" Column="32" TopLine="264"/>
       </Position20>
       <Position21>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="117" Column="18" TopLine="98"/>
+        <Caret Line="470" Column="68" TopLine="440"/>
       </Position21>
       <Position22>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="722" Column="48" TopLine="703"/>
+        <Caret Line="481" Column="50" TopLine="451"/>
       </Position22>
       <Position23>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="723" TopLine="704"/>
+        <Caret Line="508" Column="20" TopLine="478"/>
       </Position23>
       <Position24>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="735" Column="51" TopLine="704"/>
+        <Caret Line="591" Column="18" TopLine="561"/>
       </Position24>
       <Position25>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="723" Column="88" TopLine="697"/>
+        <Caret Line="604" Column="18" TopLine="573"/>
       </Position25>
       <Position26>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="156" Column="6" TopLine="132"/>
       </Position26>
       <Position27>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="32" Column="20" TopLine="13"/>
+        <Caret Line="508" Column="24" TopLine="489"/>
       </Position27>
       <Position28>
         <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="153" Column="38" TopLine="139"/>
+        <Caret Line="591" Column="22" TopLine="573"/>
       </Position28>
       <Position29>
-        <Filename Value="muyntcs.lpr"/>
-        <Caret Line="26" Column="64"/>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="603" Column="28" TopLine="586"/>
       </Position29>
       <Position30>
-        <Filename Value="anasayfafrm.pas"/>
-        <Caret Line="7" Column="16"/>
+        <Filename Value="muyntcs.lpr"/>
+        <Caret Line="9" Column="28"/>
       </Position30>
     </JumpHistory>
   </ProjectOptions>

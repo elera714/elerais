@@ -6,7 +6,7 @@
   Dosya Adı: gorselnesne.pas
   Dosya İşlevi: tüm görsel nesnelerin türediği temel görsel ana yapı
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 12/12/2026
 
   Bilgi: bu görsel yapı, tüm nesnelerin ihtiyaç duyabileceği ana yapıları içerir
 
@@ -249,8 +249,6 @@ begin
   FGovdeRenk1 := AGovdeRenk1;
   FGovdeRenk2 := AGovdeRenk2;
   FYaziRenk := AYaziRenk;
-
-  FYenidenCiz := False;
 
   FEtiket := 0;
 

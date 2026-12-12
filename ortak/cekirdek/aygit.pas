@@ -6,7 +6,7 @@
   Dosya Adı: aygit.pas
   Dosya İşlevi: sistemde mevcut tüm aygıtların temel sınıflarını içerir
 
-  Güncelleme Tarihi: 10/12/2026
+  Güncelleme Tarihi: 11/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -75,11 +75,19 @@ type
   TAgVeriAl = function(ABellek: Isaretci): TSayi4;
 
 type
+  TBaglantiBilgisi = record
+    Bagli: Boolean;
+    Hiz: TSayi4;
+    FullDuplex: Boolean;
+  end;
+
+type
   { ağ aygıtı }
   PAgAygiti = ^TAgAygiti;
   TAgAygiti = class(TTemelAygit)
   public
     FPCI: TPCI;
+    // FBaglantiBilgisi: TBaglantiBilgisi;  // henüz aktif değil
     FVeriGonder: TAgVeriGonder;
     FVeriAl: TAgVeriAl;
     constructor Create; override;
