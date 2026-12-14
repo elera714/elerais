@@ -6,7 +6,7 @@
   Dosya Adý: zamanlayici.pas
   Dosya Ýþlevi: zamanlayýcý yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 30/11/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -409,6 +409,13 @@ asm
   mov   eax,[esp + 32]
   mov   [edi + TGorev.FEAX],eax
 
+  // mevcut görevin fpu/sse durumunu kaydet
+  mov   esi,[GGorevler]
+  mov   eax,[esi + TGorevler.FAktifGrv]
+  imul  eax,512
+  add   eax,$510000
+  //fxsave [eax]
+
   mov   eax,GorevDegistirme
   cmp   eax,1
   je    @@cik
@@ -521,6 +528,13 @@ asm
   mov   [edi + TTSS.ESP0],eax
 
 @@yigin_tamam:
+
+  // yeni görevin fpu/sse durumunu yükle
+  mov   edi,[GGorevler]
+  mov   eax,[edi + TGorevler.FAktifGrv]
+  imul  eax,512
+  add   eax,$510000
+  //fxrstor [eax]
 
   // yeni görevin esp deðerini kayýtlý alandan al
   mov   esp,[esi + TGorev.FKayitliESP]

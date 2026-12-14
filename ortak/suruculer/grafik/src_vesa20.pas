@@ -6,7 +6,7 @@
   Dosya Adı: src_vesa20.pas
   Dosya İşlevi: genel vesa 2.0 grafik kartı sürücüsü
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}

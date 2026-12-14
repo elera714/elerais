@@ -105,7 +105,7 @@ const
     ('mustudk.c'),
     ('disk1:\belgeler\haklar.txt'),
     ('nesnegor.c'),
-    ('grafik3.c'),
+    ('ekran.c'),
     ('sisbilgi.c'));
 
 var
@@ -224,7 +224,7 @@ begin
   FAcilirMenu.ElemanEkle('Duvar Kaðýdýný Deðiþtir', 12);
   FAcilirMenu.ElemanEkle('Telif Hakký Dosyasýný Görüntüle', 12);
   FAcilirMenu.ElemanEkle('Nesne Görüntüleyicisi', 12);
-  FAcilirMenu.ElemanEkle('Ekran Koruyucuyu', 12);
+  FAcilirMenu.ElemanEkle('Ekran Ayarlarý', 12);
   FAcilirMenu.ElemanEkle('Sistem Bilgisi', 12);
 end;
 

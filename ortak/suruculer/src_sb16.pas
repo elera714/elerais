@@ -6,7 +6,7 @@
   Dosya Adý: src_sb16.pas
   Dosya Ýþlevi: sound blaster 16 ses kartý sürücüsü
 
-  Güncelleme Tarihi: 05/12/2026
+  Güncelleme Tarihi: 14/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -56,20 +56,20 @@ type
     FAygitYuklendi: Boolean;
     FDSPSurum: TSayi2;
     FAygitAdi: string;
-  public
-    constructor Create;
     function DSPSifirla: Boolean;
     function DSPOku: TSayi1;
     procedure DSPYaz(ADeger: TSayi1);
     function DSPSurumAl: TSayi2;
+    procedure Bekle;
+    procedure YurutDMA8Bit(ADosyaBellek: Isaretci; ADosyaUzunluk: TSayi2;
+      AStereo: Boolean);
+  public
+    constructor Create;
     procedure HoparloruAc;
     procedure HoparloruKapat;
-    procedure Bekle;
     procedure OrneklemeHiziniBelirle(AHiz: TSayi2);
     procedure SesSeviyesiniAyarla(AAnaSes, APCM: TSayi1);
     procedure Yurut(ADosyaAdi: string; AStereo: Boolean);
-    procedure YurutDMA8Bit(ADosyaBellek: Isaretci; ADosyaUzunluk: TSayi2;
-      AStereo: Boolean);
   end;
 
 var

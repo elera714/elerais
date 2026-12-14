@@ -6,7 +6,7 @@
   Dosya Adý: srv_grafik.pas
   Dosya Ýþlevi: dahili servis: çekirdek içi grafiksel bilgilendirme
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -30,7 +30,6 @@ type
     procedure Execute; override;
     procedure Basla;
     procedure OlaylariIsle;
-    procedure ParlaklikOlaylari(AGonderici: TGorselNesne; AOlay: TOlay);
   end;
 
 implementation
@@ -41,7 +40,6 @@ uses gn_etiket, mdepolama, sistemmesaj, gercekbellek, sistem, src_vesa20, gn_isl
 var
   SDPencere: TPencere;
   igBellek, igDisk: TIslemGostergesi;
-  kcParlaklik: TKaydirmaCubugu;
   etkBellek, etkDisk: TEtiket;
   BellekSayac: TSayi4;
   DiskSayac: TSayi4;
@@ -94,7 +92,7 @@ begin
     Sol := GGNesneler.AktifMasaustu.FAtananAlan.Genislik - 180;
 
     SDPencere := TPencere.Create;
-    SDPencere.Ozellestir(GGNesneler.AktifMasaustu, Sol, 22, 170, 135,
+    SDPencere.Ozellestir(GGNesneler.AktifMasaustu, Sol, 22, 170, 113,
       ptIletisim, 'Sistem Durumu', RENK_BEYAZ);
 
     etkBellek := TEtiket.Create;
@@ -116,13 +114,6 @@ begin
     igDisk.DegerleriBelirle(0, (320 * 1024 * 1024) div 512);
     igDisk.MevcutDegerYaz(0);
     igDisk.Goster;
-
-    // ekran parlaklýk deðer çubuðu
-    kcParlaklik := TKaydirmaCubugu.Create;
-    kcParlaklik.Ozellestir(ktNesne, SDPencere, 5, 110, 160, 20, yYatay);
-    kcParlaklik.DegerleriBelirle(0, 255, GEkranKartSurucusu.Parlaklik, 5);
-    kcParlaklik.OlayYonlAdr := @ParlaklikOlaylari;
-    kcParlaklik.Goster;
 
     SDPencere.Goster;
   end;
@@ -191,14 +182,6 @@ begin
   SDPencere.YaziYaz(12, P_BASLIK_YUKSEKLIK + 40, 'Nesne:', RENK_KIRMIZI);
   SDPencere.SayiYaz10(64, P_BASLIK_YUKSEKLIK + 40,
     GGNesneler.FToplamGorselNesne, RENK_KIRMIZI);
-end;
-
-// ekran parlaklýk deðer çubuðu
-procedure TServisGrafik.ParlaklikOlaylari(AGonderici: TGorselNesne; AOlay: TOlay);
-begin
-
-  if(AOlay.Olay = FO_TIKLAMA) then
-    GEkranKartSurucusu.Parlaklik := kcParlaklik.MevcutDeger;
 end;
 
 end.

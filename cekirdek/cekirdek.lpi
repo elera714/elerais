@@ -37,22 +37,19 @@
         </Mode0>
       </Modes>
     </RunParams>
-    <Units Count="144">
+    <Units Count="143">
       <Unit0>
         <Filename Value="cekirdek.lpr"/>
         <IsPartOfProject Value="True"/>
-        <TopLine Value="65"/>
-        <CursorPos X="27" Y="17"/>
+        <CursorPos X="40" Y="26"/>
         <UsageCount Value="260"/>
         <Loaded Value="True"/>
       </Unit0>
       <Unit1>
         <Filename Value="yonetim.pas"/>
         <IsPartOfProject Value="True"/>
-        <IsVisibleTab Value="True"/>
         <EditorIndex Value="2"/>
-        <TopLine Value="603"/>
-        <CursorPos X="45" Y="619"/>
+        <CursorPos X="33" Y="10"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
       </Unit1>
@@ -60,16 +57,15 @@
         <Filename Value="yukleyici.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="101"/>
-        <CursorPos X="5" Y="119"/>
         <UsageCount Value="201"/>
         <Loaded Value="True"/>
       </Unit2>
       <Unit3>
         <Filename Value="..\surumbil.txt"/>
         <IsPartOfProject Value="True"/>
+        <IsVisibleTab Value="True"/>
         <EditorIndex Value="11"/>
-        <CursorPos X="66" Y="22"/>
+        <CursorPos X="35" Y="19"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="None"/>
@@ -78,6 +74,7 @@
         <Filename Value="..\bellek.txt"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="10"/>
+        <CursorPos X="9" Y="15"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
         <DefaultSyntaxHighlighter Value="None"/>
@@ -171,8 +168,8 @@
         <Filename Value="..\ortak\cekirdek\paylasim.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="8"/>
-        <TopLine Value="510"/>
-        <CursorPos Y="542"/>
+        <TopLine Value="458"/>
+        <CursorPos X="29" Y="477"/>
         <UsageCount Value="224"/>
         <Loaded Value="True"/>
       </Unit17>
@@ -186,7 +183,6 @@
         <Filename Value="..\ortak\cekirdek\gercekbellek.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="32" Y="9"/>
         <UsageCount Value="224"/>
       </Unit19>
       <Unit20>
@@ -215,13 +211,14 @@
         <Filename Value="..\ortak\cekirdek\aygityonetimi.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="52" Y="59"/>
         <UsageCount Value="224"/>
       </Unit23>
       <Unit24>
         <Filename Value="..\ortak\cekirdek\dosyalar.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <TopLine Value="497"/>
+        <CursorPos X="3" Y="504"/>
         <UsageCount Value="224"/>
       </Unit24>
       <Unit25>
@@ -237,7 +234,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="751"/>
         <CursorPos Y="792"/>
-        <UsageCount Value="219"/>
+        <UsageCount Value="215"/>
       </Unit26>
       <Unit27>
         <Filename Value="..\ortak\suruculer\src_klavye.pas"/>
@@ -262,12 +259,13 @@
       <Unit30>
         <Filename Value="..\ortak\suruculer\src_disket.pas"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="219"/>
+        <UsageCount Value="215"/>
       </Unit30>
       <Unit31>
         <Filename Value="..\ortak\suruculer\grafik\src_vesa20.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos Y="9"/>
         <UsageCount Value="224"/>
       </Unit31>
       <Unit32>
@@ -450,7 +448,8 @@
         <Filename Value="..\ortak\kesme\k_dosya.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="46"/>
+        <TopLine Value="25"/>
+        <CursorPos Y="46"/>
         <UsageCount Value="224"/>
       </Unit58>
       <Unit59>
@@ -469,8 +468,6 @@
         <Filename Value="..\ortak\kesme\k_diger.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="13"/>
-        <CursorPos X="10" Y="20"/>
         <UsageCount Value="224"/>
       </Unit61>
       <Unit62>
@@ -488,8 +485,10 @@
       <Unit64>
         <Filename Value="..\ortak\kesme\k_ekran.pas"/>
         <IsPartOfProject Value="True"/>
-        <EditorIndex Value="-1"/>
+        <EditorIndex Value="12"/>
+        <CursorPos X="49" Y="11"/>
         <UsageCount Value="224"/>
+        <Loaded Value="True"/>
       </Unit64>
       <Unit65>
         <Filename Value="..\ortak\kesme\k_baglantilar.pas"/>
@@ -507,13 +506,15 @@
         <Filename Value="..\ortak\kesme\k_sistem.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="37" Y="77"/>
         <UsageCount Value="224"/>
       </Unit67>
       <Unit68>
         <Filename Value="..\ortak\kesme\kesme34.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="23" Y="9"/>
+        <TopLine Value="86"/>
+        <CursorPos X="68" Y="116"/>
         <UsageCount Value="224"/>
       </Unit68>
       <Unit69>
@@ -533,8 +534,8 @@
         <Filename Value="..\ortak\usb\usb.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="3"/>
-        <TopLine Value="14"/>
-        <CursorPos Y="27"/>
+        <TopLine Value="13"/>
+        <CursorPos X="23" Y="34"/>
         <UsageCount Value="224"/>
         <Loaded Value="True"/>
       </Unit71>
@@ -548,8 +549,8 @@
         <Filename Value="..\ortak\usb\ohci.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="5"/>
-        <TopLine Value="439"/>
-        <CursorPos X="30" Y="454"/>
+        <TopLine Value="219"/>
+        <CursorPos X="42" Y="241"/>
         <UsageCount Value="224"/>
         <Loaded Value="True"/>
       </Unit73>
@@ -579,6 +580,7 @@
         <Filename Value="..\gorselnesne\gorselnesne.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="67" Y="15"/>
         <UsageCount Value="224"/>
       </Unit77>
       <Unit78>
@@ -599,7 +601,6 @@
         <Filename Value="..\gorselnesne\gn_defter.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="32" Y="9"/>
         <UsageCount Value="224"/>
       </Unit80>
       <Unit81>
@@ -675,6 +676,7 @@
         <Filename Value="..\gorselnesne\gn_masaustu.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos Y="442"/>
         <UsageCount Value="224"/>
       </Unit91>
       <Unit92>
@@ -726,7 +728,6 @@
         <Filename Value="..\gorselnesne\gn_kaydirmacubugu.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="32" Y="9"/>
         <UsageCount Value="203"/>
       </Unit98>
       <Unit99>
@@ -815,14 +816,15 @@
         <Filename Value="..\ortak\dosyasistemi\elr1.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="595"/>
         <UsageCount Value="246"/>
       </Unit111>
       <Unit112>
         <Filename Value="..\ortak\suruculer\ag\src_e1000.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="7"/>
-        <TopLine Value="365"/>
-        <CursorPos X="51" Y="379"/>
+        <TopLine Value="865"/>
+        <CursorPos X="24" Y="733"/>
         <UsageCount Value="200"/>
         <Loaded Value="True"/>
       </Unit112>
@@ -830,8 +832,8 @@
         <Filename Value="arge.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="6"/>
-        <TopLine Value="108"/>
-        <CursorPos X="38" Y="126"/>
+        <TopLine Value="29"/>
+        <CursorPos X="17" Y="50"/>
         <UsageCount Value="205"/>
         <Loaded Value="True"/>
       </Unit113>
@@ -839,6 +841,7 @@
         <Filename Value="..\ortak\fpc\thread.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="45" Y="17"/>
         <UsageCount Value="200"/>
       </Unit114>
       <Unit115>
@@ -913,21 +916,19 @@
         <Filename Value="..\oz\gorev.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
+        <CursorPos X="24" Y="9"/>
         <UsageCount Value="204"/>
       </Unit125>
       <Unit126>
         <Filename Value="..\oz\zamanlayici.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="469"/>
-        <CursorPos X="43" Y="488"/>
         <UsageCount Value="204"/>
       </Unit126>
       <Unit127>
         <Filename Value="..\ortak\servisler\srv_grafik.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="32" Y="9"/>
         <UsageCount Value="212"/>
       </Unit127>
       <Unit128>
@@ -941,22 +942,18 @@
         <Filename Value="..\ortak\servisler\srv_kontrol.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="19"/>
-        <CursorPos X="3" Y="20"/>
         <UsageCount Value="203"/>
       </Unit129>
       <Unit130>
         <Filename Value="..\ortak\servisler\srv_test.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="3" Y="20"/>
         <UsageCount Value="203"/>
       </Unit130>
       <Unit131>
         <Filename Value="..\ortak\servisler\srv_arp.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <CursorPos X="3" Y="20"/>
         <UsageCount Value="203"/>
       </Unit131>
       <Unit132>
@@ -987,7 +984,7 @@
         <EditorIndex Value="-1"/>
         <TopLine Value="168"/>
         <CursorPos X="3" Y="59"/>
-        <UsageCount Value="76"/>
+        <UsageCount Value="72"/>
       </Unit135>
       <Unit136>
         <Filename Value="..\ortak\ag\dhcpv4.pas"/>
@@ -1001,74 +998,117 @@
         <Filename Value="..\ortak\cekirdek\dosya.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <TopLine Value="126"/>
-        <CursorPos X="3" Y="154"/>
+        <CursorPos X="20" Y="98"/>
         <UsageCount Value="216"/>
       </Unit137>
       <Unit138>
         <Filename Value="..\ortak\suruculer\depolama\src_sata.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="164"/>
+        <UsageCount Value="209"/>
       </Unit138>
       <Unit139>
         <Filename Value="..\ortak\suruculer\depolama\src_ahci.pas"/>
         <EditorIndex Value="-1"/>
-        <UsageCount Value="106"/>
+        <UsageCount Value="102"/>
       </Unit139>
       <Unit140>
-        <Filename Value="..\rtl_cekirdek\inc\systemh.inc"/>
-        <EditorIndex Value="-1"/>
-        <TopLine Value="333"/>
-        <CursorPos X="3" Y="351"/>
-        <UsageCount Value="1"/>
-      </Unit140>
-      <Unit141>
         <Filename Value="..\ortak\suruculer\depolama\src_disket.pas"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="67"/>
         <CursorPos X="3" Y="86"/>
-        <UsageCount Value="4"/>
-      </Unit141>
-      <Unit142>
+        <UsageCount Value="10"/>
+      </Unit140>
+      <Unit141>
         <Filename Value="..\ortak\suruculer\depolama\src_ide.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="-1"/>
         <TopLine Value="158"/>
         <CursorPos X="64" Y="20"/>
-        <UsageCount Value="72"/>
-      </Unit142>
-      <Unit143>
+        <UsageCount Value="117"/>
+      </Unit141>
+      <Unit142>
         <Filename Value="..\ortak\usb\usb_genel.pas"/>
         <EditorIndex Value="4"/>
         <CursorPos X="15" Y="7"/>
-        <UsageCount Value="25"/>
+        <UsageCount Value="47"/>
         <Loaded Value="True"/>
-      </Unit143>
+      </Unit142>
     </Units>
     <OtherDefines Count="1">
       <Define0 Value="SISTEM_SUNUCU}"/>
     </OtherDefines>
-    <JumpHistory Count="5" HistoryIndex="4">
+    <JumpHistory Count="18" HistoryIndex="17">
       <Position1>
-        <Filename Value="..\ortak\suruculer\ag\src_e1000.pas"/>
-        <Caret Line="379" Column="51" TopLine="365"/>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="499" Column="60" TopLine="475"/>
       </Position1>
       <Position2>
-        <Filename Value="..\ortak\cekirdek\paylasim.pas"/>
-        <Caret Line="541" Column="3" TopLine="514"/>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="500" Column="25" TopLine="475"/>
       </Position2>
       <Position3>
-        <Filename Value="..\ortak\cekirdek\paylasim.pas"/>
-        <Caret Line="465" Column="35" TopLine="447"/>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="501" Column="45" TopLine="475"/>
       </Position3>
       <Position4>
-        <Filename Value="..\ortak\cekirdek\paylasim.pas"/>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="503" Column="23" TopLine="475"/>
       </Position4>
       <Position5>
-        <Filename Value="..\surumbil.txt"/>
-        <Caret Line="13"/>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="505" Column="45" TopLine="475"/>
       </Position5>
+      <Position6>
+        <Filename Value="..\ortak\usb\ohci.pas"/>
+        <Caret Line="1049" Column="18" TopLine="1027"/>
+      </Position6>
+      <Position7>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="105" Column="14" TopLine="93"/>
+      </Position7>
+      <Position8>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="102" Column="28" TopLine="93"/>
+      </Position8>
+      <Position9>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="122" TopLine="93"/>
+      </Position9>
+      <Position10>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="133" Column="17" TopLine="105"/>
+      </Position10>
+      <Position11>
+        <Filename Value="yukleyici.pas"/>
+      </Position11>
+      <Position12>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="9" Column="29"/>
+      </Position12>
+      <Position13>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="35" Column="61" TopLine="4"/>
+      </Position13>
+      <Position14>
+        <Filename Value="yukleyici.pas"/>
+        <Caret Line="9" Column="25"/>
+      </Position14>
+      <Position15>
+        <Filename Value="yonetim.pas"/>
+        <Caret Line="392" Column="24" TopLine="365"/>
+      </Position15>
+      <Position16>
+        <Filename Value="yonetim.pas"/>
+      </Position16>
+      <Position17>
+        <Filename Value="yonetim.pas"/>
+        <Caret Line="265" Column="46" TopLine="234"/>
+      </Position17>
+      <Position18>
+        <Filename Value="yonetim.pas"/>
+        <Caret Line="263" TopLine="234"/>
+      </Position18>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>

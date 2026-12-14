@@ -6,7 +6,7 @@
   Dosya Adý: gercekbellek.pas
   Dosya Ýþlevi: gerçek (fiziksel) bellek yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -17,9 +17,9 @@ interface
 uses paylasim;
 
 const
-  BELLEK_HARITA_ADRESI: PSayi4 = PSayi4($510000);
+  BELLEK_HARITA_ADRESI: PSayi4 = PSayi4($0560D00);
 
-  // sistem için ayrýlmýþ RAM = 10MB
+  // sistem (çekirdek) için ayrýlmýþ RAM = 10MB
   SISTEME_AYRILMIS_RAM  = $0A00000;
 
 var

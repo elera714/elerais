@@ -6,7 +6,7 @@
   Program Adý: mustudk.lpr
   Program Ýþlevi: masaüstü duvar kaðýt yönetim programý
 
-  Güncelleme Tarihi: 27/11/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}

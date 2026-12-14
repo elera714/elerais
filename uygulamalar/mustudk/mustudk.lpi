@@ -39,7 +39,6 @@
         <Filename Value="mustudk.lpr"/>
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
-        <CursorPos X="29" Y="15"/>
         <UsageCount Value="43"/>
         <Loaded Value="True"/>
       </Unit0>
@@ -353,7 +352,6 @@
         <Filename Value="anasayfafrm.pas"/>
         <IsPartOfProject Value="True"/>
         <EditorIndex Value="1"/>
-        <CursorPos X="19" Y="7"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit58>
@@ -384,7 +382,7 @@
         <UsageCount Value="10"/>
       </Unit62>
     </Units>
-    <JumpHistory Count="18" HistoryIndex="17">
+    <JumpHistory Count="20" HistoryIndex="19">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="86" Column="45" TopLine="55"/>
@@ -457,6 +455,14 @@
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="7" Column="19"/>
       </Position18>
+      <Position19>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="59" Column="62" TopLine="39"/>
+      </Position19>
+      <Position20>
+        <Filename Value="mustudk.lpr"/>
+        <Caret Line="9" Column="28"/>
+      </Position20>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>

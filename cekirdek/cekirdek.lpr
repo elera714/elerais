@@ -49,9 +49,12 @@ var
   Yukleyici: TYukleyici;
 begin
 
+  // çekirdeðin fpu / sse alanýný sýfýrla
+  FillByte(Isaretci($510000)^, 512, 0);
+
   asm
-    mov eax,SISTEM_ESP
-    mov esp,eax
+    mov  eax,SISTEM_ESP
+    mov  esp,eax
 
     // cr0 yazmacýnýn EM ve TS bitlerini temizle
     mov  eax,cr0
@@ -64,8 +67,10 @@ begin
     or   eax,(CR4_OSFXSR_BIT + CR4_OSXMMEXCPT_BIT)
     mov  cr4,eax
 
-    // x87 fpu / sse durumunu il durumuna getir
+    // fpu/sse'i ilk deðerlerle yükle ve durumunu kaydet
     fninit
+    mov  eax,$510000
+    fxsave [eax]
 
   // sayfalamayý aktifleþtir
 

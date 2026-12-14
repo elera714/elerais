@@ -35,7 +35,7 @@ implementation
 
 const
   PencereAdi: string = 'Dijital Defter';
-  DOSYA_BELLEK_KAPASITESI = TSayi4(4096 * 10);
+  DOSYA_BELLEK_KAPASITESI = TSayi4(1 * 4096 * 4096);  // 1MB
 
 var
   DosyaKimlik: TKimlik;

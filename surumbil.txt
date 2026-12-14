@@ -1,9 +1,12 @@
 *******************************************************************************
   Sürüm: 0.4.4 (sunucu / istemci) - 00.00.0000 (R40) - Beta
 *******************************************************************************
-  + CO_BOYUTLANDIRMA olayı eklendi
-  + smsjgor uygulamasının boyutlandırmaya bağlı mesaj görüntüleme işlevselliği artırıldı
 
+  + wav dosyalarını yürüten ses kartı uygulaması programlara eklendi
+  + çekirdeğe uygulamalar için, pencerenin yeniden boyutlandığını bildiren
+    CO_BOYUTLANDIRMA olayı eklendi
+  + smsjgor uygulamasının boyutlandırmaya bağlı mesaj görüntüleme işlevselliği artırıldı
+  + kirilim1..kirilim5 adında 5 ayrı grafik uygulaması eklendi
   + ahci + sata desteği eklendi
   + sound blaster 16 ses kartı çalışır hale getirildi
   + her bir görev için toplam bellek kullanım yapısı oluşturuldu

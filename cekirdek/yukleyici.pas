@@ -6,12 +6,11 @@
   Dosya Adý: yukleyici.pas
   Dosya Ýþlevi: sistem ilk açýlýþ yükleme iþlevleri gerçekleþtirir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 14/12/2026
 
  ==============================================================================}
 {$mode objfpc}
 {$asmmode intel}
-{$DEFINE SRC_SB}
 //{$DEFINE SRC_COM}
 {$DEFINE AG_YUKLE}
 unit yukleyici;
@@ -95,8 +94,17 @@ begin
   GPCIAygitlar := TPCIAygitlar.Create;
   GPCIAygitlar.AygitlariSorgula;
 
-  SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Að aygýtlarý yükleniyor...', []);
+  SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Fiziksel depolama aygýtlarý yükleniyor...', []);
+  GFizikselDepolama := TFizikselDepolama.Create;
+  GFizikselDepolama.Yukle;
+
+  // sistem tarafýndan desteklenen aygýtlarýn yüklenmeye baþlandýðý kýsým
   GAygitlar := TAygitlar.Create;
+
+  // bu aþamada að aygýtlarý listeye eklenirken diðer aygýtlar yükleniyor
+  GAygitlar.Yukle;
+
+  SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Að aygýtlarý yükleniyor...', []);
   GAygitlar.AgAygitlariniYukle;
 
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ ACPI donanýmý yükleniyor...', []);
@@ -111,13 +119,6 @@ begin
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ USB aygýtlarý yükleniyor...', []);
   GUSB := TUSB.Create;
 
-  SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Fiziksel depolama aygýtlarý yükleniyor...', []);
-  GFizikselDepolama := TFizikselDepolama.Create;
-  GFizikselDepolama.Yukle;
-
-  //
-  GAygitlar.Yukle;
-
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Mantýksal depolama aygýtlarý oluþturuluyor...', []);
   GMantiksalDepolama := TMantiksalDepolama.Create;
   GMantiksalDepolama.Yukle;
@@ -127,11 +128,9 @@ begin
   src_com.Yukle;
   {$ENDIF}
 
-  // sound blaster ses aygýtýný yükle
-  {$IFDEF SRC_SB}
+  // sound blaster 16 ses aygýtýný yükle
   SISTEM_MESAJ(mtBilgi, RENK_MAVI, '+ Ses kartý yükleniyor...', []);
   GSB16 := TSB16.Create;;
-  {$ENDIF}
 
   // að bileþenlerini yükle
   {$IFDEF AG_YUKLE}
@@ -173,19 +172,11 @@ begin
   ServisGrafik.Start;
 
   // sistem kontrol görevi oluþtur
-  PrgTest := TPrgTest.Create('STest');
+  PrgTest := TPrgTest.Create('SPrgTest');
   PrgTest.Start;
 
   ServisKontrol := TServisKontrol.Create('SKontrol');
   ServisKontrol.Start;
-
-  PrgTest := TPrgTest.Create('SPrgTest');
-  PrgTest.Start;
-
-  // ohci kontrol görevi oluþtur
-  {GPrgOHCI := TPrgOHCI.Create;
-  GetMem(OHCIESP, 4096);
-  Memur('ohci', @GPrgOHCI.Kontrol1, TSayi4(OHCIESP), CALISMA_SEVIYE0, True);}
 
   // arp tablosu güncelleme görevi oluþtur
   ServisARP := TServisARP.Create('SARPGüncelleme');

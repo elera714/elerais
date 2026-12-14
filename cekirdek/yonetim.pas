@@ -15,12 +15,9 @@ unit yonetim;
 
 interface
 
-uses paylasim, gn_pencere, zamanlayici, gorselnesne, arge, gn_dugme;
+uses paylasim, gn_pencere, zamanlayici, gorselnesne, arge, gn_dugme, aygit;
 
 type
-
-  { TYonetim }
-
   TYonetim = object
   public
     procedure Yukle;
@@ -29,7 +26,6 @@ type
     procedure KaydedilenProgramlariYenidenYukle;
     procedure AssertIslevi(const FMesaj, FAd: shortstring; FSiraNo: TISayi4;
       FHataAdresi: Isaretci);
-    procedure USBPortKontrol;
   end;
 
 var
@@ -40,7 +36,8 @@ implementation
 
 uses gdt, gorev, src_klavye, dhcpv4i, sistemmesaj, dosyalar, gn_masaustu, src_disket,
   mdepolama, baglantilar, olayyonetim, sistem, gn_islevler, src_ps2, aygityonetimi,
-  vbox, elr1, dhcpv4, src_sb16, usb, ohci, sysutils, fdepolama;
+  vbox, elr1, dhcpv4, src_sb16, usb, ohci, sysutils, fdepolama, src_pcnet32, src_e1000,
+  pci, src_vesa20;
 
 {==============================================================================
   yönetim ilk yükleme iþlevlerini gerçekleþtirir
@@ -170,6 +167,7 @@ var
   Bellek: array[0..31] of TSayi1;
   s: string;
   p: Isaretci;
+  D: TBaglantiBilgisi;
 begin
 
   // masaüstü aktif olana kadar bekle
@@ -263,43 +261,55 @@ begin
             //DosyaKopyala('disk1:\progrmlr\agbilgi.c', 'disk2:\progrmlr\agbilgi.c');
             //DosyalariKopyala;
 
-            {i := Length(FDugme);
-            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);
-            SetLength(FDugme, 1);
-            i := Length(FDugme);
-            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %d', [i]);}
+            {i := BGAKayitOku(BGA_ID);
+            j := BGAKayitOku(BGA_VIDEO_MEMORY);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'i: %.4x', [i]);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'j: %.4x', [j]);}
+            // Güzel. i = $B0C4 deðeri BGA aygýtýnýn VBE 2.0 uyumlu olduðunu gösteriyor.
+            //j = $0001 ise video belleðinin 1 × 64 KB, yani 64 KB olduðunu gösteriyor.
 
-            //GSB16.Yurut('disk1:\8bits.wav');
-            //GSB16.Yurut('disk1:\8bitm.wav', False);
 
-//            i := GUSB.FUsbOHCI.PortSayisi;
-            {SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Port sayýsý: %d', [i]);
-            if(i > 0) then
-            begin
+            if BGAModAyarla(BGAModListesi[1][0], BGAModListesi[1][1], 24) then
+              SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'i: %.8x', [i])
+            else SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'j: %.8x', [i]);
 
-              for j := 0 to i - 1 do
-              begin}
+            GEkranKartSurucusu.KartBilgisi.YatayCozunurluk := 800;
+            GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk := 600;
+            GEkranKartSurucusu.KartBilgisi.SatirdakiByteSayisi := 800 * 3;
+              // Baþarýsýz
 
-                //SISTEM_MESAJ(mtBilgi, RENK_MAVI, '%d. aygýt durumu %.8x', [j, k]);
-                k := GUSB.FUsbOHCI.PortDurum(0);
-                SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %.8x', [k]);
-                if((k and OHCI_PORT_CSC) <> 0) then GUSB.FUsbOHCI.PortuHazirla(0);
+              {i := BGAKayitOku(BGA_XRES);
+              SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'i: %.4x', [i]);
+              i := BGAKayitOku(BGA_YRES);
+              SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'j: %.4x', [i]);
+              i := BGAKayitOku(BGA_BPP);
+              SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'k: %.4x', [i]);}
 
-                GUSB.FUsbOHCI.Calistir(0, $80, $06, $0100, 18, @Bellek);
+            {BGAKayitYaz(BGA_ENABLE, $0000);
 
-                s := '';
-                for i := 0 to 18 - 1 do
-                begin
+            BGAKayitYaz(BGA_XRES, 800);
+            BGAKayitYaz(BGA_YRES, 600);
+            BGAKayitYaz(BGA_BPP, 24);
 
-                  s := s + Format('%.2x,', [Bellek[i]]);
-                end;
-                SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);
+            BGAKayitYaz(BGA_VIRT_WIDTH, 800);
+            BGAKayitYaz(BGA_X_OFFSET, 0);
+            BGAKayitYaz(BGA_Y_OFFSET, 0);
 
-                //k := GUSB.FUsbOHCI.PortDurum(j);
-                //SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %.8x', [k]);
-//              end;
-//            end;
+            BGAKayitYaz(BGA_ENABLE, $0041);}
 
+
+            //BGA'nýn ENABLE kaydýndaki $40 LFB etkinliðini, $01 ise görüntü modunun etkin olduðunu gösterir.
+{
+      GUSB.FUsbOHCI.Calistir(0, $80, $06, $0100, 18, @Bellek);
+
+      s := '';
+      for i := 0 to 18 - 1 do
+      begin
+
+        s := s + Format('%.2x,', [Bellek[i]]);
+      end;
+      SISTEM_MESAJ(mtBilgi, RENK_MAVI, 'Deðer: %s', [s]);
+}
             {MD := GMantiksalDepolama.SurucuAl('disk2');
             DSELR := TELR1(GDosyalar.Yeni(MD));
             DSELR.SistemKlasorleriniOlustur;}
@@ -314,8 +324,16 @@ begin
           else if(TusKarakterDegeri = '4') then
           begin
 
-            p := GUSB.FUsbOHCI.Calistir(0, $00, $05, 1, 0, nil);
-            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %.8x', [POHCITD(p)^.Control]);
+            {p := GUSB.FUsbOHCI.Calistir(0, $00, $05, 1, 0, nil);
+            SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'U: %.8x', [POHCITD(p)^.Control]);}
+            if BGAModAyarla(BGAModListesi[2][0], BGAModListesi[2][1], 24) then
+              SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'i: %.8x', [i])
+            else SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'j: %.8x', [i]);
+
+            GEkranKartSurucusu.KartBilgisi.YatayCozunurluk := 1024;
+            GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk := 768;
+            GEkranKartSurucusu.KartBilgisi.SatirdakiByteSayisi := 1024 * 3;
+
 
 
 {            k := GUSB.FUsbOHCI.PortDurum(0);
@@ -572,7 +590,7 @@ begin
     if(GAgBaglantilari <> nil) and (GAgBaglantilari.AgBaglantiSayisi > 0) then
       GAgBaglantilari.AB.VerileriIsle;
 
-    if not(GVirtualBox = nil) then GVirtualBox.FareKonumDegerleriniAl;
+    //if not(GVirtualBox = nil) then GVirtualBox.FareKonumDegerleriniAl;
 
     // fare olaylarýný iþle
     GOlayYonetim.FareOlaylariniIsle;
@@ -583,10 +601,15 @@ begin
     // sonlandýrýlmýþ olarak iþaretlenen görevleri sonlandýr
     GGorevler.IsaretlenenGorevleriSonlandir;
 
-    if not(GFare = nil) and GFare.FBasladi then GFare.RaporuIsle;
+    {D := PCNET32BaglantiDurumuOku;
+    if(D.Bagli) then
+      SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'baðlý', [])
+    else SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'baðsýz', []);}
 
-    GUSB.FUsbOHCI.PortDegisimleriniIsle;
-    //USBPortKontrol;
+    //if not(GFare = nil) and GFare.FBasladi then GFare.RaporuIsle;
+
+    // ohci port deðiþim iþlemlerini gerçekleþtirir
+    if(GUSB.FAygitSayisi > 0) then GUSB.FUsbOHCI.PortDegisimleriniIsle;
 
     //if not(GAgBaglantilari.AB = nil) then GAgBaglantilari.AB.OnayMesajlariniGonder;
   end;
@@ -736,25 +759,6 @@ procedure TYonetim.AssertIslevi(const FMesaj, FAd: shortstring; FSiraNo: TISayi4
 begin
 
   SISTEM_MESAJ(mtBilgi, RENK_KIRMIZI, 'Assert: %s', [FMesaj]);
-end;
-
-procedure TYonetim.USBPortKontrol;
-var
-  Portlar: TSayi4;
-  i: TSayi4;
-begin
-  Portlar := GUsbOHCI.PortDegisimleriniAl;
-
-  for i := 0 to GUSB.FUsbOHCI.PortSayisi - 1 do
-  begin
-    if (Portlar and (TSayi4(1) shl i)) <> 0 then
-    begin
-      if (GUSB.FUsbOHCI.PortDurum(i) and 1) <> 0 then
-        SISTEM_MESAJ(mtBilgi, RENK_BORDO, 'USB aygiti baglandi', [])
-      else
-        SISTEM_MESAJ(mtBilgi, RENK_BORDO, 'USB aygiti cikarildi', []);
-    end;
-  end;
 end;
 
 end.

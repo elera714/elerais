@@ -6,7 +6,7 @@
   Dosya Adı: k_diger.pas
   Dosya İşlevi: kategorik olmayan diğer işlevleri içerir
 
-  Güncelleme Tarihi: 21/08/2026
+  Güncelleme Tarihi: 14/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -21,12 +21,15 @@ function DigerCagriIslevleri(AIslevNo: TSayi4; ADegiskenler: Isaretci): TISayi4;
 
 implementation
 
+uses src_sb16, gorev;
+
 {==============================================================================
   kategorik olmayan kesme çağrılarını yönetir
  ==============================================================================}
 function DigerCagriIslevleri(AIslevNo: TSayi4; ADegiskenler: Isaretci): TISayi4;
 var
   Islev, Sayi4: TSayi4;
+  s: string;
 begin
 
   Result := HATA_ISLEV;
@@ -45,6 +48,14 @@ begin
     end;
 
     Result := Sayi4;
+  end
+  else if(Islev = 2) then
+  begin
+
+    s := PKarakterKatari(PSayi4(ADegiskenler + 00)^ + GGorevler.FAktifGrvBelAdr)^;
+
+    // ön değer olarak wav dosyasını stereo olarak çal
+    GSB16.Yurut(s, True);
   end;
 end;
 

@@ -7,10 +7,11 @@
   Dosya İşlevi: çekirdek içerisinde ayrı olarak çalışarak işlem yapacak (process)
     iş birimini (thread) oluşturur
 
-  Güncelleme Tarihi: 05/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}
+{$asmmode intel}
 unit thread;
 
 interface
@@ -105,6 +106,17 @@ begin
 
     // görev değişim sayacını sıfırla
     G.FGrvSayac := 0;
+
+    FillByte(Isaretci((G.FKimlik * 512) + $510000)^, 512, 0);
+
+    // görev fpu/sse'i ilk değerlerle yükle ve durumunu kaydet
+    asm
+      fninit
+      mov   eax,G.FKimlik;
+      imul  eax,512
+      add   eax,$510000
+      fxsave [eax]
+    end;
 
     // bellek başlangıç adresi
     G.FBellekBaslAdr := TSayi4(@AIslev);

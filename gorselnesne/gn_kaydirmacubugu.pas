@@ -6,7 +6,7 @@
   Dosya Adı: gn_kaydirmacubugu.pas
   Dosya İşlevi: kaydırma çubuğu (TScrollBar) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -91,14 +91,26 @@ begin
       Pencere.Guncelle;
     end;
 
-    // alt, üst değerlerini belirle
+    // mevcut değeri al
+    $020E:
+    begin
+
+      KaydirmaCubugu := TKaydirmaCubugu(GGNesneler.NesneTipiniKontrolEt(
+        PKimlik(ADegiskenler + 00)^, gntKaydirmaCubugu));
+      if(KaydirmaCubugu <> nil) then
+        Result := KaydirmaCubugu.MevcutDeger
+      else Result := 0;
+    end;
+
+    // alt, üst ve mevcut değerleri belirle
     $010F:
     begin
 
       KaydirmaCubugu := TKaydirmaCubugu(GGNesneler.NesneTipiniKontrolEt(
         PKimlik(ADegiskenler + 00)^, gntKaydirmaCubugu));
       if(KaydirmaCubugu <> nil) then KaydirmaCubugu.DegerleriBelirle(
-        PISayi4(ADegiskenler + 04)^, PISayi4(ADegiskenler + 08)^, 0, 1);
+        PISayi4(ADegiskenler + 04)^, PISayi4(ADegiskenler + 08)^,
+        PISayi4(ADegiskenler + 12)^, PISayi4(ADegiskenler + 16)^);
     end;
   end;
 end;

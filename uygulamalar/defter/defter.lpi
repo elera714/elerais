@@ -263,8 +263,6 @@
         <IsPartOfProject Value="True"/>
         <IsVisibleTab Value="True"/>
         <EditorIndex Value="1"/>
-        <TopLine Value="141"/>
-        <CursorPos X="19" Y="172"/>
         <UsageCount Value="20"/>
         <Loaded Value="True"/>
       </Unit36>
@@ -293,7 +291,7 @@
         <UsageCount Value="10"/>
       </Unit40>
     </Units>
-    <JumpHistory Count="18" HistoryIndex="17">
+    <JumpHistory Count="20" HistoryIndex="19">
       <Position1>
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="152" Column="38" TopLine="135"/>
@@ -365,6 +363,14 @@
         <Filename Value="anasayfafrm.pas"/>
         <Caret Line="92" Column="37" TopLine="76"/>
       </Position18>
+      <Position19>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="162" Column="56" TopLine="142"/>
+      </Position19>
+      <Position20>
+        <Filename Value="anasayfafrm.pas"/>
+        <Caret Line="208" Column="52" TopLine="185"/>
+      </Position20>
     </JumpHistory>
   </ProjectOptions>
   <CompilerOptions>

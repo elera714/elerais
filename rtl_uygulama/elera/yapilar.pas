@@ -406,6 +406,7 @@ function TimeToStr(Buffer: array of Byte): string;
 function Saat2KK(ADeger: TSayi4): string;
 function DateToStr(Buffer: array of Word; GunAdiEkle: Boolean): string;
 function Tarih2KK(ADeger: TSayi4): string;
+function IntToHex(Deger: QWord; Basamak: TSayi1): string;
 function StrToHex(Val: string): LongWord;
 function UpperCase(s: string): string;
 procedure Tasi2(AKaynak, AHedef: Isaretci; AUzunluk: TSayi4);
@@ -679,6 +680,23 @@ begin
 
   // yıl değerini karakter katarına çevir
   Result += '.' + IntToStr((ADeger shr 16) and $FFFF);
+end;
+
+function IntToHex(Deger: QWord; Basamak: TSayi1): string;
+const
+  HexKarakterler: array[0..15] of Char = '0123456789ABCDEF';
+var
+  i: TSayi4;
+begin
+
+  SetLength(Result, Basamak);
+
+  for i := Basamak downto 1 do
+  begin
+
+    Result[i] := HexKarakterler[Deger and $0F];
+    Deger := Deger shr 4;
+  end;
 end;
 
 {==============================================================================

@@ -56,7 +56,7 @@ begin
   FRenkSecici.Olustur(FPencere.Kimlik, 5, 19, 184, 32);
   FRenkSecici.Goster;
 
-  FetiBilgi[1].Olustur(FPencere.Kimlik, 5, 60, $FF0000, 160, 16, 'Masaüstü Resimleri:');
+  FetiBilgi[1].Olustur(FPencere.Kimlik, 5, 60, 160, 16, $FF0000, 'Masaüstü Resimleri:');
   FetiBilgi[1].Goster;
 
   // liste kutusu oluþtur

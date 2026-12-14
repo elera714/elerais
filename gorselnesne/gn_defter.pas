@@ -6,7 +6,7 @@
   Dosya Adı: gn_defter.pas
   Dosya İşlevi: defter nesnesi (TMemo) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 04/12/2026
+  Güncelleme Tarihi: 13/12/2026
 
   Bilgi: bu görsel nesne 13.05.2020 tarih itibariyle nesnenin program bölümüne eklenen
     10K ve çekirdek bölümüne eklenen 10K bellek kullanmaktadır.
@@ -19,6 +19,10 @@ unit gn_defter;
 interface
 
 uses gorselnesne, paylasim, gn_panel, gn_kaydirmacubugu;
+
+const
+  // tekerleğin her bir dönüşünde kaydırılacak satır sayısı
+  KAYDIRMA_KATSAYISI = 3;
 
 type
   PDefter = ^TDefter;
@@ -476,7 +480,7 @@ begin
   begin
 
     i := Defter.FDikeyKCubugu.MevcutDeger;
-    Inc(i, AOlay.Deger1);
+    Inc(i, (AOlay.Deger1 * KAYDIRMA_KATSAYISI));
 
     // metni yukarı kaydırma işlevi
     if(AOlay.Deger1 < 0) then

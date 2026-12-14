@@ -6,7 +6,7 @@
   Dosya Adı: paylasim.pas
   Dosya İşlevi: program arabiriminde kullanılacak sabit değerleri içerir
 
-  Güncelleme Tarihi: 12/12/2026
+  Güncelleme Tarihi: 14/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -50,6 +50,7 @@ const
   SAC_FARE	                  = $10;
   SAC_GIYSI                   = $11;
   SAC_ILETISIM                = $12;
+  SAC_DIGER                   = $13;
 
   // görsel nesneler
   GN_MASAUSTU                 = $01 shl 8;
@@ -99,6 +100,8 @@ const
   // yeni sistem çağrılarının tanımlanacağı alan
   
   EKRAN_COZUNURLUGUNUAL       = $00010200 + SAC_EKRAN;
+  EKRAN_PAR_DEGERAL           = $01000000 + C_AL + SAC_EKRAN;     // parlaklık değeri
+  EKRAN_PAR_DEGERYAZ          = $01000000 + C_YAZ + SAC_EKRAN;
 
   MASAUSTU_OLUSTUR	          = C_OLUSTUR + GN_MASAUSTU + SAC_GNESNE;
   MASAUSTU_GOSTER		          = C_GOSTER + GN_MASAUSTU + SAC_GNESNE;
@@ -224,7 +227,8 @@ const
   KAYDIRMACUBUGU_OLUSTUR 	    = C_OLUSTUR + GN_KAYDIRMACUBUGU + SAC_GNESNE;
   KAYDIRMACUBUGU_GOSTER		    = C_GOSTER + GN_KAYDIRMACUBUGU + SAC_GNESNE;
   KAYDIRMACUBUGU_HIZALA       = C_HIZALA + GN_KAYDIRMACUBUGU + SAC_GNESNE;
-  KAYDIRMACUBUGU_YAZ_ARALIK   = $01000000 + C_YAZ + GN_KAYDIRMACUBUGU + SAC_GNESNE;
+  KAYDIRMACUBUGU_AL_MD        = $02000000 + C_AL + GN_KAYDIRMACUBUGU + SAC_GNESNE;    // Mevcut Değer
+  KAYDIRMACUBUGU_YAZ_OD       = $01000000 + C_YAZ + GN_KAYDIRMACUBUGU + SAC_GNESNE;   // Ön Değerler
 
   KARMALISTE_OLUSTUR	        = C_OLUSTUR + GN_KARMALISTE + SAC_GNESNE;
   KARMALISTE_GOSTER	          = C_GOSTER + GN_KARMALISTE + SAC_GNESNE;
@@ -399,6 +403,10 @@ const
   ILETISIM_DNS_ICERIKAL       = $00040200 + SAC_ILETISIM;
   ILETISIM_DNS_KAPAT          = $00050200 + SAC_ILETISIM;
   ILETISIM_DNS_YOKET          = $00060200 + SAC_ILETISIM;
+
+  // sınıf dışı işlevler
+  DIGER_RDTSC_AL              = $00000100 + SAC_DIGER;
+  DIGER_DOSYA_CAL             = $00000200 + SAC_DIGER;
 
 const
   // çekirdeğin ürettiği genel olaylar - çekirdek olay (CO)

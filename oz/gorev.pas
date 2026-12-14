@@ -6,7 +6,7 @@
   Dosya Adý: gorev.pas
   Dosya Ýþlevi: görev (program) yönetim iþlevlerini içerir
 
-  Güncelleme Tarihi: 12/12/2026
+  Güncelleme Tarihi: 14/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -37,7 +37,8 @@ const
   DEFTER_BELLEK_U       = TSayi4(1 * 4096 * 4096);
 
 type
-  TDosyaTip = (dtBilinmiyor, dtDiger, dtCalistirilabilir, dtSurucu, dtResim, dtBelge);
+  TDosyaTip = (dtBilinmiyor, dtDiger, dtCalistirilabilir, dtSurucu, dtResim,
+    dtBelge, dtSes);
 
 type
   TDosyaIliskisi = record
@@ -173,7 +174,7 @@ const
     ('Hata No: 15 - Tanýmlanmamýþ'));
 
 const
-  ILISKILI_UYGULAMA_SAYISI = 16;
+  ILISKILI_UYGULAMA_SAYISI = 17;
   IliskiliUygulamaListesi: array[0..ILISKILI_UYGULAMA_SAYISI - 1] of TDosyaIliskisi = (
     (Uzanti: 'c';    Uygulama: '';             DosyaTip: dtCalistirilabilir),
 
@@ -191,6 +192,9 @@ const
     (Uzanti: 'pas';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
     (Uzanti: 'sh';    Uygulama: 'defter.c';     DosyaTip: dtBelge),
     (Uzanti: 'txt';   Uygulama: 'defter.c';     DosyaTip: dtBelge),
+
+    (Uzanti: 'wav';   Uygulama: 'mc.c';         DosyaTip: dtSes),
+
     (Uzanti: 'bmp';   Uygulama: 'resimgor.c';   DosyaTip: dtResim),
 
     (Uzanti: '';      Uygulama: 'dsybil.c';     DosyaTip: dtDiger));
@@ -226,6 +230,18 @@ begin
 
   FCalismaSureMS := 0;
   FCalismaSureSayac := 0;
+
+  // görevin fpu / sse alanýný sýfýrla
+  FillByte(Isaretci((AKimlik * 512) + $510000)^, 512, 0);
+
+  // görev fpu/sse'i ilk deðerlerle yükle ve durumunu kaydet
+  asm
+    fninit
+    mov   eax,AKimlik
+    imul  eax,512
+    add   eax,$510000
+    fxsave [eax]
+  end;
 
   FOlayBellekAdresi := nil;
   FOlayYazmaImlec := 0;
@@ -500,8 +516,8 @@ begin
 
   // dosya çalýþtýrýlabilir bir dosya deðil ise dosyanýn birlikte açýlacaðý
   // öndeðer olarak tanýmlanan programý bul
-  if((IliskiliProgram.DosyaTip = dtResim) or (IliskiliProgram.DosyaTip = dtBelge)
-    or (IliskiliProgram.DosyaTip = dtDiger)) then
+  if((IliskiliProgram.DosyaTip = dtBelge) or (IliskiliProgram.DosyaTip = dtSes) or
+    (IliskiliProgram.DosyaTip = dtResim) or (IliskiliProgram.DosyaTip = dtDiger)) then
   begin
 
     // eðer dosya çalýþtýrýlabilir deðil ise dosyayý, öndeðer olarak tanýmlanan
@@ -532,7 +548,8 @@ begin
 
   // uygulamalarýn verilerini iþleyebilmesi için gerekli bellek uzunluðu
   IhtiyacBellekUz := 0;
-  if(DosyaAdi = 'defter.c') then IhtiyacBellekUz := DEFTER_BELLEK_U;
+  if(DosyaAdi = 'defter.c') or (DosyaAdi = 'pebilgi.c') then
+    IhtiyacBellekUz := DEFTER_BELLEK_U;
 
   // görev için gerekli toplam bellek miktarý
   ToplamBellekUz := BellekUz + YiginBellekUz + IhtiyacBellekUz;
