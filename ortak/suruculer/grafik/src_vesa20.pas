@@ -6,7 +6,7 @@
   Dosya Adı: src_vesa20.pas
   Dosya İşlevi: genel vesa 2.0 grafik kartı sürücüsü
 
-  Güncelleme Tarihi: 13/12/2026
+  Güncelleme Tarihi: 15/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -61,6 +61,7 @@ type
     procedure NoktaYaz(AGorselNesne: TGorselNesne; AYatay, ADikey: TISayi4; ARenk: TRenk;
       ARenkDonustur: Boolean);
     procedure EkranBelleginiGuncelle;
+    function CozunurlukDegister(AX, AY, ABPP: TSayi4): Boolean;
     property ArkaBellek: Isaretci read FArkaBellek write FArkaBellek;
     property Parlaklik: TSayi4 read FParlaklik write FParlaklik;
   end;
@@ -73,7 +74,8 @@ procedure SatirGolgele24(AYatayX, AUzunluk, AParlaklik: TSayi4);
 
 implementation
 
-uses donusum, gn_menu, gn_acilirmenu, fareimlec, gdt, src_ps2, gn_islevler;
+uses donusum, gn_menu, gn_acilirmenu, fareimlec, gdt, src_ps2, src_bga,
+  gn_islevler;
 
 {==============================================================================
   vesa 2.0 grafik sürücüsünün ana yükleme işlevlerini içerir
@@ -372,6 +374,25 @@ begin
   end;
 end;
 
+{==============================================================================
+  ekran çözünürlüğünü değiştirir
+ ==============================================================================}
+function TEkranKartSurucusu.CozunurlukDegister(AX, AY, ABPP: TSayi4): Boolean;
+begin
+
+  // ekran çözünürlüğü başarılı bir şekilde değiştiyse
+  // ilgili değişkenleri de güncelle
+  Result := BGACozunurlukDegistir(AX, AY, ABPP);
+
+  if(Result) then
+  begin
+
+    KartBilgisi.YatayCozunurluk := AX;
+    KartBilgisi.DikeyCozunurluk := AY;
+    KartBilgisi.PixelBasinaBitSayisi := 3;
+    KartBilgisi.SatirdakiByteSayisi := AX * 3;
+  end;
+end;
 
 // görsel ana nesne çizimlerini arka belleğe çizer
 // bilgi-1: bu ana nesneler: masaüstü, pencere ve menülerdir

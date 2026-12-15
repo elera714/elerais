@@ -99,9 +99,10 @@ const
 
   // yeni sistem çağrılarının tanımlanacağı alan
   
-  EKRAN_COZUNURLUGUNUAL       = $00010200 + SAC_EKRAN;
-  EKRAN_PAR_DEGERAL           = $01000000 + C_AL + SAC_EKRAN;     // parlaklık değeri
-  EKRAN_PAR_DEGERYAZ          = $01000000 + C_YAZ + SAC_EKRAN;
+  EKRAN_COZUNUKAL             = $01000000 + C_AL + SAC_EKRAN;
+  EKRAN_COZUNUKYAZ            = $01000000 + C_YAZ + SAC_EKRAN;
+  EKRAN_PAR_DEGERAL           = $02000000 + C_AL + SAC_EKRAN;     // parlaklık değeri
+  EKRAN_PAR_DEGERYAZ          = $02000000 + C_YAZ + SAC_EKRAN;
 
   MASAUSTU_OLUSTUR	          = C_OLUSTUR + GN_MASAUSTU + SAC_GNESNE;
   MASAUSTU_GOSTER		          = C_GOSTER + GN_MASAUSTU + SAC_GNESNE;

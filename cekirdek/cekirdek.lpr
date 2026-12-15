@@ -49,6 +49,8 @@ var
   Yukleyici: TYukleyici;
 begin
 
+  AssertErrorProc := @AssertIslevi;
+
   // çekirdeðin fpu / sse alanýný sýfýrla
   FillByte(Isaretci($510000)^, 512, 0);
 

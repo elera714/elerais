@@ -29,6 +29,7 @@ type
 type
   TfrmAnaSayfa = object(TForm)
   private
+    FEkrG, FEkrY, FEkrBS: TSayi4;     // ekran bilgileri
     FGiysi: TGiysi;
     procedure TarihSaatBilgileriniGuncelle;
     procedure CalisanProgramListesineEkle(AProgramKayit: TProgramKayit);
@@ -115,7 +116,6 @@ var
   GCdeMevcutDugmeSayisi: TSayi4;        // görev çubuðunda mevcut / çalýþan düðme sayýsý
   GBD, OncekiGBD: TSayi4;               // görev bayrak deðerleri
   s: string;
-  Sonuc: TISayi4;
 
   ArkaPlan: TSayi4;             // arka plan: 1 = arka plan rengi, 2 = duvar kaðýdý
   DuvarKagidi: string;          // duvar kaðýdý dosya adý
@@ -139,7 +139,7 @@ begin
   end;
 
   // ekran çözünürlüðünü al
-  FEkran.CozunurlukAl;
+  FEkran.CozunurlukAl(FEkrG, FEkrY, FEkrBS);
 
   // oluþturulan masaüstü sayýsýný al
   if(FMasaustu.ToplamMasaustuSayisi >= 4) then FGorev.Sonlandir(-1);
@@ -158,8 +158,8 @@ begin
   FGiysi.Aktiflestir(AktifGiysi);
 
   // görev yönetim ana paneli
-  FGorevPenceresi.Olustur(FMasaustu.Kimlik, FEkran.A0, FEkran.Yukseklik0 - 40,
-    FEkran.Genislik0, 40, ptBasliksiz, '', $FFFFFF);
+  FGorevPenceresi.Olustur(FMasaustu.Kimlik, 0, (FEkrY - 1) - 40, FEkrG - 1, 40,
+    ptBasliksiz, '', $FFFFFF);
 
   FSolPanel.Olustur(FGorevPenceresi.Kimlik, 0, 0, 65, 18, 4, $C0CFFA, $DCE4FC, 0, '');
   FSolPanel.Hizala(hzSol);
@@ -196,7 +196,7 @@ begin
   FZamanlayici.Baslat;
 
   // masaüstü için ELERA düðmesine baðlý menü oluþtur
-  FBaslatMenusu.Olustur(0, FEkran.Yukseklik0 - 40 - ((BASLATMENUSU_PSAYISI * 26) + 8),
+  FBaslatMenusu.Olustur(0, FEkrY - 40 - ((BASLATMENUSU_PSAYISI * 26) + 8),
     250, (BASLATMENUSU_PSAYISI * 26) + 8, 26);
 
   // programlarý listeye ekle

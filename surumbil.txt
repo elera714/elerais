@@ -2,7 +2,10 @@
   Sürüm: 0.4.4 (sunucu / istemci) - 00.00.0000 (R40) - Beta
 *******************************************************************************
 
-  + wav dosyalarını yürüten ses kartı uygulaması programlara eklendi
+  + bochs grafik sürücüsü (Bochs Grafik Adaptörü) sisteme eklendi
+  + sisteme ekran çözünürlüğü değiştirilebilme özelliği eklendi
+  + ekran çözünürlüğü ve parlaklığı değiştirmek için ekran.c uygulaması sisteme eklendi
+  + wav dosyalarını yürüten ses kartı uygulaması (mc.c - Müzik Çalar) programlara eklendi
   + çekirdeğe uygulamalar için, pencerenin yeniden boyutlandığını bildiren
     CO_BOYUTLANDIRMA olayı eklendi
   + smsjgor uygulamasının boyutlandırmaya bağlı mesaj görüntüleme işlevselliği artırıldı

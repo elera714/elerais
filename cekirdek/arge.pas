@@ -79,7 +79,7 @@ procedure KaydedilenProgramlariYenidenYukle;
 
 implementation
 
-uses donusum, zamanlayici, sistemmesaj, dosyalar, gorev, gn_islevler;
+uses donusum, zamanlayici, sistemmesaj, dosyalar, gorev, gn_islevler, port, src_vesa20;
 
 procedure TNesne.Olustur;
 begin

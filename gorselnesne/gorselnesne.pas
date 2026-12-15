@@ -6,7 +6,7 @@
   Dosya Adı: gorselnesne.pas
   Dosya İşlevi: tüm görsel nesnelerin türediği temel görsel ana yapı
 
-  Güncelleme Tarihi: 12/12/2026
+  Güncelleme Tarihi: 14/12/2026
 
   Bilgi: bu görsel yapı, tüm nesnelerin ihtiyaç duyabileceği ana yapıları içerir
 
@@ -872,7 +872,7 @@ var
 begin
 
   // saat değerini karakter katarına çevir
-  Saat := TimeToStr(ASaat);
+  Saat := donusum.TimeToStr(ASaat);
 
   // saat değerini belirtilen koordinatlara yaz
   YaziYaz(ASol, AUst, Saat, ARenk);

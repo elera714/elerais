@@ -6,7 +6,7 @@
   Dosya Adı: k_ekran.pas
   Dosya İşlevi: ekran (screen) yönetim işlevlerini içerir
 
-  Güncelleme Tarihi: 14/11/2026
+  Güncelleme Tarihi: 15/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -28,35 +28,59 @@ uses gorev, src_vesa20;
 function EkranCagriIslevleri(AIslevNo: TSayi4; ADegiskenler: Isaretci): TISayi4;
 var
   IslevNo: TSayi4;
-  Konum: PKonum;
+  p: PSayi4;
+  i: TSayi4;
+  Gen, Yuk, BS: Sayi4;    // Genişlik, Yükseklik, Bit Sayısı
 begin
 
   Result := HATA_ISLEV;
 
   // işlev no
-  IslevNo := (AIslevNo and $FF);
+  IslevNo := ((AIslevNo shr 8) and $FFFF);
 
-  // ana işlev
-  if(IslevNo = 2) then
+  // ekran çözünürlüğünü al
+  if(IslevNo = $010E) then
   begin
 
-    // alt işlev
-    IslevNo := ((AIslevNo shr 8) and $FF);
+    // çözünürlük değerlerini belirtilen bellek adresine yaz
+    p := PSayi4(PSayi4(ADegiskenler + 00)^ + GGorevler.FAktifGrvBelAdr);
+    p^ := GEkranKartSurucusu.KartBilgisi.YatayCozunurluk;
+    p := PSayi4(PSayi4(ADegiskenler + 04)^ + GGorevler.FAktifGrvBelAdr);
+    p^ := GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk;
+    p := PSayi4(PSayi4(ADegiskenler + 08)^ + GGorevler.FAktifGrvBelAdr);
+    p^ := GEkranKartSurucusu.KartBilgisi.PixelBasinaBitSayisi;
 
-    // ekran çözünürlüğünü al
-    if(IslevNo = 1) then
-    begin
+    // işlev başarı kodunu geri döndür
+    Result := HATA_YOK;
+  end
 
-      // çözünürlük değerlerini belirtilen bellek adreslerine kopyala
-      Konum := PKonum(PSayi4(ADegiskenler + 00)^ + GGorevler.FAktifGrvBelAdr);
+  // ekran çözünürlüğünü değiştir
+  else if(IslevNo = $010F) then
+  begin
 
+    Gen := PSayi4(ADegiskenler + 00)^;
+    Yuk := PSayi4(ADegiskenler + 04)^;
+    BS := PSayi4(ADegiskenler + 08)^;
 
-      Konum^.Sol := GEkranKartSurucusu.KartBilgisi.YatayCozunurluk;
-      Konum^.Ust := GEkranKartSurucusu.KartBilgisi.DikeyCozunurluk;
+    if(GEkranKartSurucusu.CozunurlukDegister(Gen, Yuk, BS)) then
+      Result := HATA_YOK
+    else Result := 1;
+  end
 
-      // işlev başarı kodunu geri döndür
-      Result := HATA_YOK;
-    end;
+  // ekran parlaklığını al
+  else if(IslevNo = $020E) then
+  begin
+
+    Result := GEkranKartSurucusu.Parlaklik;
+  end
+
+  // ekran parlaklığını değiştir
+  else if(IslevNo = $020F) then
+  begin
+
+    i := PSayi4(ADegiskenler + 00)^;
+    GEkranKartSurucusu.Parlaklik := i;
+    Result := HATA_YOK;
   end;
 end;
 

@@ -6,7 +6,7 @@
   Dosya Adı: genel8x16.pas
   Dosya İşlevi: sistem öndeğer yazı tipi karakter setini içerir
 
-  Güncelleme Tarihi: 02/08/2026
+  Güncelleme Tarihi: 15/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -1183,9 +1183,9 @@ const
     (Genislik: 07; Yukseklik: 08; YT: 01; DT: 03; Adres: @KAR088),  // X
     (Genislik: 07; Yukseklik: 08; YT: 01; DT: 03; Adres: @KAR089),  // Y
     (Genislik: 05; Yukseklik: 08; YT: 02; DT: 03; Adres: @KAR090),  // Z
-    (Genislik: 03; Yukseklik: 10; YT: 03; DT: 03; Adres: @KAR091),  // [
+    (Genislik: 03; Yukseklik: 10; YT: 04; DT: 02; Adres: @KAR091),  // [
     (Genislik: 04; Yukseklik: 10; YT: 01; DT: 02; Adres: @KAR092),  // \
-    (Genislik: 03; Yukseklik: 10; YT: 01; DT: 03; Adres: @KAR093),  // ]
+    (Genislik: 03; Yukseklik: 10; YT: 03; DT: 02; Adres: @KAR093),  // ]
     (Genislik: 05; Yukseklik: 04; YT: 01; DT: 02; Adres: @KAR094),  // ^
     (Genislik: 08; Yukseklik: 01; YT: 00; DT: 14; Adres: @KAR095),  // _
     (Genislik: 02; Yukseklik: 02; YT: 03; DT: 03; Adres: @KAR096),  // `

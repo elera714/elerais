@@ -6,7 +6,7 @@
   Dosya Adı: n_ekran.pas
   Dosya İşlevi: ekran nesne işlevlerini içerir
 
-  Güncelleme Tarihi: 14/12/2026
+  Güncelleme Tarihi: 15/12/2026
 
  ==============================================================================}
 {$mode objfpc}
@@ -20,45 +20,33 @@ uses yapilar;
 type
   PEkran = ^TEkran;
   TEkran = object
-  protected
-    FGenislik,              // ekran yatay çözünürlük
-    FYukseklik,             // ekran dikey çözünürlük
-    FA0,                    // 0 başlangıca sahip yatay ekran başlangıç
-    FB0,                    // 0 başlangıca sahip dikey ekran başlangıç
-    FGenislik0,             // 0 başlangıca sahip yatay ekran uzunluk
-    FYukseklik0: TISayi4;   // 0 başlangıca sahip dikey ekran uzunluk
   public
-    procedure CozunurlukAl;
+    // Yatay Çözünürlük, Dikey Çözünürlük, Pixel Başına Byte Sayısı
+    procedure CozunurlukAl(var AYC, ADC, APBBS: TSayi4);
+    procedure CozunurlukYaz(AYC, ADC, APBBS: TSayi4);
     function EkranParlakliginiAl: TSayi4;
     procedure EkranParlakliginiYaz(ADeger: TSayi4);
   published
-    property Genislik: TISayi4 read FGenislik;
-    property Yukseklik: TISayi4 read FYukseklik;
-    property A0: TISayi4 read FA0;
-    property B1: TISayi4 read FB0;
-    property Genislik0: TISayi4 read FGenislik0;
-    property Yukseklik0: TISayi4 read FYukseklik0;
     property EkranParlakligi: TSayi4 read EkranParlakliginiAl write EkranParlakliginiYaz;
   end;
 
-procedure _EkranCozunurlugunuAl(ANokta: PNokta); assembler;
+procedure _EkranCozunurlugunuAl(var AYC, ADC, APBBS: TSayi4); assembler;
+procedure _EkranCozunurlugunuYaz(AYC, ADC, APBBS: TSayi4); assembler;
 function _EkranParlakliginiAl: TSayi4; assembler;
 procedure _EkranParlakliginiYaz(ADeger: TSayi4); assembler;
 
 implementation
 
-procedure TEkran.CozunurlukAl;
-var
-  _Nokta: TNokta;
+procedure TEkran.CozunurlukAl(var AYC, ADC, APBBS: TSayi4);
 begin
 
-  _EkranCozunurlugunuAl(@_Nokta);
-  FGenislik := _Nokta.A1;
-  FYukseklik := _Nokta.B1;
-  FA0 := 0;
-  FB0 := 0;
-  FGenislik0 := FGenislik - 1;
-  FYukseklik0 := FYukseklik - 1;
+  _EkranCozunurlugunuAl(AYC, ADC, APBBS);
+end;
+
+procedure TEkran.CozunurlukYaz(AYC, ADC, APBBS: TSayi4);
+begin
+
+  _EkranCozunurlugunuYaz(AYC, ADC, APBBS);
 end;
 
 function TEkran.EkranParlakliginiAl: TSayi4;
@@ -73,12 +61,24 @@ begin
   _EkranParlakliginiYaz(ADeger);
 end;
 
-procedure _EkranCozunurlugunuAl(ANokta: PNokta);
+procedure _EkranCozunurlugunuAl(var AYC, ADC, APBBS: TSayi4);
 asm
-  push  DWORD ANokta
-  mov   eax,EKRAN_COZUNURLUGUNUAL
+  push  DWORD APBBS
+  push  DWORD ADC
+  push  DWORD AYC
+  mov   eax,EKRAN_COZUNUKAL
   int   $34
-  add   esp,4
+  add   esp,12
+end;
+
+procedure _EkranCozunurlugunuYaz(AYC, ADC, APBBS: TSayi4);
+asm
+  push  DWORD APBBS
+  push  DWORD ADC
+  push  DWORD AYC
+  mov   eax,EKRAN_COZUNUKYAZ
+  int   $34
+  add   esp,12
 end;
 
 function _EkranParlakliginiAl: TSayi4;

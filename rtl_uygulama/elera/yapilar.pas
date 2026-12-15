@@ -399,7 +399,7 @@ type
   TSecimDurumu = (sdNormal, sdSecili);
 
 function Trim(const S: string): string;
-function IntToStr(ADeger: TISayi4): string;
+function IntToStr(AValue: Int64): string;
 function StrToInt(const s: string): TISayi4;
 function HexToStr(Val: LongInt; WritePrefix: LongBool; DivNum: LongInt): string;
 function TimeToStr(Buffer: array of Byte): string;
@@ -463,57 +463,46 @@ end;
 {==============================================================================
   10lu sayı sistem sayı değerini karakter katarına dönüştürür
  ==============================================================================}
-function IntToStr(ADeger: TISayi4): string;
+function IntToStr(AValue: Int64): string;
 var
-  _Bellek: array[0..11] of Char;
-  _Negatif: Boolean;
-  _HaneSayisi: TISayi4;
-  _Deger: TISayi4;
-	_p: PChar;
+  Buf: array[0..20] of Char; // -9223372036854775808 -> 20 karakter + işaret = 21 bayt
+  Idx, StartIdx: Integer;
+  IsNegative: Boolean;
+  AbsVal: QWord;
 begin
 
-  // 32 bit maximum sayı = 4294967295 - on hane
+  if AValue = 0 then
+  begin
 
-  // hane sayısını sıfırla
-  _HaneSayisi := 0;
+    Result := '0';
+    Exit;
+  end;
 
-  // değerlerin yerleştirileceği belleğin en son kısmına konumlan
-  _p := @_Bellek[11];
+  IsNegative := AValue < 0;
+  if IsNegative then
 
-  // sayısal değer negatif mi ? pozitif mi ?
-	if (ADeger < 0) then
-	begin
+    AbsVal := QWord(High(Int64)) + 1
+  else AbsVal := QWord(AValue);
 
-		_Deger := -ADeger;
-		_Negatif := True;
-	end
-	else
-	begin
+  if (AValue <> Low(Int64)) and IsNegative then AbsVal := QWord(-AValue);
 
-		_Deger := ADeger;
-		_Negatif := False;
-	end;
+  Idx := High(Buf);
+  while AbsVal > 0 do
+  begin
 
-  // sayısal değeri çevir
-	repeat
+    Buf[Idx] := Chr(Ord('0') + (AbsVal mod 10));
+    AbsVal := AbsVal div 10;
+    Dec(Idx);
+  end;
 
-		_p^ := Char((_Deger mod 10) + Byte('0'));
-		_Deger := _Deger div 10;
-    Inc(_HaneSayisi);
-		Dec(_p);
-	until (_Deger = 0);
+  if IsNegative then
+  begin
+    Buf[Idx] := '-';
+    Dec(Idx);
+  end;
 
-  // sayısal değer negatif ise - işaretini de ekle
-	if(_Negatif) then
-	begin
-
-		PChar(_p)^ := '-';
-    Inc(_HaneSayisi);
-	end;
-
-  // değeri hedef bölgeye kopyala
-  Tasi2(@_Bellek[11 - _HaneSayisi + 1], @Result[1], _HaneSayisi);
-  SetLength(Result, _HaneSayisi);
+  StartIdx := Idx + 1;
+  SetString(Result, @Buf[StartIdx], High(Buf) - Idx);
 end;
 
 function StrToInt(const s: string): TISayi4;
